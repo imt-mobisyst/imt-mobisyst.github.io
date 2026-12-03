@@ -138,43 +138,74 @@
               
                 <h1 id="simulation-in-ros">Simulation in ROS</h1>
 <p>Simulating robotic systems is crucial before doing real experiments.
-It exsits several simulators:</p>
+Several simulators are available:</p>
 <ul>
-<li><a href="https://gazebosim.org/home">https://gazebosim.org/home</a></li>
-<li><a href="https://www.coppeliarobotics.com">https://www.coppeliarobotics.com</a></li>
-<li><a href="https://carla.org">https://carla.org</a></li>
-<li><a href="https://github.com/osrf/vrx">https://github.com/osrf/vrx</a></li>
+<li><a href="https://gazebosim.org/home">Gazebo</a> is an open-source 3D robotics simulator providing physics simulation, sensor models, and ROS integration. It is the main simulator used by ROS community.</li>
+<li><a href="https://www.coppeliarobotics.com">CoppeliaSim</a> is a versatile robotics simulator offering multiple physics engines and programming interfaces.</li>
+<li><a href="https://cyberbotics.com">Webots</a> is an open-source 3D robotics simulator for modeling, programming, and testing robots, with ROS integration.</li>
+<li><a href="https://developer.nvidia.com/isaac/sim">NVIDIA Isaac Sim</a> is a GPU-accelerated robotics simulator providing photorealistic rendering, synthetic data generation, and ROS integration.</li>
+<li><a href="https://mujoco.org">MuJoCo</a> is a physics engine widely used for simulating robot dynamics, control, and reinforcement learning.</li>
+<li><a href="https://pybullet.org">PyBullet</a> is a lightweight physics simulator commonly used for robot learning and prototyping.</li>
+</ul>
+<p>Some of the simulator are dedicated to specific systems or scenario.</p>
+<ul>
+<li><a href="https://carla.org">CARLA</a> is an open-source simulator for developing and testing autonomous driving systems in realistic urban environments.</li>
+<li><a href="https://github.com/osrf/vrx">Virtual RobotX (VRX)</a> is a Gazebo-based environment for developing and testing autonomous surface vehicles.</li>
 </ul>
 <p>In this tutorial, we will use two of them: Stage (2d) and Gazebo (3d).</p>
 <h2 id="stage-simulator">Stage Simulator</h2>
-<h2 id="installing-stage">Installing Stage</h2>
-<p>Here the commands:</p>
-<pre><code class="language-console">sudo apt install -y \
-    git cmake g++ \
-    libjpeg8-dev libpng-dev \
-    libglu1-mesa-dev libltdl-dev libfltk1.*-dev
+<p><a href="https://github.com/rtv/Stage">Stage</a> is a lightweight 2D mobile robot simulator providing simple models of robots and sensors; see its <a href="https://rtv.github.io/Stage/">documentation</a> and <a href="https://github.com/rtv/stage">hithub repo</a> for more details.</p>
+<h3 id="installing-stage">Installing Stage</h3>
+<p>The following commands install Stage and its ROS 2 bridge, <a href="https://github.com/tuw-robotics/stage_ros2"><code>stage_ros2</code></a>, in the <code>~/ros_space</code> workspace.
+They target Ubuntu 24.04 and ROS 2 Jazzy.</p>
+<pre><code class="language-bash"># To perform in your ros2 workspace...
 mkdir pkg-stage
 cd pkg-stage
 git clone --branch ros2 https://github.com/tuw-robotics/Stage.git
-git clone --branch humble https://github.com/tuw-robotics/stage_ros2.git
+git clone --branch jazzy https://github.com/tuw-robotics/stage_ros2.git
 cd ..
-colcon build \
-    --cmake-args -DOpenGL_GL_PREFERENCE=LEGACY \
-    --packages-select stage
-source ./build/setup.bash
-colcon build --packages-select stage_ros2
+
+# Install some dependencies...
+sudo apt install libfltk1.3-dev \
+    ros-jazzy-desktop \
+    ros-jazzy-marker-msgs \
+    ros-jazzy-ackermann-msgs
+
+# Built it
+colcon build --cmake-args -DOpenGL_GL_PREFERENCE=LEGACY
+source install/setup.bash
 </code></pre>
-<h2 id="first-launch-exercices">First Launch &amp; Exercices</h2>
-<pre><code class="language-console">ros2 launch stage_ros2 stage.launch.py world:=cave
+<p>Launch the preconfigured <code>cave</code> world, which contains a mobile robot equipped with a laser scanner:</p>
+<pre><code class="language-bash">ros2 launch stage_ros2 stage.launch.py world:=cave
 </code></pre>
-<p>Note: by pressing 'r' you can see a 3d view of the scene in stage.</p>
-<p><strong>Question</strong>: What are the topics published by stage?</p>
-<p><strong>Exercise</strong>: Launch <code>rviz2</code> and display the robot position and its laser scan data</p>
-<p>Teleoperate the robot using the keyboard by running:</p>
-<pre><code class="language-console">ros2 run teleop_twist_keyboard teleop_twist_keyboard
+<p>In another termina, it then possible to list and echo for instance the data streamed by the simulator.</p>
+<h3 id="getting-started-with-stage">Getting Started with Stage</h3>
+<p>Stage opens a 2D view of the simulated environment.
+Press <strong>r</strong> to toggle the 3D view, and keep the simulation running while executing the following commands in other sourced terminals.</p>
+<p>Inspect the ROS 2 computation graph and the available topics:</p>
+<pre><code class="language-bash">ros2 node list
+ros2 topic list
+ros2 topic info /cmd_vel
+ros2 topic echo /base_scan --once
 </code></pre>
-<p>Ensure that the robot is correctly moving in stage and that the laser data are correctly displayed in rviz2.</p>
-<p><strong>Question</strong>: Why the robot is moving in the simulator?</p>
+<p><strong>Question:</strong> Which topics does Stage publish, and which message types do they use?</p>
+<p>Start RViz with simulated time enabled (to use simulated time rather than default system time):</p>
+<pre><code class="language-bash">rviz2 --ros-args -p use_sim_time:=true
+</code></pre>
+<p>In RViz, set <strong>Global Options → Fixed Frame</strong> to <code>odom</code>, then use <strong>Add</strong> to create the following displays:</p>
+<ul>
+<li><strong>Axes</strong>, referencing for instance <code>base_link</code> to visualize the robot;</li>
+<li><strong>LaserScan</strong>, with its topic set to <code>/base_scan</code>;</li>
+<li><strong>Odometry</strong>, with its topic set to <code>/odom</code>.</li>
+</ul>
+<p>To control the robot with the keyboard, install the teleoperation package if necessary and start its node in another sourced terminal:</p>
+<pre><code class="language-bash">sudo apt install ros-jazzy-teleop-twist-keyboard
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+</code></pre>
+<p>Use the keys displayed in the terminal to drive the robot.
+Check that the robot moves in Stage and that its pose and laser scans are updated in RViz.</p>
+<p>Do not hesitate to change <em>RViz</em> elements parapeters (size, color ext.) to make visualization usefull.</p>
+<p><strong>Question:</strong> How do velocity commands travel from <code>teleop_twist_keyboard</code> to the simulated robot? Identify the relevant topic, message type, publisher, and subscriber.</p>
 <h2 id="gazebo-simulator">Gazebo Simulator</h2>
 <p><a href="http://gazebosim.org/">Gazebo</a> is a 3D simulator.
 It makes it possible to rapidly test algorithms, design robots, perform regression testing, and train AI systems using realistic scenarios.
