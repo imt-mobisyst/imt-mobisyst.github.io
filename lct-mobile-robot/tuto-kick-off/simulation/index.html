@@ -154,32 +154,32 @@ Several simulators are available:</p>
 </ul>
 <p>In this tutorial, we will use two of them: Stage (2d) and Gazebo (3d).</p>
 <h2 id="stage-simulator">Stage Simulator</h2>
-<p><a href="https://github.com/rtv/Stage">Stage</a> is a lightweight 2D mobile robot simulator providing simple models of robots and sensors; see its <a href="https://rtv.github.io/Stage/">documentation</a> and <a href="https://github.com/rtv/stage">hithub repo</a> for more details.</p>
+<p><a href="https://github.com/rtv/Stage">Stage</a> is a lightweight 2D mobile robot simulator providing simple models of robots and sensors; see its <a href="https://rtv.github.io/Stage/">documentation</a> and <a href="https://github.com/rtv/Stage/tree/master/worlds">example worlds</a> for more details.</p>
 <h3 id="installing-stage">Installing Stage</h3>
 <p>The following commands install Stage and its ROS 2 bridge, <a href="https://github.com/tuw-robotics/stage_ros2"><code>stage_ros2</code></a>, in the <code>~/ros_space</code> workspace.
 They target Ubuntu 24.04 and ROS 2 Jazzy.</p>
-<pre><code class="language-bash"># To perform in your ros2 workspace...
-mkdir pkg-stage
-cd pkg-stage
+<pre><code class="language-bash">source /opt/ros/jazzy/setup.bash
+mkdir -p ~/ros_space/src
+cd ~/ros_space/src
 git clone --branch ros2 https://github.com/tuw-robotics/Stage.git
 git clone --branch jazzy https://github.com/tuw-robotics/stage_ros2.git
-cd ..
 
-# Install some dependencies...
-sudo apt install libfltk1.3-dev \
-    ros-jazzy-desktop \
-    ros-jazzy-marker-msgs \
-    ros-jazzy-ackermann-msgs
-
-# Built it
-colcon build --cmake-args -DOpenGL_GL_PREFERENCE=LEGACY
+cd ~/ros_space
+rosdep update
+rosdep install --from-paths src/Stage src/stage_ros2 --ignore-src -r -y
+colcon build --symlink-install \
+    --cmake-args -DOpenGL_GL_PREFERENCE=LEGACY
 source install/setup.bash
 </code></pre>
+<p>The <code>rosdep</code> command installs the required system and ROS dependencies.
+In every new terminal, source both ROS 2 and the workspace before using Stage:</p>
+<pre><code class="language-bash">source /opt/ros/jazzy/setup.bash
+source ~/ros_space/install/setup.bash
+</code></pre>
+<h3 id="getting-started-with-stage">Getting Started with Stage</h3>
 <p>Launch the preconfigured <code>cave</code> world, which contains a mobile robot equipped with a laser scanner:</p>
 <pre><code class="language-bash">ros2 launch stage_ros2 stage.launch.py world:=cave
 </code></pre>
-<p>In another termina, it then possible to list and echo for instance the data streamed by the simulator.</p>
-<h3 id="getting-started-with-stage">Getting Started with Stage</h3>
 <p>Stage opens a 2D view of the simulated environment.
 Press <strong>r</strong> to toggle the 3D view, and keep the simulation running while executing the following commands in other sourced terminals.</p>
 <p>Inspect the ROS 2 computation graph and the available topics:</p>
@@ -189,12 +189,12 @@ ros2 topic info /cmd_vel
 ros2 topic echo /base_scan --once
 </code></pre>
 <p><strong>Question:</strong> Which topics does Stage publish, and which message types do they use?</p>
-<p>Start RViz with simulated time enabled (to use simulated time rather than default system time):</p>
+<p>Start RViz with simulated time enabled:</p>
 <pre><code class="language-bash">rviz2 --ros-args -p use_sim_time:=true
 </code></pre>
 <p>In RViz, set <strong>Global Options → Fixed Frame</strong> to <code>odom</code>, then use <strong>Add</strong> to create the following displays:</p>
 <ul>
-<li><strong>Axes</strong>, referencing for instance <code>base_link</code> to visualize the robot;</li>
+<li><strong>TF</strong>, to visualize the robot and sensor frames;</li>
 <li><strong>LaserScan</strong>, with its topic set to <code>/base_scan</code>;</li>
 <li><strong>Odometry</strong>, with its topic set to <code>/odom</code>.</li>
 </ul>
@@ -204,7 +204,6 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 </code></pre>
 <p>Use the keys displayed in the terminal to drive the robot.
 Check that the robot moves in Stage and that its pose and laser scans are updated in RViz.</p>
-<p>Do not hesitate to change <em>RViz</em> elements parapeters (size, color ext.) to make visualization usefull.</p>
 <p><strong>Question:</strong> How do velocity commands travel from <code>teleop_twist_keyboard</code> to the simulated robot? Identify the relevant topic, message type, publisher, and subscriber.</p>
 <h2 id="gazebo-simulator">Gazebo Simulator</h2>
 <p><a href="http://gazebosim.org/">Gazebo</a> is a 3D simulator.

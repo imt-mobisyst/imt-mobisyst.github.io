@@ -142,34 +142,34 @@
 <p>The <code>wiki.ros.org</code> website primarily refers to <em>ROS1</em>. While <em>ROS1</em> and <em>ROS2</em> share similarities, there are significant differences between them. Be cautious when interpreting search results on the internet, as they might refer to <em>ROS1</em> instead of <em>ROS2</em>.</p>
 <h2 id="nodes-and-topics">Nodes and Topics</h2>
 <p>Robots are complex cybernetic systems that require complex software to handle complex missions.
-That for, the main feature proposed by <em>ROS</em> is to develop programs in a modular way.
+For that reason, the main feature proposed by <em>ROS</em> is to develop programs in a modular way.
 Pieces of programs are dedicated to atomic functionalities and the overall control program is composed of several interconnected pieces.</p>
 <p>A piece of program is called <em>node</em> and <em>nodes</em> exchange data by communicating through <em>topics</em>.</p>
 <p>This tutorial part relies directly on ROS documentation <a href="https://docs.ros.org/">docs.ros.org</a>.</p>
 <ol>
-<li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html">Configuring environment</a>: You should well understand how to configure your Linux environment</li>
-<li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html">First contact</a>: Then, you can play with the hello world example on <em>ROS2</em>. Notice that <code>sudo</code> commands suppose you have administrator privilege on the computer</li>
+<li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Configuring-ROS2-Environment.html">Configuring environment</a>: You should understand well how to configure your Linux environment</li>
+<li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Introducing-Turtlesim/Introducing-Turtlesim.html">First contact</a>: Then, you can play with the hello world example on <em>ROS2</em>. Notice that <code>sudo</code> commands assume you have administrator privilege on the computer</li>
 <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Nodes/Understanding-ROS2-Nodes.html">Understanding nodes</a></li>
 <li><a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html">Understanding topics</a></li>
 </ol>
 <p>At this point you should be comfortable with the core component of <em>ROS</em>, nodes and topics.
-You realized that you will interact a lot with your software architecture throuh your terminal.
-So a good practice consists of turning your terminal prompt to clearly state your <em>ROS</em> configuration at any time...</p>
+You realized that you will interact a lot with your software architecture through your terminal.
+So a good practice consists of configuring your terminal prompt to clearly display your <em>ROS</em> configuration at any time...</p>
 <p>Add the following 2 lines into your <code>~/.bashrc</code> file.
 The bash run command file (<code>~/.bashrc</code>) is a good tool to configure all your terminal with common environment variables and configurations.</p>
-<pre><code class="language-bash"># Tunned prompt:
+<pre><code class="language-bash"># Tuned prompt:
 PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:($ROS_AUTOMATIC_DISCOVERY_RANGE::$ROS_DOMAIN_ID)\[\033[01;34m\]\w\[\033[00m\].\n\$ '
 </code></pre>
 <h2 id="python-api">Python API</h2>
-<p><em>ROS</em> include more elements, components like <em>services</em> and <em>actions</em>, features like <em>parameters</em> or tools to debug (<em>rqt_console</em>), visualize (<em>rviz2</em>), launch configurations of nodes (launch) or recording topics (<em>bag</em>).
-But let see the Python API (<a href="https://en.wikipedia.org/wiki/API">Application Programming Interface</a>) on nodes and topics first, before to visit other <em>ROS</em> elements.</p>
+<p><em>ROS</em> includes more elements, components like <em>services</em> and <em>actions</em>, features like <em>parameters</em> or tools to debug (<em>rqt_console</em>), visualize (<em>rviz2</em>), launch configurations of nodes (launch) or recording topics (<em>bag</em>).
+But let's see the Python API (<a href="https://en.wikipedia.org/wiki/API">Application Programming Interface</a>) on nodes and topics first, before visiting other <em>ROS</em> elements.</p>
 <p>Notice that the purpose of this lecture and its tutorials is not to cover all <em>ROS</em> elements.
-Furthermore, the tutorials are designed with <code>ament_cmake</code> build tool, mostly <code>python</code> node and <code>yaml</code> launch files.
+Furthermore, the tutorials are designed with the <code>ament_cmake</code> build tool, mostly <code>python</code> nodes and <code>yaml</code> launch files.
 Other solutions are provided by <em>ROS2</em>.</p>
 <h3 id="setup-a-dev-environment">Setup a Dev. Environment</h3>
-<p>First, you should work on a dedicated directory to regroup the <em>ROS</em> things you need and you develop, let say your <code>ros_space</code> or <code>ros_ws</code>.
+<p>First, you should work in a dedicated directory to gather the <em>ROS</em> things you need and you develop, let's say your <code>ros_space</code> or <code>ros_ws</code>.
 The <code>things</code> would generally be <code>packages</code> but we will see that later.
-In this workspace, we will work for now on a <code>playground</code> directory and mode specifically on <em>ROS</em> <code>talker</code> and <code>listener</code> python script.</p>
+In this workspace, we will work for now in a <code>playground</code> directory and more specifically on <em>ROS</em> <code>talker</code> and <code>listener</code> Python scripts.</p>
 <p>To set up our environment in a terminal:</p>
 <pre><code class="language-sh">cd                               # Go to the home directory of the current user.
 mkdir ros_space                  # Create a directory
@@ -201,11 +201,14 @@ def oneTalk():
     # Create a message to send
     msg = String()
     msg.data = 'Hello World'
-    # Add the message to the list of messages to publish
+    # Wait for a subscriber to be connected to testTopic (discovery takes time)
+    while aPublisher.get_subscription_count() == 0:
+        rclpy.spin_once(aNode, timeout_sec= 0.1)
+    # Publish the message on testTopic topic
     aPublisher.publish(msg)
-    # Activate the ROS client with the node
-    # (that will publish the message on testTopic topic)
-    rclpy.spin_once(aNode, timeout_sec= 10.0)
+    # Activate the ROS client with the node for a short time
+    # (to let the message reach the subscriber before quitting)
+    rclpy.spin_once(aNode, timeout_sec= 1.0)
     # Clean everything and switch the light off
     aNode.destroy_node()
     rclpy.shutdown()
@@ -214,36 +217,43 @@ def oneTalk():
 if __name__ == &quot;__main__&quot;:
     oneTalk()
 </code></pre>
-<p>Run the solution on a first terminal.</p>
+<p>Run the solution in a first terminal.</p>
 <pre><code class="language-sh">python3 playground/talker.py
 </code></pre>
-<p>Listen to the topic in another terminal (you have to run again the talker to see a message...).</p>
+<p>Listen to the topic in another terminal.</p>
 <pre><code class="language-sh">ros2 topic echo testTopic
 </code></pre>
-<p>The talker node need to be active when <code>echo testTopic</code> is started otherwise <code>ros2 topic</code> end because no node is connected to <code>testTopic</code>.</p>
-<p>Also, the <code>String</code> message description (ie. composed by a unique data attribute)
-come from <a href="https://index.ros.org/p/std_msgs/">index.ros.org</a>,
-aside from the other standard message type of <code>std_msgs</code>.</p>
+<p>The talker waits until a subscriber (here <code>ros2 topic echo</code>) is connected to <code>testTopic</code> before publishing its message, then it ends.
+Without this waiting loop, the message would be published before the connection is established and it would be lost.
+Notice also that the talker node needs to be active when <code>ros2 topic echo testTopic</code> is started, otherwise <code>ros2 topic</code> ends because it cannot determine the type of <code>testTopic</code>.</p>
+<p>Also, the <code>String</code> message description (i.e. composed of a single <code>data</code> attribute)
+comes from <a href="https://index.ros.org/p/std_msgs/">index.ros.org</a>,
+aside from the other standard message types of <code>std_msgs</code>.</p>
 <p>The main <em>ROS</em> packages defining message types are grouped on <a href="https://index.ros.org/r/common_interfaces/">common_interfaces</a> with, for example
-<a href="https://index.ros.org/p/geometry_msgs">geometry_msgs</a> for objects defined on the Cartesian coordinate system, <a href="https://index.ros.org/p/visualization_msgs">visualization_msgs</a> focused on message types for visualization
+<a href="https://index.ros.org/p/geometry_msgs">geometry_msgs</a> for objects defined in the Cartesian coordinate system, <a href="https://index.ros.org/p/visualization_msgs">visualization_msgs</a> focused on message types for visualization
 or <a href="https://index.ros.org/p/sensor_msgs">sensor_msgs</a>, well, for sensor-based data.</p>
 <h3 id="continuous-talker">Continuous Talker</h3>
-<p>In a second version, we aim to create a node publishing continuously messages.
+<p>In a second version, we aim to create a node continuously publishing messages.
 For that purpose, we use an <a href="https://en.wikipedia.org/wiki/Event-driven_programming">Event-Driven Programming</a> style.</p>
-<p>Technically in ROS, it is managed by the ros client, with the <code>spin_once</code> or <code>spin</code> functions.
+<p>Technically in <em>ROS</em>, it is managed by the <em>ROS</em> client, with the <code>spin_once</code> or <code>spin</code> functions.
 These <span class="arithmatex">\(2\)</span> functions connect events (the reception of a message for instance) with the appropriate callback.</p>
-<p><code>spin_once</code> activates once the ros client and wait for the next event. It should be called in an infinite loop.
-<code>spin</code> handle the infinite loop directly (and should be preferred).</p>
+<p><code>spin_once</code> activates the <em>ROS</em> client once and waits for the next event. It should be called in an infinite loop.
+<code>spin</code> handles the infinite loop directly (and should be preferred).</p>
 <p>For the talker, you have to generate events with timers:</p>
 <pre><code class="language-python">aNode.create_timer( duration, aCallback )
 </code></pre>
-<p>The call back function <code>aCallBack</code> will be called after a <code>duration</code> is terminated.</p>
-<p>Furthermore, the call-back functions generally require a context of execution.
-Some already defined and accessible elements
+<p>The callback function <code>aCallback</code> will be called each time <code>duration</code> (in seconds) has elapsed.</p>
+<p>Furthermore, the callback functions generally require a context of execution,
+i.e. some already defined and accessible elements
 (for instance in our case, the publisher).
-For that purpose, we implement our <code>aCallBack</code> as a method of a class.</p>
-<p>The new talker script will lookalike:</p>
-<pre><code class="language-python">def infiniteTalk():
+For that purpose, we implement our <code>aCallback</code> as a method of a class.</p>
+<p>The new talker script will look like:</p>
+<pre><code class="language-python">#!/usr/bin/python3
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import String
+
+def infiniteTalk():
     # Initialize ROS node with ROS client
     rclpy.init()
     aNode= Node( &quot;infTalker&quot; )
@@ -278,11 +288,11 @@ class ROSTalker:
 if __name__ == &quot;__main__&quot;:
     infiniteTalk()
 </code></pre>
-<p>Now <code>python3 playground/talker.py</code> wil start a <em>ROS</em> node publishing <span class="arithmatex">\(2\)</span> hello messages per second.
-A <code>Ctr-C</code> in the terminal should stop the process.</p>
-<h3 id="listener-a-simple-topic-subcriber">Listener: a simple topic subcriber</h3>
+<p>Now <code>python3 playground/talker.py</code> will start a <em>ROS</em> node publishing <span class="arithmatex">\(2\)</span> hello messages per second.
+A <code>Ctrl-C</code> in the terminal should stop the process.</p>
+<h3 id="listener-a-simple-topic-subscriber">Listener: a simple topic subscriber</h3>
 <p>In a very similar way,
-listener node is implemented with topics subscription mechanisms
+the listener node is implemented with the topic subscription mechanism
 associated with a callback.</p>
 <pre><code class="language-python">#!/usr/bin/python3
 import rclpy
@@ -321,7 +331,7 @@ if __name__ == '__main__':
 <p>Run your listener as you run your talker.
 The <span class="arithmatex">\(2\)</span> nodes work together and define a very simple first software architecture.</p>
 <h2 id="logs">Logs</h2>
-<p>Notice that <em>ROS</em> provides its own, "<code>print</code>" function with a logger instance.
+<p>Notice that <em>ROS</em> provides its own "<code>print</code>" function with a logger instance.
 The logger, attached to a node instance (<code>aRosNode.get_logger()</code>), records logs through different channels: <code>info</code>, <code>debug</code>, <code>warning</code> or <code>error</code>.
 More on <a href="https://docs.ros.org/en/jazzy/Tutorials/Demos/Logging-and-logger-configuration.html#basic-logging">docs.ros.org</a>.</p>
 <p>Logs can be followed with <code>rqt_console</code> tool.
