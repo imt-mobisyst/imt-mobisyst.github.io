@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Basics - Lct. Git</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Basics";
+        var mkdocs_page_input_path = "tutos/basics.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Lct. Git
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="" href="../../..">MobiSyst <</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Intro</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Introduction</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vcs/">Version Control?</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Git</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Basics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../remotes/">Remote Repositories</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../merge/">Merging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../commands/">Useful Commands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../workflows/">Workflows</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tips/">Tips</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Practice</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../exos/exo1/">Exercise 1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../exos/exo2/">Exercise 2</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendix</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../bib/">Webography</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Lct. Git</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Git</li>
+      <li class="breadcrumb-item active">Basics</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="git-basics">Git Basics<a class="headerlink" href="#git-basics" title="Permanent link">&para;</a></h1>
+<h2 id="what-is-git">What is Git?<a class="headerlink" href="#what-is-git" title="Permanent link">&para;</a></h2>
+<p><strong>Git</strong> is a distributed version control system created in 2005 by Linus Torvalds.
+Git tracks changes to files over time and does not prioritize one repository over others.
+It allows you to revert to previous versions, collaborate with others, and keep a history of your work.</p>
+<h2 id="install-and-configure-git">Install and configure git<a class="headerlink" href="#install-and-configure-git" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Documentation</p>
+<p><a href="https://git-scm.com/book/en/v2/Getting-Started-Installing-Git">https://git-scm.com/book/en/v2/Getting-Started-Installing-Git</a></p>
+</div>
+<p>Install git on your OS (on Ubuntu: <code>sudo apt install git</code>) and check that the <code>git</code> command is available in your shell:</p>
+<pre><code class="language-console">$ git --version
+git version 2.43.0
+</code></pre>
+<p>You should then configure git on your machine.
+Usually, you should at least configure your email and name, and the name of the default branch of new repositories:</p>
+<pre><code class="language-console">$ git config --global user.email &quot;bob@leponge.fr&quot;
+$ git config --global user.name &quot;Bob Leponge&quot;
+$ git config --global init.defaultBranch main
+</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Until git 3.0, the default branch of a new repository is named <code>master</code>.
+The last command makes git use <code>main</code> instead, as GitHub does.</p>
+</div>
+<p>Those custom settings are stored in <code>~/.gitconfig</code> on Mac and Linux:</p>
+<pre><code class="language-console">$ cat ~/.gitconfig
+[user]
+    email = bob@leponge.fr
+    name = Bob Leponge
+[init]
+    defaultBranch = main
+</code></pre>
+<p>You could have edited this file directly.
+Of course, a lot of custom settings can be configured in this file (<a href="https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration">https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration</a>).</p>
+<h2 id="create-your-first-local-repository">Create your first local repository<a class="headerlink" href="#create-your-first-local-repository" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Documentation</p>
+<p><a href="https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository">https://git-scm.com/book/en/v2/Git-Basics-Getting-a-Git-Repository</a></p>
+</div>
+<pre><code class="language-console">$ mkdir MyFirstRepository
+$ cd MyFirstRepository
+$ git init
+Initialized empty Git repository in /home/bob/MyFirstRepository/.git/
+$ ls -a
+.  ..  .git
+</code></pre>
+<p><strong>git init</strong> initializes a directory as a local git repository so that we can then track versions of files inside this directory.</p>
+<h2 id="local-repository">Local repository<a class="headerlink" href="#local-repository" title="Permanent link">&para;</a></h2>
+<p>From the user perspective, a local git repository is a regular folder that contains at least a <strong>.git</strong> subfolder.
+Nevertheless, git distinguishes 3 logical areas:</p>
+<ul>
+<li>a <strong>Workspace</strong> or <strong>working copy</strong> that contains files on which you are working. Some of them may be tracked by git. Initially empty.</li>
+<li>a <strong>Stage area</strong> or <strong>index</strong> that stores information about what will go into your next commit (we will come to that later on). Initially empty.</li>
+<li>a <strong>Local repository</strong> (<strong>.git</strong> folder automatically created and managed by git) that contains the history i.e. all the versions of all tracked files.</li>
+</ul>
+<p><img alt="Git areas" src="../../imgs/git-areas.svg" /></p>
+<h2 id="your-first-commit">Your first commit<a class="headerlink" href="#your-first-commit" title="Permanent link">&para;</a></h2>
+<p>Add a <code>README.md</code> file into this <strong>MyFirstRepository</strong> folder that contains:</p>
+<pre><code class="language-markdown"># My super project
+
+A collection of small games.
+</code></pre>
+<p>We added a file named README.md in the workspace.
+<strong>git status</strong> reports README.md as an <strong>untracked file</strong>.</p>
+<pre><code class="language-console">$ git status
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+    README.md
+
+nothing added to commit but untracked files present (use &quot;git add&quot; to track)
+</code></pre>
+<p>A file in your workspace has one of these 4 statuses:</p>
+<ul>
+<li><strong>untracked</strong> i.e. this file and its modifications are ignored by git, so no history of the content of this file is stored</li>
+<li><strong>unmodified</strong> i.e. it has been tracked and committed but not modified since</li>
+<li><strong>modified</strong> i.e. it has been modified since the previous commit</li>
+<li><strong>staged</strong> i.e. it is ready for the next commit</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Documentation</p>
+<p><a href="https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository">https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository</a></p>
+</div>
+<p>First, let's stage README.md:</p>
+<pre><code class="language-console">$ git add README.md
+$ git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use &quot;git rm --cached &lt;file&gt;...&quot; to unstage)
+    new file:   README.md
+
+</code></pre>
+<p>git status correctly reports that the file is now in the stage area.
+We can add multiple files in the staging area.</p>
+<p>Then, you can commit, meaning that the content of all files in the stage area will be stored in the local repository.</p>
+<pre><code class="language-console">$ git commit -m &quot;Starting my games collection project&quot;
+[main (root-commit) abc09f9] Starting my games collection project
+ 1 file changed, 3 insertions(+)
+ create mode 100644 README.md
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+</code></pre>
+<p>After the commit, git status reports that the workspace is clean i.e. no modifications since the last commit.</p>
+<div class="admonition warning">
+<p class="admonition-title">Exercise</p>
+<p>Add 2 new commits by adding or modifying the README.md</p>
+</div>
+<p>Important: A <strong>Commit</strong> is a snapshot of all the staged files in your workspace at a point in time.</p>
+<h2 id="history">History<a class="headerlink" href="#history" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Documentation</p>
+<p><a href="https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History">https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History</a></p>
+</div>
+<p>git stores all the history of the files at commit time.</p>
+<pre><code class="language-console">$ git log --stat
+commit 74615a2dd24f51d7e64bf3070f6e292a4ee90732 (HEAD -&gt; main)
+Author: Bob Leponge &lt;bob@leponge.fr&gt;
+Date:   Tue Sep 1 14:43:17 2026 +0200
+
+    add Bomberman to the list of candidates
+
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit d7e2f18a842df8e7ac76cd0208da72d19ab4e98d
+Author: Bob Leponge &lt;bob@leponge.fr&gt;
+Date:   Tue Sep 1 14:42:59 2026 +0200
+
+    Candidates section
+
+ README.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+commit abc09f9b9c07af6a1a48491759bc45a8dde9f076
+Author: Bob Leponge &lt;bob@leponge.fr&gt;
+Date:   Tue Sep 1 14:39:26 2026 +0200
+
+    Starting my games collection project
+
+ README.md | 3 +++
+ 1 file changed, 3 insertions(+)
+</code></pre>
+<p>A commit has a unique identifier named its hash.
+In the above example, the most recent commit hash is: 74615a2dd24f51d7e64bf3070f6e292a4ee90732.
+In practice, the first characters of a hash are enough to identify a commit, as shown by <code>git log --oneline</code>:</p>
+<pre><code class="language-console">$ git log --oneline
+74615a2 (HEAD -&gt; main) add Bomberman to the list of candidates
+d7e2f18 Candidates section
+abc09f9 Starting my games collection project
+</code></pre>
+<p>You can now go back in time and get all the files in their state of the first commit into your workspace.
+Note: your workspace must be clean i.e. no uncommitted modification of a tracked file.</p>
+<pre><code class="language-console">$ cat README.md
+# My super project
+
+A collection of small games.
+
+## Candidates
+
+- Tetris
+- Bomberman
+
+$ git switch --detach abc09f9
+HEAD is now at abc09f9 Starting my games collection project
+
+$ cat README.md
+# My super project
+
+A collection of small games.
+</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Summary</p>
+<p>You can navigate in the history of your workspace by switching to any commit in the git history given its hash.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Older tutorials use <code>git checkout &lt;hash&gt;</code> to do the same thing.
+Since git 2.23, the overloaded <code>git checkout</code> command is split into <code>git switch</code> (to move between branches and commits) and <code>git restore</code> (to restore files).
+Prefer these two commands, they are less error-prone.</p>
+</div>
+<p>Nevertheless, git status indicates that you are in 'detached HEAD' mode.</p>
+<pre><code class="language-console">$ git status
+HEAD detached at abc09f9
+nothing to commit, working tree clean
+</code></pre>
+<p>Switching to the most recent commit hash does not solve this.
+You must understand branches to exit this repository state.</p>
+<h2 id="branches">Branches<a class="headerlink" href="#branches" title="Permanent link">&para;</a></h2>
+<p>In the previous example, the history was linear because we only had one branch.
+But, git supports branches and the history is a tree.</p>
+<div class="admonition warning">
+<p class="admonition-title">Exercise</p>
+<p>Do all exercises in the "Principal" tab of <a href="https://learngitbranching.js.org/?locale=fr_FR">https://learngitbranching.js.org/?locale=fr_FR</a></p>
+</div>
+<ul>
+<li><strong>Branch</strong>: A separate line of development. The default branch is usually called <code>main</code> (or <code>master</code> in older repositories).</li>
+<li><strong>Merge</strong>: Combining changes from different branches.</li>
+</ul>
+<p>Main commands on branches:</p>
+<pre><code class="language-console">$ git branch              # list local branches
+$ git switch -c bugFix    # create a new branch named bugFix and switch to it
+$ git switch main         # switch to an existing branch
+$ git merge bugFix        # merge bugFix into the current branch
+$ git branch -d bugFix    # delete the (merged) branch bugFix
+</code></pre>
+<p>What you should know:</p>
+<ul>
+<li>branches</li>
+<li>merge / rebase</li>
+<li>HEAD</li>
+<li>reset / revert</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Exercise</p>
+<p>How to solve the 'detached HEAD' issue on your local repository?</p>
+</div>
+<pre><code class="language-console">$ git status
+HEAD detached at abc09f9
+nothing to commit, working tree clean
+
+$ git branch
+* (HEAD detached at abc09f9)
+  main
+
+$ git switch main
+Previous HEAD position was abc09f9 Starting my games collection project
+Switched to branch 'main'
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+</code></pre>
+<h2 id="bibliography">Bibliography<a class="headerlink" href="#bibliography" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://git-scm.com/book/en/v2">https://git-scm.com/book/en/v2</a></li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../vcs/" class="btn btn-neutral float-left" title="Version Control?"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../remotes/" class="btn btn-neutral float-right" title="Remote Repositories">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../vcs/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../remotes/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

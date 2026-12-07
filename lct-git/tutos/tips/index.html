@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Tips - Lct. Git</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Tips";
+        var mkdocs_page_input_path = "tutos/tips.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Lct. Git
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="" href="../../..">MobiSyst <</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Intro</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Introduction</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vcs/">Version Control?</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Git</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../basics/">Basics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../remotes/">Remote Repositories</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../merge/">Merging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../commands/">Useful Commands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../workflows/">Workflows</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Tips</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Practice</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../exos/exo1/">Exercise 1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../exos/exo2/">Exercise 2</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendix</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../bib/">Webography</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Lct. Git</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Git</li>
+      <li class="breadcrumb-item active">Tips</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="tips">Tips<a class="headerlink" href="#tips" title="Permanent link">&para;</a></h1>
+<h2 id="ignore-files">Ignore files<a class="headerlink" href="#ignore-files" title="Permanent link">&para;</a></h2>
+<p>Some files should never be committed: build results, temporary files, local configurations, ...
+List them (or patterns) in a <code>.gitignore</code> file at the root of your repository, and commit this file:</p>
+<pre><code>build/
+*.o
+.vscode/
+</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Documentation</p>
+<p><a href="https://git-scm.com/docs/gitignore">https://git-scm.com/docs/gitignore</a> and templates for many languages: <a href="https://github.com/github/gitignore">https://github.com/github/gitignore</a></p>
+</div>
+<h2 id="sensitive-infos-in-public-git-repositories">Sensitive infos in public git repositories<a class="headerlink" href="#sensitive-infos-in-public-git-repositories" title="Permanent link">&para;</a></h2>
+<p>git stores the history of your workspace and you usually push those commits publicly on GitHub for example.</p>
+<p>If you stored, committed and publicly pushed a sensitive info (SSH private key, token, password, ...), you should change it. Removing the commit from GitHub is <strong>not</strong> a solution since the repository might already have been cloned or forked.</p>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<ul>
+<li>Never store passwords, tokens or credentials in a git repository</li>
+<li>Change it immediately if it happens</li>
+</ul>
+</div>
+<p>GitHub scans public repositories and may block a push containing a known type of secret (<a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection">push protection</a>), but do not rely on it.</p>
+<h2 id="sensitive-infos-in-private-git-repositories">Sensitive infos in private git repositories<a class="headerlink" href="#sensitive-infos-in-private-git-repositories" title="Permanent link">&para;</a></h2>
+<p>Using a private git repository is not enough to ensure security.
+You should ensure that the <code>.git</code> folder is not publicly accessible.
+For example, cloning a git repository directly in the <code>DOCUMENT_ROOT</code> of a Web server to deploy a web app may make the <code>.git</code> folder publicly accessible.</p>
+<h2 id="using-a-gui">Using a GUI<a class="headerlink" href="#using-a-gui" title="Permanent link">&para;</a></h2>
+<p>Once you understand the basics of git using the git CLI, you can use one of the many <a href="https://git-scm.com/downloads/guis">git GUI clients</a>. You can even use the built-in <a href="https://code.visualstudio.com/docs/sourcecontrol/overview">VS Code git support</a> (cf. <a href="https://www.youtube.com/watch?v=i_23KUAEtUM">video tutorial</a>).</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../workflows/" class="btn btn-neutral float-left" title="Workflows"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../exos/exo1/" class="btn btn-neutral float-right" title="Exercise 1">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../workflows/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../exos/exo1/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

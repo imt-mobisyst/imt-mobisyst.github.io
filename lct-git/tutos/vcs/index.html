@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Version Control? - Lct. Git</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Version Control?";
+        var mkdocs_page_input_path = "tutos/vcs.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Lct. Git
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="" href="../../..">MobiSyst <</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Intro</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Introduction</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Version Control?</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Git</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../basics/">Basics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../remotes/">Remote Repositories</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../merge/">Merging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../commands/">Useful Commands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../workflows/">Workflows</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tips/">Tips</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Practice</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../exos/exo1/">Exercise 1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../exos/exo2/">Exercise 2</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendix</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../bib/">Webography</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Lct. Git</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Introduction</li>
+      <li class="breadcrumb-item active">Version Control?</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="version-control">Version Control?<a class="headerlink" href="#version-control" title="Permanent link">&para;</a></h1>
+<h2 id="what-is-a-version-control-system-vcs">What is a Version Control System (VCS)?<a class="headerlink" href="#what-is-a-version-control-system-vcs" title="Permanent link">&para;</a></h2>
+<p>A <strong>Version Control System (VCS)</strong> is a tool that helps manage changes to files (usually plain text files such as source code) over time. It keeps track of every modification to the code in a special database. If a mistake is made, developers can compare earlier versions of the code to help fix the mistake while minimizing disruption to all team members.</p>
+<h3 id="key-benefits-of-using-a-vcs">Key Benefits of Using a VCS<a class="headerlink" href="#key-benefits-of-using-a-vcs" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Track Changes</strong>: Record and view the history of changes to files, allowing you to see who made changes and when.</li>
+<li><strong>Collaboration</strong>: Multiple team members can work on the same project without overwriting each other's work.</li>
+<li><strong>Revert Changes</strong>: Undo changes and revert to previous versions if necessary.</li>
+<li><strong>Branching and Merging</strong>: Create branches to work on different features or fixes independently, and merge them back into the main project when ready.</li>
+<li><strong>Backup</strong>: Acts as a backup by storing all versions of the files, which can be restored if something goes wrong.</li>
+</ul>
+<h3 id="types-of-vcs">Types of VCS<a class="headerlink" href="#types-of-vcs" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p><strong>Local VCS</strong>:</p>
+<ul>
+<li>Stores changes in a database on your local machine.</li>
+<li>Simple but can be problematic when collaborating with others.</li>
+<li>Examples: RCS</li>
+</ul>
+</li>
+<li>
+<p><strong>Centralized VCS (CVCS)</strong>:</p>
+<ul>
+<li>Uses a central server to store all versions of a project's files.</li>
+<li>Allows collaboration but can be a single point of failure (if the server goes down).</li>
+<li>Examples: CVS, SVN (Subversion), Perforce</li>
+</ul>
+</li>
+<li>
+<p><strong>Distributed VCS (DVCS)</strong>:</p>
+<ul>
+<li>Every collaborator has a local copy of the entire history of the project.</li>
+<li>Offers better collaboration and redundancy (no single point of failure).</li>
+<li>Examples: Git, Mercurial (Hg), Fossil, Bazaar, BitKeeper</li>
+</ul>
+</li>
+</ol>
+<h3 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h3>
+<p>A VCS is essential for any software development project as it improves collaboration, provides a history of changes, enables efficient workflow through branching and merging, and serves as a reliable backup system.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../.." class="btn btn-neutral float-left" title="Intro"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../basics/" class="btn btn-neutral float-right" title="Basics">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../.." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../basics/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Remote Repositories - Lct. Git</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Remote Repositories";
+        var mkdocs_page_input_path = "tutos/remotes.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Lct. Git
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="" href="../../..">MobiSyst <</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Intro</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Introduction</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vcs/">Version Control?</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Git</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../basics/">Basics</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Remote Repositories</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../merge/">Merging</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../commands/">Useful Commands</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../workflows/">Workflows</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../tips/">Tips</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Practice</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../exos/exo1/">Exercise 1</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../exos/exo2/">Exercise 2</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendix</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../bib/">Webography</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Lct. Git</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Git</li>
+      <li class="breadcrumb-item active">Remote Repositories</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="remote-repositories">Remote Repositories<a class="headerlink" href="#remote-repositories" title="Permanent link">&para;</a></h1>
+<h2 id="remotes">Remotes<a class="headerlink" href="#remotes" title="Permanent link">&para;</a></h2>
+<p>A git repository can have remotes i.e. distant git repositories to exchange with.</p>
+<p>Obviously, a locally created repository (using git init for example) doesn't have any remote.</p>
+<p>List remotes of a local git repository:</p>
+<pre><code class="language-console">$ git remote -v
+</code></pre>
+<p>To simplify the management of remote git repositories, let's use GitHub.</p>
+<h2 id="github">GitHub<a class="headerlink" href="#github" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Documentation</p>
+<p><a href="https://docs.github.com/">https://docs.github.com/</a></p>
+</div>
+<p><strong>GitHub</strong> is a web-based platform that hosts git repositories and gives access to them.
+It allows you to store your repositories online and collaborate with others.</p>
+<h2 id="creating-and-cloning-your-first-github-repository">Creating and cloning your first GitHub repository<a class="headerlink" href="#creating-and-cloning-your-first-github-repository" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Create an account on <a href="https://github.com">https://github.com</a></li>
+<li>Create a repository named MyFirstRepository</li>
+<li>Copy the HTTPS URL of this new repository</li>
+<li>Clone this repository on your machine using this HTTPS URL</li>
+</ol>
+<pre><code class="language-console">$ git clone https://github.com/bobleponge/MyFirstRepository.git
+$ cd MyFirstRepository
+$ git remote -v
+origin  https://github.com/bobleponge/MyFirstRepository.git (fetch)
+origin  https://github.com/bobleponge/MyFirstRepository.git (push)
+</code></pre>
+<p>Contrary to a locally created repository (using git init), a cloned repository has a remote repository named <strong>origin</strong> automatically configured.
+This allows you to <strong>fetch</strong>, <strong>push</strong> or <strong>pull</strong> from this remote repository.</p>
+<div class="admonition note">
+<p class="admonition-title">Documentation</p>
+<p><a href="https://www.atlassian.com/git/tutorials/syncing">https://www.atlassian.com/git/tutorials/syncing</a></p>
+</div>
+<p><img alt="Git operations" src="../../imgs/git-operations.webp" /></p>
+<p><em>Git operations (credit: <a href="https://web.archive.org/web/20250120163206/https://glasskube.dev/guides/git/">glasskube.dev</a>)</em></p>
+<p>Specific GitHub operations:</p>
+<ul>
+<li><strong>Fork</strong>: A personal copy of someone else's repository.</li>
+<li><strong>Pull Request</strong>: A request to merge changes from one branch to another, often used for code review.</li>
+</ul>
+<h2 id="authentication">Authentication<a class="headerlink" href="#authentication" title="Permanent link">&para;</a></h2>
+<p>Accessing a GitHub remote repository requires either an HTTPS or SSH remote URL (cf. <a href="https://docs.github.com/en/get-started/getting-started-with-git/about-remote-repositories">doc</a>).
+In both cases, you need to deal with authentication.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>GitHub does not accept your account password for git operations.
+You must use a token (HTTPS) or a SSH key.</p>
+</div>
+<h3 id="https">HTTPS<a class="headerlink" href="#https" title="Permanent link">&para;</a></h3>
+<p>With HTTPS URLs, you authenticate with a <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">Personal Access Token</a> instead of your password.
+The simplest way to create and store such a token is to use the <a href="https://cli.github.com/">GitHub CLI</a> (<code>gh</code>):</p>
+<pre><code class="language-console">$ gh auth login
+</code></pre>
+<p>Choose <code>GitHub.com</code>, then <code>HTTPS</code>, and accept to authenticate git with your GitHub credentials.
+<code>gh</code> then acts as a git credential helper: git commands on GitHub HTTPS URLs no longer ask for a password.</p>
+<h3 id="ssh">SSH<a class="headerlink" href="#ssh" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Documentation</p>
+<p><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">https://docs.github.com/en/authentication/connecting-to-github-with-ssh</a></p>
+</div>
+<p>The SSH method in a nutshell:</p>
+<pre><code class="language-console">$ ssh-keygen -t ed25519 -f ~/.ssh/id_github -C &quot;bob@leponge.fr&quot;
+
+$ ls ~/.ssh/id_github*
+id_github           # &lt;- private key, never ever share it
+id_github.pub       # &lt;- public key
+</code></pre>
+<p><code>ssh-keygen</code> asks for a passphrase that protects your private key (recommended, an empty passphrase is possible).</p>
+<p>Since the key does not have a default name, tell SSH to use it for GitHub by adding these lines to <code>~/.ssh/config</code>:</p>
+<pre><code>Host github.com
+    IdentityFile ~/.ssh/id_github
+</code></pre>
+<p>Then, add the content of the public key (<code>~/.ssh/id_github.pub</code>) in your GitHub Settings under the <em>SSH and GPG keys</em> section, and check the connection:</p>
+<pre><code class="language-console">$ ssh -T git@github.com
+Hi bobleponge! You've successfully authenticated, but GitHub does not provide shell access.
+</code></pre>
+<p>You can then use SSH URLs to access remote git repositories on GitHub such as:</p>
+<pre><code class="language-console">$ git remote -v
+origin  git@github.com:xxx/yyy.git (fetch)
+origin  git@github.com:xxx/yyy.git (push)
+</code></pre>
+<p>An existing local repository can switch from an HTTPS to an SSH URL with:</p>
+<pre><code class="language-console">$ git remote set-url origin git@github.com:xxx/yyy.git
+</code></pre>
+<h2 id="operations-involving-remote-repositories">Operations involving remote repositories<a class="headerlink" href="#operations-involving-remote-repositories" title="Permanent link">&para;</a></h2>
+<h3 id="clone-and-fork">Clone and Fork<a class="headerlink" href="#clone-and-fork" title="Permanent link">&para;</a></h3>
+<p>Create a local copy of a remote repository.</p>
+<pre><code class="language-console">$ git clone https://github.com/mivinci/pacman.git
+</code></pre>
+<p>You can commit your own modifications to this game locally.
+However, you cannot push your commits directly to this repository nor propose them.</p>
+<p>To contribute to a repository on which you do not have rights, you should:</p>
+<ol>
+<li>Through GitHub, <strong>fork</strong> this repository on your GitHub account</li>
+<li>Clone your own repository locally</li>
+<li>Push your commits to your repository</li>
+<li>Through GitHub, you can then issue a pull request from one of your branches to the originally forked repository</li>
+</ol>
+<h3 id="push">Push<a class="headerlink" href="#push" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Documentation</p>
+<p><a href="https://github.com/git-guides/git-push">https://github.com/git-guides/git-push</a></p>
+</div>
+<p>You must have rights on the remote repository to push your local commits into it.</p>
+<p>Send local commits on the current branch to a remote repository:</p>
+<pre><code class="language-console">$ git status
+On branch bugFix
+nothing to commit, working tree clean
+
+$ git branch -a
+* bugFix
+  main
+  remotes/origin/HEAD -&gt; origin/main
+  remotes/origin/main
+</code></pre>
+<p>We worked on the bugFix branch and committed everything locally (our workspace is clean).
+By default, git push sends commits to the remote named origin.
+But, we cannot push directly since origin does not contain any bugFix branch.</p>
+<pre><code class="language-console">$ git push
+fatal: The current branch bugFix has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin bugFix
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+</code></pre>
+<p>If the current branch does not exist on origin, you should specify it:</p>
+<pre><code class="language-console">$ git push --set-upstream origin bugFix
+</code></pre>
+<p>If the branch already exists on the remote, git push is enough.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>With the following setting, a simple <code>git push</code> automatically creates the branch on origin when needed:</p>
+<p><code>console
+$ git config --global push.autoSetupRemote true</code></p>
+</div>
+<h3 id="pull">Pull<a class="headerlink" href="#pull" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Documentation</p>
+<p><a href="https://github.com/git-guides/git-pull">https://github.com/git-guides/git-pull</a></p>
+</div>
+<p>Get remote commits into a local repository and update the corresponding workspace.</p>
+<p>Example:</p>
+<pre><code class="language-console">$ git pull
+remote: Enumerating objects: 17, done.
+remote: Counting objects: 100% (17/17), done.
+remote: Compressing objects: 100% (6/6), done.
+remote: Total 15 (delta 1), reused 15 (delta 1), pack-reused 0
+Unpacking objects: 100% (15/15), 1.97 KiB | 503.00 KiB/s, done.
+From github.com:bobleponge/MyFirstRepository
+   5647bb3..26292da  main       -&gt; origin/main
+hint: You have divergent branches and need to specify how to reconcile them.
+hint: You can do so by running one of the following commands sometime before
+hint: your next pull:
+hint:
+hint:   git config pull.rebase false  # merge
+hint:   git config pull.rebase true   # rebase
+hint:   git config pull.ff only       # fast-forward only
+hint:
+hint: You can replace &quot;git config&quot; with &quot;git config --global&quot; to set a default
+hint: preference for all repositories. You can also pass --rebase, --no-rebase,
+hint: or --ff-only on the command line to override the configured default per
+hint: invocation.
+fatal: Need to specify how to reconcile divergent branches.
+</code></pre>
+<p>When your local branch and the remote branch both have new commits (divergent branches), git asks you to choose a default policy to reconcile them: merge, rebase or fast-forward only.
+I usually rebase my local commits on top of the remote commits (simpler history, see <a href="../merge/">Merging</a>):</p>
+<pre><code class="language-console">$ git config --global pull.rebase true
+</code></pre>
+<h2 id="take-away">Take away<a class="headerlink" href="#take-away" title="Permanent link">&para;</a></h2>
+<p>Typical work session involving one branch only:</p>
+<ol>
+<li><code>git pull</code>, resync your local repository and workspace with origin (get commits from others)</li>
+<li>work</li>
+<li><code>git add</code> and <code>git commit</code> (go back to 2 if more work is needed)</li>
+<li><code>git pull</code> resync and resolve conflicts if needed</li>
+<li><code>git push</code> send all your new commits to origin</li>
+<li>you can stop working here since your workspace is clean and all your commits have been pushed remotely</li>
+</ol>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../basics/" class="btn btn-neutral float-left" title="Basics"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../merge/" class="btn btn-neutral float-right" title="Merging">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../basics/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../merge/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
