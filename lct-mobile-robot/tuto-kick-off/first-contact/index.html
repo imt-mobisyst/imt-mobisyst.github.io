@@ -69,9 +69,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/parameters/">Parameters</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/camera-driver/">Camera Driver</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/vision/">Vision</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/3d-simulation/">3D Simulation</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Mastering</span></p>
@@ -89,16 +87,9 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../../challenge/kick-off/">Kick-off</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/challenge-1on2/">Challenge 1</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/challenge-2on2/">Challenge 2</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/challenge-factory/">The Factory Challenge</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../challenge/d-day/">Demo-Day</a>
-                  </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Water Polutent</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../../challenge-water/kick-off/">Kick-off</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Appendix</span></p>
@@ -187,6 +178,7 @@ The explorer should contain the <code>playground</code> directory with your <spa
 For that, we need the <em>ROS</em> client Python package (<code>rclpy</code>) for initializing <em>ROS</em> and creating nodes, and all the packages defining all the types of messages the program should manipulate (only simple string message on our example).</p>
 <p>At the end the first <code>hello world</code> program will look like:</p>
 <pre><code class="language-python">#!/usr/bin/python3
+import time
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
@@ -225,7 +217,11 @@ if __name__ == &quot;__main__&quot;:
 </code></pre>
 <p>The talker waits until a subscriber (here <code>ros2 topic echo</code>) is connected to <code>testTopic</code> before publishing its message, then it ends.
 Without this waiting loop, the message would be published before the connection is established and it would be lost.
-Notice also that the talker node needs to be active when <code>ros2 topic echo testTopic</code> is started, otherwise <code>ros2 topic</code> ends because it cannot determine the type of <code>testTopic</code>.</p>
+This is exactly how the <code>ros2 topic pub --once</code> command proceeds (<a href="https://github.com/ros2/ros2cli/blob/jazzy/ros2topic/ros2topic/verb/pub.py">source code</a>).
+You can compare with your talker by running, in place of <code>python3 playground/talker.py</code>:</p>
+<pre><code class="language-sh">ros2 topic pub --once testTopic std_msgs/msg/String &quot;{data: 'Hello World'}&quot;
+</code></pre>
+<p>Notice also that the talker node needs to be active when <code>ros2 topic echo testTopic</code> is started, otherwise <code>ros2 topic</code> ends because it cannot determine the type of <code>testTopic</code>.</p>
 <p>Also, the <code>String</code> message description (i.e. composed of a single <code>data</code> attribute)
 comes from <a href="https://index.ros.org/p/std_msgs/">index.ros.org</a>,
 aside from the other standard message types of <code>std_msgs</code>.</p>

@@ -69,9 +69,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/parameters/">Parameters</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/camera-driver/">Camera Driver</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/vision/">Vision</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/3d-simulation/">3D Simulation</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Mastering</span></p>
@@ -89,16 +87,9 @@
               <ul class="current">
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">Kick-off</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../challenge-1on2/">Challenge 1</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../challenge-2on2/">Challenge 2</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../challenge-factory/">The Factory Challenge</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../d-day/">Demo-Day</a>
-                  </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Water Polutent</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../../challenge-water/kick-off/">Kick-off</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Appendix</span></p>
@@ -138,145 +129,59 @@
               
                 <h1 id="challenge-kick-off">Challenge Kick-Off</h1>
 <p>The challenge aims at making learners develop a first robotic project.
-In the end, both the execution of the proposed solution and the source code with documentation will be evaluated.</p>
+Both the execution of the proposed solution and the source code with documentation will be evaluated.</p>
 <p>The main objectives of the project consist of:</p>
 <ul>
 <li>Control a robot in a cluttered environment</li>
 <li>Map a static environment</li>
-<li>Detect all the <strong>Nuka-Cola</strong> bottles</li>
-<li>Estimate the position of all the <strong>Nuka-Cola</strong> in the map</li>
-<li>Optimize the exploration strategy</li>
+<li>Interact with the smart factory</li>
+<li>Deliver pieces</li>
+<li>Optimize the path planning and delivery</li>
 </ul>
-<!-- <https://www.myminifactory.com/object/3d-print-fallout-nuka-cola-15616> -->
-
-<p><img alt="" src="https://cdn.myminifactory.com/assets/object-assets/579fca2a374fc/images/720X720-7a4418213f3ce580bb21f641c36650bd5eb8cdb3.jpg" /></p>
-<p>Challenges are proposed to increase sequentially the complexity of the expected solution,
-but first the students have to structure their developping environment...</p>
-<h2 id="create-a-group">Create a group</h2>
-<p>As a first move, you have to constitute a group of <span class="arithmatex">\(3\)</span> developers.
-Record the created group on a shared document: <a href="https://edit.drods.net/bHsljp_WRx-2sasNbbZceA">groups' doc</a>.</p>
-<ul>
-<li>Create a new section for your group</li>
-<li>Record the name of the machine and the pibot you use and the names of each member of the group.</li>
-<li>The number of the pibot matches the number identifying a group and it must be used as <code>ROS_DOMAIN_ID</code>.</li>
-<li>Attributs a role to each of the group members:<ul>
-<li><strong>Navigation</strong> - Responcible for the good robot navigation.</li>
-<li><strong>Localization</strong> - Responcible for the good localization of objects to detect.</li>
-<li><strong>Integration</strong> - Responcible for the good integration of the overall architecture.</li>
-</ul>
-</li>
-</ul>
-<h2 id="generate-a-working-environment">Generate a working environment</h2>
-<p>We ask each group to use <code>git</code> and share their work with professors through <a href="https://github.com/">github</a> (because it is the reference) (or <a href="https://gitlab.com">gitlab</a> at the student request, because it is open).</p>
-<p>Git is a versioning program working in a distributed way.
+<p>Students have to structure their development environment.</p>
+<h2 id="a-working-environment">A working environment</h2>
+<p>A group consists of 2 students.</p>
+<p>Each group must use <code>git</code> and share their work with professors through <a href="https://github.com/">GitHub</a> (the reference platform), or <a href="https://gitlab.com">GitLab</a> at the students' request (an open-source alternative).</p>
+<p>Git is a version control program working in a distributed way.
 "Git is software for tracking changes in any set of files, usually used for coordinating work among programmers collaboratively developing source code during software development." <a href="https://en.wikipedia.org/wiki/Git">Wikipedia-2021-12-6</a>.</p>
 <ul>
-<li>Official web site: <a href="https://git-scm.com/">git-scm.com</a></li>
-<li>git basics: <a href="https://git-scm.com/videos">in video</a></li>
+<li><a href="https://imt-mobisyst.github.io/lct-git/">git lecture</a></li>
+<li><a href="https://git-scm.com/">git-scm.com</a></li>
+<li><a href="https://git-scm.com/videos">git basics in video</a></li>
 </ul>
-<p>Potentially the developers can share some of the versions there developed (or all) by installing an extra <code>git</code> on a shared server.
-<code>github</code> is certainly the most famous web git-solution (but you can install for instance a web application as <code>gitlab</code>  on your own server for instance).
-Notice that <code>gitlab</code> is both an open solution you can deploy on your own server and a web-service (<code>gitlab.com</code>) you can use.
-For this lecture, you will use <code>github</code> or <code>gitlab.com</code>, no other solution would be accepted.</p>
-<ul>
-<li>(Each of the developers) Create a github account.</li>
-<li>(One of the developers) Create a new repository on <code>github</code> and invite the teammates. Choose a name referring the group (for instance <code>uvlarm-machinename</code>), the idea is to propose a repository name clear but different from a group to another.</li>
-<li>(Each of the developers) Clone locally.</li>
-</ul>
-<p>In developpers terminals:</p>
-<pre><code class="language-sh">cd your-ros-workspace
-git clone https://my.github.url/uvlarm-machinename.git
+<p>Your repository has to match a <strong>ROS meta-package</strong> (i.e. a directory composed of other directories, each of them matching a ROS package).
+The repository will be cloned next to the LARM packages (<code>pkg-tbot</code>).
+So clone your repository in your ROS workspace directory (<code>~/ros_space</code>) and then create as many packages as you want inside.</p>
+<pre><code class="language-console">cd ~/ros_space
+git clone git@github.com:&lt;account&gt;/uvlarm-machinename.git
+cd uvlarm-machinename
 </code></pre>
-<ul>
-<li>(One of the developers) Invite the professor (or set the repository public) - github group: imt-mobisyst</li>
-<li>(One of the developers) Reccord the url in the shared document: (2023-2024 groups).</li>
-</ul>
-<p>You can then, work with visual studio code.
-By opening a the project <code>uvlarm-machinename</code>, <em>VSCode</em> will recognise the git repository (i.e. the presence of hiden <code>.git</code> directory).
-<em>VSCode</em> is also capable of managing a secure connection between your machine and github.</p>
-<pre><code class="language-sh">code uvlarm-machinename
-</code></pre>
-<p>Optionaly, you can configure <code>ssh</code> access: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/about-ssh</p>
-<h3 id="initialize">Initialize:</h3>
-<p>Your repository has to match a meta <strong>ROS-package</strong> (i.e. a directory composed by other directories each of them matching a ros-package).
-The repository would be cloned aside of the larm packages (<code>pkg-tbot</code>).
-So clone your repository in the <code>your-ros-workspace</code> directory and then create as many packages you want inside.</p>
-<pre><code class="language-console">cd ~/your-ros-workspace
-git clone github/uvlarm-machinename.git
-</code></pre>
-<p>(One of the developers) Initialize a <code>README.md</code> file in Mardown at least with a simple tittle and refering the developers (cf. <a href="https://fr.wikipedia.org/wiki/Markdown">Markdown syntax</a>):</p>
-<pre><code class="language-sh">echo &quot;# grp-`machinename` repository for the UV-LARM&quot; &gt; README.md
+<p>Replace <code>&lt;account&gt;</code> and <code>uvlarm-machinename</code> by your GitHub account and repository name (the SSH URL is given by the green <em>Code</em> button of your repository on GitHub).</p>
+<p>(One of the developers) Initialize a <code>README.md</code> file in Markdown with at least a simple title and the names of the developers (cf. <a href="https://fr.wikipedia.org/wiki/Markdown">Markdown syntax</a>):</p>
+<pre><code class="language-sh">echo &quot;# grp-machinename repository for the UV-LARM&quot; &gt; README.md
 git add README.md
 </code></pre>
-<p>It is possible then to push on the server your first commit.
-One commit refer to one version of your project, you can (must) generate has versions has you want.
-A commit do not have to serve a functional version of your works.
-It could be transitive commit.
-And most importantly git is capable to re-generate any of your commits, so do not hesitate to commit continuously...</p>
-<pre><code class="language-console">git commit -am &quot;Initialize README file&quot;
+<p>It is then possible to push your first commit on the server.
+One commit refers to one version of your project, you can (must) generate as many versions as you want.
+A commit does not have to be a functional version of your work.
+It can be an intermediate commit.
+And most importantly, git is able to restore any of your commits, so do not hesitate to commit continuously...</p>
+<pre><code class="language-console">git commit -m &quot;Initialize README file&quot;
+git push
+</code></pre>
+<p>The repository is empty on GitHub until this first push, so do not <code>pull</code> before it (git would fail with <em>no such ref was fetched</em>).
+Afterwards, always <code>pull</code> before you <code>push</code>:</p>
+<pre><code class="language-console">git commit -am &quot;Describe your changes&quot;
 git pull
 git push
 </code></pre>
-<p>All the other developers can now <code>pull</code> the new version (typically, in the <em>IMT</em> computers)....</p>
-<h3 id="new-package">New package:</h3>
-<p>Then you can go inside your repository and create a new ros package:</p>
-<pre><code class="language-console">cd larm-machinename
-ros2 pkg create ... # cf. package tutorial
-</code></pre>
-<p>A new directory <code>my_amasing_pkg</code> appears:</p>
-<p>The <code>git status</code> command informs you that this package is not followed by <code>git</code>. Let correct that.</p>
-<pre><code class="language-console">git add my_amasing_pkg
-git commit -am &quot;Initializing my_amasing_pkg&quot;
-</code></pre>
-<p>Strange, nothing changes on my <code>github</code> repo.
-The git repo on <code>github</code> is a different entity than the one on your computer.
-You have to manually synchronize then when you want to share your work with the command <code>pull</code>  and <code>push</code>.
-Try-it.</p>
-<p>Now you can <code>commit</code>, <code>pull</code>, <code>push</code> as often as possible (and <code>add</code> if you have some new files...).</p>
-<!--
-To relax this constraint you can add a simple shell script in your working directory...
-
-
-<pre><code class="language-consol">cd uvlarm-machinename # go to uvlarm-machinename
-touch build    # create a file named make.sh
-chmod +x build # make the file executable
-</code></pre>
-
-
-edit `build` and add the following code:
-
-
-<pre><code class="language-consol">#!/usr/bin/env bash
-cd ..
-colcon build
-
-</code></pre>
-
-
-Now a `./build` performed from the root directory of your repository would do the job (you can `add`, `commit`, `pull`, `push`, `build` from the same location).
-
-< ! - -
-
-## Agile software development
-
-Agile software development aims at breaking with traditional project management by preferring:
-
-- **Individuals and Interactions** over processes and tools
-- **Working Software** over comprehensive documentation
-- **Customer Collaboration** over contract negotiation
-- **Responding to Change** over following a plan
-
-The main feature of Agile Software Development consists of iterative development by moving forward incrementally
-and by delivering operational versions frequently.
-
-More on [WikiPedia](https://en.wikipedia.org/wiki/Agile_software_development).
--->
+<p>All the other developers can now <code>pull</code> the new version (typically, on the <em>IMT</em> computers)...</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="../../tuto-mastering/multibot/" class="btn btn-neutral float-left" title="MultiRobot"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../challenge-1on2/" class="btn btn-neutral float-right" title="Challenge 1">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../challenge-factory/" class="btn btn-neutral float-right" title="The Factory Challenge">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -302,7 +207,7 @@ More on [WikiPedia](https://en.wikipedia.org/wiki/Agile_software_development).
       <span><a href="../../tuto-mastering/multibot/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="../challenge-1on2/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../challenge-factory/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

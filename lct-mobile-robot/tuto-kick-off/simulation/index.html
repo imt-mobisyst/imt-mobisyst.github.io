@@ -69,9 +69,7 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/parameters/">Parameters</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/camera-driver/">Camera Driver</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/vision/">Vision</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/3d-simulation/">3D Simulation</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Mastering</span></p>
@@ -89,16 +87,9 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../../challenge/kick-off/">Kick-off</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/challenge-1on2/">Challenge 1</a>
-                  </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/challenge-2on2/">Challenge 2</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/challenge-factory/">The Factory Challenge</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../challenge/d-day/">Demo-Day</a>
-                  </li>
-              </ul>
-              <p class="caption"><span class="caption-text">Water Polutent</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="reference internal" href="../../challenge-water/kick-off/">Kick-off</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Appendix</span></p>
@@ -205,64 +196,6 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 <p>Use the keys displayed in the terminal to drive the robot.
 Check that the robot moves in Stage and that its pose and laser scans are updated in RViz.</p>
 <p><strong>Question:</strong> How do velocity commands travel from <code>teleop_twist_keyboard</code> to the simulated robot? Identify the relevant topic, message type, publisher, and subscriber.</p>
-<h2 id="gazebo-simulator">Gazebo Simulator</h2>
-<p><a href="http://gazebosim.org/">Gazebo</a> is a 3D simulator.
-It makes it possible to rapidly test algorithms, design robots, perform regression testing, and train AI systems using realistic scenarios.
-Gazebo is integrated with ROS and supports various robots out of the box.</p>
-<p>Gazebo is heavily used by the DARPA challenges (cf. <a href="https://en.wikipedia.org/wiki/Gazebo_simulator">Wikipedia</a>).
-You can see videos online (<a href="https://www.youtube.com/watch?v=v6-heLIg85o">example</a>) and even load the maps and robot model that are available.</p>
-<h2 id="gazebo-installation">Gazebo Installation</h2>
-<p>Verify that <em>Gazebo</em> is installed using:</p>
-<pre><code class="language-gz">dpkg -l | grep gz
-ros2 pkg prefix ros_gz
-</code></pre>
-<p>It should point severals <code>jazzy-gz</code> and <code>ros-gz</code> packages, then where <code>ros-gz</code> is installed.
-In fact, the meta package to install is <code>ros-gz</code>.</p>
-<pre><code class="language-sh">sudo apt install ros-jazzy-ros-gz
-</code></pre>
-<p>To notice that, at anytime, and mainly when <code>colcon build</code> points missing dependancy, it is possible to install them using:</p>
-<pre><code class="language-sh">sudo apt install &lt;pakage_name&gt;
-source /opt/ros/jazzy/setup.bash # or ./your_workspace/install/setup.bash 
-</code></pre>
-<h2 id="launch-your-first-gazebo-simulation">Launch your first Gazebo Simulation</h2>
-<p>We propose some configuration into a <code>pkg-tsim</code> project, including a <code>tbot_sim</code> <em>ROS2</em> package.</p>
-<pre><code class="language-sh">cd ~/ros_space
-git clone https://github.com/imt-mobisyst/pkg-tsim
-colcon build
-source ./install/setup.bash
-</code></pre>
-<p>Then, you can launch a preconfigured simulation:</p>
-<pre><code class="language-console">ros2 launch tbot_sim challenge-1.launch.py
-</code></pre>
-<p>Look at the content of this launch file <a href="https://github.com/imt-mobisyst/pkg-tsim/blob/master/tbot_sim/launch/challenge-1.launch.py">here</a>.
-We can see that Gazebo/ROS supports loading a world file describing the simulation environment and spawn elements such as robots.
-This simulation spawns a robot configured like a <code>tbot</code> i.e. it is equipped with a laser range finder and a camera (kinect).
-The interaction with the simulation will operate through ROS topics as it would be with a real robot with real equipment.</p>
-<h2 id="quiz-on-challenge-1">Quiz on challenge 1</h2>
-<p>While the challenge 1 simulation is running:</p>
-<blockquote>
-<p>Question: which topics are available i.e published by Gazebo?</p>
-</blockquote>
-<p>Hint: an infinite loop safely` is a versatile and powerful tool to display data published in topics.
-Launch it:</p>
-<pre><code class="language-console">rviz2
-</code></pre>
-<blockquote>
-<p>Question: How to configure <code>rviz2</code> to visualize the laser scans?</p>
-</blockquote>
-<p>Be careful, ensure that <code>Global Option</code> / <code>Fixed frame</code> is correctly set to <code>base_link</code>.</p>
-<blockquote>
-<p>Question: why is this important? (hint: check your <code>tf</code> using <code>ros2 run tf2_tools view_frames</code>)</p>
-</blockquote>
-<p>You can also display the <code>tf</code> in <code>rviz2</code> directly.</p>
-<blockquote>
-<p>Question: How to visualize camera images using <code>rqt</code>?</p>
-</blockquote>
-<p><img alt="rviz2" src="../../files/SLAM/rviz_laserscan.png" /></p>
-<h2 id="controlling-the-simulated-robot">Controlling the Simulated Robot</h2>
-<p>Launch a simple node to control the simulated robot using keyboard:</p>
-<pre><code class="language-console">ros2 run teleop_twist_keyboard teleop_twist_keyboard
-</code></pre>
 <h2 id="tuto_sim">tuto_sim</h2>
 <p>Create a launch file that starts the appropriate configuration: the <code>challenge-1</code>, a configured <code>rviz2</code> displaying laser scans and the <code>teleop</code>.
 We will prefer YAML format for launch file.</p>
