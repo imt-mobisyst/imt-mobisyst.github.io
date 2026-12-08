@@ -149,7 +149,7 @@ So a good practice consists of configuring your terminal prompt to clearly displ
 <p>Add the following 2 lines into your <code>~/.bashrc</code> file.
 The bash run command file (<code>~/.bashrc</code>) is a good tool to configure all your terminal with common environment variables and configurations.</p>
 <pre><code class="language-bash"># Tuned prompt:
-PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:($ROS_AUTOMATIC_DISCOVERY_RANGE::$ROS_DOMAIN_ID)\[\033[01;34m\]\w\[\033[00m\].\n\$ '
+PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:($ROS_AUTOMATIC_DISCOVERY_RANGE::$ROS_DOMAIN_ID)\[\033[01;34m\]\w\[\033[00m\]\n\$ '
 </code></pre>
 <h2 id="python-api">Python API</h2>
 <p><em>ROS</em> includes more elements, components like <em>services</em> and <em>actions</em>, features like <em>parameters</em> or tools to debug (<em>rqt_console</em>), visualize (<em>rviz2</em>), launch configurations of nodes (launch) or recording topics (<em>bag</em>).

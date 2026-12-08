@@ -128,9 +128,6 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="the-factory-challenge">The Factory Challenge</h1>
-<blockquote>
-<p><strong>Draft</strong>: this page is a work in progress. It describes the challenge being designed for this year and the elements still to be developed.</p>
-</blockquote>
 <h2 id="overview">Overview</h2>
 <p>The goal of the challenge is to develop a mobile robot that delivers pieces in a <strong>Smart Factory</strong> (SF).</p>
 <p>The Smart Factory is a ROS2 node, provided by the teachers, that knows the factory layout and the orders (pieces to deliver).
@@ -162,7 +159,14 @@ Each robot talks to the SF through ROS2 topics and services:</p>
 <li><strong>Simulation</strong>: A Stage world of the factory, consistent with the scenario file (same stations and docks).</li>
 <li><strong>Deployment</strong>: During demos, a single SF runs on a teacher PC and joins the <code>ROS_DOMAIN_ID</code> of each robot (parameter <code>domain_ids</code>). Groups run their own SF locally, on their own domain, to develop.</li>
 </ul>
-<h2 id="smart-factory-ros2-interface-draft">Smart Factory ROS2 interface (draft)</h2>
+<h3 id="the-factory-map-transform">The <code>factory</code> → <code>map</code> transform</h3>
+<p><img alt="Sequence of the factory → map transform" src="../tf-factory-map.svg" /></p>
+<p><em>The robot starts on its dock, so slam_toolbox puts the origin of <code>map</code> on the dock (0, 1).
+The robot registers and gets its dock pose in the <code>factory</code> frame (2, 3).
+It converts the angle θ into a quaternion (4) and publishes the static transform <code>factory</code> → <code>map</code> (5).
+It can then get its own pose in the factory with a TF lookup <code>factory</code> → <code>base_link</code> (6) and send it to the SF (7).
+Green: automatic. Blue: to be coded by the students.</em></p>
+<h2 id="smart-factory-ros2-interface">Smart Factory ROS2 interface</h2>
 <p>All names are given relative to the SF namespace <code>/factory</code>.
 The SF provides the same services and topics on each <code>ROS_DOMAIN_ID</code> it joins: from the robot point of view, the SF is simply on its own domain.
 All poses are <code>geometry_msgs/Pose2D</code> expressed in the <code>factory</code> frame.
@@ -290,8 +294,8 @@ orders:
 <ul>
 <li>At the root of the repository, a <code>README.md</code> file introducing the project.</li>
 <li>A <code>grp_pibotXX</code> ROS2 package containing:<ul>
-<li>a launch file <code>simulation_v3_launch.yaml</code> for the demonstration in the Stage factory;</li>
-<li>a launch file <code>tbot_v3_launch.yaml</code> for the demonstration with a Turtlebot;</li>
+<li>a launch file <code>simulation_launch.yaml</code> for the demonstration in the Stage factory;</li>
+<li>a launch file <code>tbot_launch.yaml</code> for the demonstration with a Turtlebot;</li>
 <li>a launch file <code>operator_launch.yaml</code> for visualization on a second PC.</li>
 </ul>
 </li>
