@@ -160,7 +160,7 @@ Each robot talks to the SF through ROS2 topics and services:</p>
 <li><strong>Deployment</strong>: During demos, a single SF runs on a teacher PC and joins the <code>ROS_DOMAIN_ID</code> of each robot (parameter <code>domain_ids</code>). Groups run their own SF locally, on their own domain, to develop.</li>
 </ul>
 <h3 id="the-factory-map-transform">The <code>factory</code> → <code>map</code> transform</h3>
-<p><img alt="Sequence of the factory → map transform" src="../tf-factory-map.svg" /></p>
+<p><img alt="Sequence of the factory → map transform" src="../../files/tf-factory-map.svg" /></p>
 <p><em>The robot starts on its dock, so slam_toolbox puts the origin of <code>map</code> on the dock (0, 1).
 The robot registers and gets its dock pose in the <code>factory</code> frame (2, 3).
 It converts the angle θ into a quaternion (4) and publishes the static transform <code>factory</code> → <code>map</code> (5).
