@@ -1,81 +1,607 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<title>IMT - MobiSyst</title>
-<link href="./style/imt.css" rel="stylesheet"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MobiSyst — IMT Nord Europe</title>
+  <meta name="description" content="Lectures, software, datasets, and ongoing robotics projects from MobiSyst at IMT Nord Europe." />
+  <style>
+    /* ==========================================================================
+       IMT Color Palette & Theme Variables
+       Bleu IMT officiel (Oct. 2024) : #00B8DE | Gris texte : #3C3C3C
+       ========================================================================== */
+    :root {
+      --imt-blue: #00B8DE;
+      --imt-blue-dark: #007D9C;
+      --imt-blue-darker: #00627A;
+      --imt-blue-soft: rgba(0, 184, 222, 0.12);
+      --imt-yellow: #FFD100;
+      --imt-yellow-soft: rgba(255, 209, 0, 0.22);
+
+      --bg: #F7FAFC;
+      --surface: #FFFFFF;
+      --text: #1A232E;
+      --text-body: #3C3C3C;
+      --text-muted: #5F6C7B;
+      --border: #DCE6EC;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+      --max-w: 1080px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0B1520;
+        --surface: #122030;
+        --text: #F1F6FA;
+        --text-body: #D6E1EB;
+        --text-muted: #93A7BA;
+        --border: #20344A;
+
+        --imt-blue-dark: #0089AB;
+        --imt-blue-darker: #00A5CC;
+        --imt-blue-soft: rgba(0, 184, 222, 0.16);
+        --imt-yellow-soft: rgba(255, 209, 0, 0.18);
+
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    /* ==========================================================================
+       Base
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fine barre IMT en haut de page */
+    body::before {
+      content: "";
+      display: block;
+      height: 4px;
+      background: linear-gradient(90deg, var(--imt-blue) 0%, var(--imt-blue) 72%, var(--imt-yellow) 72%, var(--imt-yellow) 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--imt-blue);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       Minimal Header (Brand + GitHub only)
+       ========================================================================== */
+    .topbar {
+      padding: 1.25rem 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .brand-school {
+      font-weight: 500;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      border-left: 1px solid var(--border);
+      padding-left: 0.7rem;
+    }
+
+    .github-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .github-btn:hover {
+      border-color: var(--imt-blue);
+      color: var(--imt-blue-dark);
+    }
+
+    /* ==========================================================================
+       Clean Hero
+       ========================================================================== */
+    .hero {
+      padding: 1.25rem 0 2.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero h1 .accent {
+      color: var(--imt-blue-dark);
+      text-decoration: underline;
+      text-decoration-color: var(--imt-yellow);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .hero h1 .accent {
+        color: var(--imt-blue);
+      }
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 60ch;
+    }
+
+    /* ==========================================================================
+       Sections & Cards Grid
+       ========================================================================== */
+    main {
+      padding-bottom: 4rem;
+    }
+
+    .section {
+      margin-bottom: 2.75rem;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0 0 1.15rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background-color: var(--imt-blue);
+      flex-shrink: 0;
+    }
+
+    .section--wip .section-title::before {
+      background-color: var(--imt-yellow);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 1.15rem;
+    }
+
+    /* ==========================================================================
+       Card (Stable block + Top-right badges + Compact action button)
+       ========================================================================== */
+    .card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(0, 184, 222, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      padding-top: 0.2rem;
+    }
+
+    /* Badges visuels en haut à droite */
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.35rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background-color: var(--imt-blue-soft);
+      color: var(--imt-blue-dark);
+    }
+
+    .badge--yellow {
+      background-color: var(--imt-yellow-soft);
+      color: #7A5800;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .badge {
+        color: #5CE1FF;
+      }
+      .badge--yellow {
+        color: var(--imt-yellow);
+      }
+    }
+
+    .card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0 0 1.25rem;
+      font-size: 0.91rem;
+      color: var(--text-body);
+      flex-grow: 1;
+    }
+
+    /* Bouton compact et bien visible */
+    .card-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 8px;
+      background-color: var(--imt-blue-dark);
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+    }
+
+    .card-btn:hover {
+      /* background-color: var(--imt-blue-darker); */
+      background-color: var(--imt-yellow-soft);
+      color: var(--imt-yellow);
+    }
+
+    .card-btn-arrow {
+      display: inline-block;
+      transition: transform 0.15s ease;
+    }
+
+    .card-btn:hover .card-btn-arrow {
+      transform: translateX(3px);
+    }
+
+    /* ==========================================================================
+       Minimal Footer
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    footer a:hover {
+      color: var(--imt-blue-dark);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       Responsive & Reduced Motion
+       ========================================================================== */
+    @media (max-width: 600px) {
+      .brand-school {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<article>
-<header>
-    <img alt="MobiSyst logo" src="./resources/mb6-logo.svg" /><h2>IMT - Mobile Systems</h2>
-    <h1>An Initiative from <br />IMT Nord-Europe</h1>
-</header>
-<section>
-    <p>This space regroups research and development projects relative to <emph>Autonomous Mobile Systems and Environement Monitoring</emph> conducted at <a href="https://recherche.imt-nord-europe.fr/systemes-numeriques/">IMT Nord-Europe</a>.</p>
-</section>
 
-<section>
-    <h2>Lectures</h2>
+  <!-- En-tête épuré : Logo + GitHub uniquement -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- Tangram géométrique inspiré IMT (Bleu #00B8DE + Jaune #FFD100) -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <polygon points="3,4 15,4 3,16" fill="#00B8DE"/>
+            <polygon points="15,4 21,10 15,16" fill="#FFD100"/>
+            <polygon points="3,20 15,20 15,12" fill="#00B8DE" opacity="0.65"/>
+          </svg>
+        </span>
+        <span>MobiSyst</span>
+        <span class="brand-school">IMT Nord Europe</span>
+      </a>
 
-    <div class="wrapper">
-        <div class="card">
-            <h3 class="card-title">Version Control using Git</h3>
-            <p class="card-content">This lecture proposes a gentle introduction to version control using git.</p>
-            <a class="card-btn" href="./lct-git/">READ MORE</a>
-        </div>
-        <div class="card">
-            <h3 class="card-title">Python Libs. for Science</h3>
-            <p class="card-content">This lecture proposes to revisit Python, considering a usage for data scientists (in French).</p>
-            <a class="card-btn" href="./lct-pls/">READ MORE</a>
-        </div>
-        <div class="card">
-            <h3 class="card-title">Introduction to Mobile Robotics</h3>
-            <p class="card-content">The goal of this course is to teach you how to program a robot. It covers the whole span of programming, from low-level to high-level. The course is organized in challenges with increasing difficulty. Start with the basic ones and make your way up to the final challenges. Good luck young padawan!</p>
-
-            <a class="card-btn" href="./LasagnaBot/">READ MORE</a>
-        </div>
-        <div class="card">
-            <h3 class="card-title">Software Architecture and ROS</h3>
-            <p class="card-content">This lecture is an introduction on how to develop a modular control and supervision software for a mobile platform. The notions are illustrated with tutorials based on Linux/ROS2 and Kobuki/Turtlebot2 robot.</p>
-            <a class="card-btn" href="./lct-mobile-robot/">READ MORE</a>
-        </div>
+      <a class="github-btn" href="https://github.com/imt-mobisyst" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+        </svg>
+        GitHub
+      </a>
     </div>
+  </header>
 
-</section>
-
-<section>
-    <h2>ROS Packages</h2>
-
-    <div class="wrapper">
-        <div class="card">
-            <h3 class="card-title">mb6-space</h3>
-            <p class="card-content">ROS Workspace - The entrance point, it provides the directory designed to include all the other ROS packages directories...</p>
-            <a class="card-btn" href="./mb6-space/">READ MORE</a>
-        </div>
-        <div class="card">
-            <h3 class="card-title">pkg-multibot</h3>
-            <p class="card-content">A package to handle robot fleet.</p>
-            <a class="card-btn" href="./pkg-multibot/">READ MORE</a>
-        </div>
+  <!-- Introduction courte -->
+  <section class="hero">
+    <div class="container">
+      <h1>Mobile Systems &amp; <span class="accent">Robotics</span></h1>
+      <p>Lectures, open-source software, simulation datasets, and ongoing research tools at IMT Nord Europe.</p>
     </div>
-</section>
+  </section>
 
-<section>
-    <h2>In Developpement Projects</h2>
+  <!-- Contenu principal -->
+  <main class="container">
 
-    <div class="wrapper">
-        <div class="card">
-            <h3 class="card-title">TiledLand</h3>
-            <p class="card-content">A polygon-based multi-agent simulation engine written in Python</p>
-            <a class="card-btn" href="./tiledland/">READ MORE</a>
-        </div>
+    <!-- ==================================================================
+         1. LECTURES
+         ================================================================== -->
+    <section class="section" aria-labelledby="sec-lectures">
+      <h2 class="section-title" id="sec-lectures">Lectures</h2>
+      <div class="grid">
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-path">/lct-git/</span>
+            <div class="badges">
+              <span class="badge">Git</span>
+            </div>
+          </div>
+          <h3>Git &amp; Collaborative Workflows</h3>
+          <p>Version control fundamentals, branching strategies, pull requests, and clean repository management for engineering projects.</p>
+          <a class="card-btn" href="./lct-git/">
+            Open lecture <span class="card-btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-path">/lct-python-science/</span>
+            <div class="badges">
+              <span class="badge">Python</span>
+            </div>
+          </div>
+          <h3>Python Libs. for Science</h3>
+          <p>Scientific computing and data analysis in Python: NumPy arrays, SciPy algorithms, Matplotlib visualization, and clean scripting.</p>
+          <a class="card-btn" href="./lct-python-science/">
+            Open lecture <span class="card-btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-path">/LasagnaBot/</span>
+            <div class="badges">
+              <span class="badge">Arduino</span>
+              <span class="badge">ESP32</span>
+            </div>
+          </div>
+          <h3>LasagnaBot</h3>
+          <p>The goal of this course is to teach you how to program a robot from the bottom up. It covers the whole span of programming, from low-level to high-level. Organized in challenges with increasing difficulty. Good luck young padawan!</p>
+          <a class="card-btn" href="./LasagnaBot/">
+            Open lecture <span class="card-btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-path">/lct-mobile-robot/</span>
+            <div class="badges">
+              <span class="badge">ROS 2</span>
+              <span class="badge">Python</span>
+            </div>
+          </div>
+          <h3>Introduction to Mobile Robotics</h3>
+          <p>Modular control and supervision software for mobile platforms (Linux, ROS&nbsp;2, Kobuki/Turtlebot2, SLAM, and robotics challenges).</p>
+          <a class="card-btn" href="./lct-mobile-robot/">
+            Open lecture <span class="card-btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         2. SOFTWARE
+         ================================================================== -->
+    <section class="section" aria-labelledby="sec-software">
+      <h2 class="section-title" id="sec-software">Software</h2>
+      <div class="grid">
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-path">github/pkg-tbot</span>
+            <div class="badges">
+              <span class="badge">ROS 2</span>
+            </div>
+          </div>
+          <h3>Pkg-Tbot</h3>
+          <p>Core ROS&nbsp;2 packages for Turtlebot / Kobuki hardware control and foundational exercises during lab sessions.</p>
+          <a class="card-btn" href="https://github.com/imt-mobisyst/pkg-tbot" target="_blank" rel="noopener noreferrer">
+            View repository <span class="card-btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-path">/mb6-space/</span>
+            <div class="badges">
+              <span class="badge">ROS 2</span>
+            </div>
+          </div>
+          <h3>MB6-Space</h3>
+          <p>Reference ROS&nbsp;2 workspace providing drivers, launch files, and utilities to operate IMT Nord Europe's mobile robot fleet.</p>
+          <a class="card-btn" href="https://github.com/imt-mobisyst/mb6-space/">
+            View repository <span class="card-btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-path">/pkg-multibot/</span>
+            <div class="badges">
+              <span class="badge">ROS 2</span>
+              <span class="badge">Multi-Robot</span>
+            </div>
+          </div>
+          <h3>Pkg-Multibot</h3>
+          <p>DDS communication isolation, discovery servers, bridges, and multi-robot coordination tools under ROS&nbsp;2.</p>
+          <a class="card-btn" href="./pkg-multibot/">
+            Open docs <span class="card-btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         3. DATASETS
+         ================================================================== -->
+    <section class="section" aria-labelledby="sec-datasets">
+      <h2 class="section-title" id="sec-datasets">Datasets</h2>
+      <div class="grid">
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-path">github/MapsForRobotSimulations</span>
+            <div class="badges">
+              <span class="badge">Simulation</span>
+              <span class="badge">Multi-Robot</span>
+            </div>
+          </div>
+          <h3>MapsForRobotSimulations</h3>
+          <p>Curated collection of 2D environments and benchmark occupancy maps used for mobile robot navigation and multi-robot research.</p>
+          <a class="card-btn" href="https://github.com/imt-mobisyst/MapsForRobotSimulations" target="_blank" rel="noopener noreferrer">
+            Browse maps <span class="card-btn-arrow" aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         4. PROJECTS IN DEVELOPMENT
+         ================================================================== -->
+    <section class="section section--wip" aria-labelledby="sec-wip">
+      <h2 class="section-title" id="sec-wip">Projects in Development</h2>
+      <div class="grid">
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-path">/tiledland/</span>
+            <div class="badges">
+              <span class="badge">Simulation</span>
+              <span class="badge">Python</span>
+            </div>
+          </div>
+          <h3>TiledLand</h3>
+          <p>Lightweight polygon-based simulation engine using convex-cell maps for rapid prototyping of navigation and multi-agent algorithms.</p>
+          <a class="card-btn" href="./tiledland/">
+            Open docs <span class="card-btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>IMT Nord Europe</strong> — MobiSyst Team · Pure HTML/CSS portal</span>
+      <a href="https://github.com/imt-mobisyst/imt-mobisyst.github.io" target="_blank" rel="noopener noreferrer">Edit on GitHub</a>
     </div>
-</section>
+  </footer>
 
-<section>
-    <p>On github: <a href="https://github.com/imt-mobisyst/imt-mobisyst.github.io">github.com/imt-mobisyst/imt-mobisyst.github.io</a></p>
-</section>
-</article>
 </body>
 </html>
