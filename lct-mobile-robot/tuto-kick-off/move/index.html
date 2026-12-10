@@ -65,21 +65,27 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
-                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Level-up</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="" href="../../tuto-mastering/transform.md">Move To</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/transform/">Move To</a>
                   </li>
-                  <li class="toctree-l1"><a class="" href="../../tuto-mastering/slam.md">S.L.A.M</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/slam/">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/services/">Services</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/types/">Custom Types and Markers</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/nav2/">Nav2</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Mastering</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="" href="../../tuto-level-up/3d-simulation.md">3D Simulation</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/3d-simulation/">3D Simulation</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/multibot/">MultiRobot</a>
                   </li>
@@ -151,60 +157,6 @@ ros2 node list
 ros2 topic list
 </code></pre>
 <p>Reminder: You can also explore the existing node with <code>rqt_graph</code>.</p>
-<!-- OLD Connect Version:
-If it is not yet the case,
-the machine connecting the robot and its sensors have to be configured accordingly to the [IMT MobiSyst tbot](https://bitbucket.org/imt-mobisyst/pkg-tbot)
-
-You will have then a ROS-2 WorkSpace including __tbot__ meta-package (`pkg-tbot`) itself including several ROS packages.
-
-- Verrify it:
-
-
-<pre><code class="language-console">cd ~/mb6_space
-ls 
-ls pkg-tbot
-</code></pre>
-
-
-- Build the packages:
-
-
-<pre><code class="language-console">cd pkg-tbot   # enter le project directory
-git pull      # download the last version
-cd ..         # return on your ros workspace (mb6_space)
-colcon build  # build...
-</code></pre>
-
-
-ATTENTION all your command as `colcon build` need to be executed from you ROS workspace.
-The root directory of your ROS project (i.e. `mb6-space` here).
-
-- Update your shell environment variables:
-
-
-<pre><code class="language-console">source bin/run-commands.bash
-</code></pre>
-
-
-- Connect the tbot base, the laser and launch control nodes (a ros launch file permits to start a collection of nodes with a desired configuration):
-
-
-<pre><code class="language-console">ros2 launch tbot_node minimal_launch.yaml
-</code></pre>
-
-
-Test : 
-
-
-<pre><code class="language-sh">ros2 node list
-ros2 topic list
-</code></pre>
-
-
-Reminder: You can also explore the existing node with `rqt_graph`.
-
--->
-
 <p>Finally, you can try to take control of the robot with the keyboard, in an available terminal:</p>
 <pre><code class="language-console">ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/multi/cmd_teleop
 </code></pre>
@@ -221,7 +173,7 @@ This node listens to different topics with different priorities (by default: <co
 The topics <code>cmd_nav</code> and <code>cmd_teleop</code> stand for autonomous navigation and operator teleoperation.
 The human operator has the higher priority:
 publishing messages on <code>cmd_teleop</code> makes the multiplexer discard the <code>cmd_nav</code> commands.</p>
-<h2 id="a-dedicated-node-to-control">A dedicated node to control</h2>
+<h2 id="a-dedicated-control-node">A Dedicated Control Node</h2>
 <p>The goal is to create a node publishing velocities as <code>Twist</code> messages on a topic.</p>
 <p>This tutorial assumes that you have already done the previous <em>package</em> tutorial and that you have a first package <code>tutorial_pkg</code> to work in.</p>
 <ul>
@@ -255,7 +207,7 @@ source ./install/local_setup.bash
 <p>Then, our node should be accessible from <code>ros2</code> commands.</p>
 <pre><code class="language-sh">ros2 run tutorial_pkg test_move
 </code></pre>
-<h2 id="a-simple-move-order">A Simple Move order</h2>
+<h2 id="exercise-a-simple-move-node">Exercise: A Simple Move Node</h2>
 <p>The node we aim to write is similar to <code>talker</code>,
 except that it publishes a <code>Twist</code> message on the appropriate topic.
 The callback method of our class would be:</p>
@@ -271,11 +223,12 @@ shows that <em>Twist</em> is composed of <span class="arithmatex">\(2\)</span> <
 Velocities are in <span class="arithmatex">\(m.s^{-1}\)</span> and <span class="arithmatex">\(\mathit{rad}.s^{-1}\)</span>.</p>
 <p>Now, <code>ros2 run tutorial_pkg test_move</code> should continuously move the robot at a constant speed.
 Notice that you can also test your code on <code>turtlesim</code> by changing the name of the topic (<code>/turtle1/cmd_vel</code>).</p>
-<h2 id="move-script">Move Script</h2>
-<p>In the end, we want our robot to follow a predefined choreography:
-something like moving forward for <span class="arithmatex">\(X \mathit{cm}\)</span>, moving backward, turning left then turning right, etc.
-The choreography should end at the exact position where it began,
-so that it can be repeated in an infinite loop safely.</p>
+<h2 id="exercise-a-choreography-node">Exercise: A Choreography Node</h2>
+<p>Write a <code>choreography</code> node so that the robot follows a predefined choreography: moving forward for <span class="arithmatex">\(30 \mathit{cm}\)</span>, moving backward, turning left, then turning right, etc.
+The choreography must end at the exact position where it began, so that it can be repeated in an infinite loop safely.</p>
+<pre><code class="language-sh">ros2 run tutorial_pkg choreography
+</code></pre>
+<p>Question: after a few loops, is the robot really back at its starting point? and why?</p>
               
             </div>
           </div><footer>

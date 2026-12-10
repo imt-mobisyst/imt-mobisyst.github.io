@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Nav2 - Lct. Mobile-Robot</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Nav2";
+        var mkdocs_page_input_path = "tuto-level-up/nav2.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Lct. Mobile-Robot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="" href="../../..">MobiSyst <</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Intro</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Kick-off</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/basics/">OS and Shell</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/first-contact/">Nodes and Topics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/package/">ROS Package</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/move/">Move the Robot</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/parameters/">Parameters</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">First level</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Level-up</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../transform/">Move To</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../slam/">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../services/">Services</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../types/">Custom Types and Markers</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Nav2</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mastering</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/3d-simulation/">3D Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/multibot/">MultiRobot</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/vision/">Image processing</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Challenge</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/kick-off/">Kick-off</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/challenge-factory/">The Factory Challenge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/d-day/">Demo-Day</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendix</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/faq/">F.A.Q</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../pdf/"></a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Lct. Mobile-Robot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Level-up</li>
+      <li class="breadcrumb-item active">Nav2</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="navigation-with-nav2">Navigation with Nav2</h1>
+<p>In the <em>Move To</em> tutorial, your node drives the robot towards goals with a reactive control.
+It does not know the environment: it can be trapped in a dead end, and it cannot find a way around a wall.
+With a known map, the robot can <strong>plan</strong> a path to its goal, then follow it.
+<a href="https://docs.nav2.org">Nav2</a> is the navigation stack of ROS 2 that does it.</p>
+<p>This tutorial relies on the <em>S.L.A.M</em> tutorial: a saved map (<code>~/maps/cave.yaml</code>) and the <code>localization_launch.yaml</code> file of your <code>tutorial_pkg</code> (<code>map_server</code> + <code>amcl</code>).</p>
+<h2 id="nav2-in-a-nutshell">Nav2 in a nutshell</h2>
+<p>Nav2 is a set of nodes, each one a <em>lifecycle</em> node with its own parameters:</p>
+<ul>
+<li><code>map_server</code> and <code>amcl</code> (already used): the map, and the pose of the robot in it (<code>map</code> → <code>odom</code>);</li>
+<li><code>planner_server</code>: computes a path from the robot to the goal in the <strong>global costmap</strong> (the map, with the obstacles inflated by the size of the robot);</li>
+<li><code>controller_server</code>: follows the path and computes the velocity commands, in the <strong>local costmap</strong> (a small window around the robot, updated with the laser scans: it shows obstacles that are not in the map);</li>
+<li><code>behavior_server</code>: recovery behaviors when the robot is stuck (spin, back up, wait...);</li>
+<li><code>bt_navigator</code>: orchestrates the others with a <em>behavior tree</em> (plan, follow, recover, re-plan...) and provides the <code>navigate_to_pose</code> <strong>action</strong>;</li>
+<li><code>velocity_smoother</code>: limits the accelerations of the velocity commands;</li>
+<li><code>lifecycle_manager</code>: configures and activates the nodes.</li>
+</ul>
+<p>A <em>costmap</em> is an occupancy grid where each cell holds a cost: free, inscribed (the robot would touch an obstacle), lethal (an obstacle).
+The path is planned in the free cells, as far as possible from the obstacles.</p>
+<p>An <em>action</em> is a long request with a feedback: the client sends a goal, receives feedback while the goal is processed (here, the distance remaining), and a result at the end. The client can also cancel the goal.
+Look at the type of <code>navigate_to_pose</code>:</p>
+<pre><code class="language-sh">ros2 interface show nav2_msgs/action/NavigateToPose
+</code></pre>
+<p>The fields of the goal, of the result and of the feedback are separated by <code>---</code>.</p>
+<h2 id="launch-nav2">Launch Nav2</h2>
+<p>Nav2 provides launch files (package <code>nav2_bringup</code>), but they start more nodes than needed and their default parameters do not fit our Stage robot.
+We start the nodes ourselves.</p>
+<p>Download the parameter file <a href="../../files/nav2/nav2.yaml">nav2.yaml</a> into <code>~/ros_ws/config/</code>.
+It holds a section for each node. Look at:</p>
+<ul>
+<li><code>robot_radius</code> in both costmaps: the size of the robot;</li>
+<li>the <code>inflation_layer</code>: how far from the obstacles the cost decreases;</li>
+<li>the <code>obstacle_layer</code>: the laser topic (<code>/base_scan</code>) that marks and clears obstacles;</li>
+<li><code>desired_linear_vel</code> in the controller (<code>RegulatedPurePursuitController</code>): the speed of the robot.</li>
+</ul>
+<p>Create a launch file <code>tutorial_pkg/launch/navigation_launch.yaml</code> that starts the localization and the navigation nodes:</p>
+<pre><code class="language-yaml">launch:
+- arg: {name: map, default: '$(env HOME)/maps/cave.yaml'}
+- arg: {name: nav2_params, default: '$(env HOME)/ros_ws/config/nav2.yaml'}
+
+- include:
+    file: '$(find-pkg-share tutorial_pkg)/launch/localization_launch.yaml'
+    arg:
+    - {name: map, value: '$(var map)'}
+
+- node:
+    pkg: nav2_planner
+    exec: planner_server
+    param:
+    - {from: '$(var nav2_params)'}
+    - {name: use_sim_time, value: true}
+- node:
+    pkg: nav2_controller
+    exec: controller_server
+    param:
+    - {from: '$(var nav2_params)'}
+    - {name: use_sim_time, value: true}
+    remap:
+    - {from: cmd_vel, to: cmd_vel_nav}
+- node:
+    pkg: nav2_behaviors
+    exec: behavior_server
+    param:
+    - {from: '$(var nav2_params)'}
+    - {name: use_sim_time, value: true}
+    remap:
+    - {from: cmd_vel, to: cmd_vel_nav}
+- node:
+    pkg: nav2_bt_navigator
+    exec: bt_navigator
+    param:
+    - {from: '$(var nav2_params)'}
+    - {name: use_sim_time, value: true}
+- node:
+    pkg: nav2_velocity_smoother
+    exec: velocity_smoother
+    param:
+    - {from: '$(var nav2_params)'}
+    - {name: use_sim_time, value: true}
+    remap:
+    - {from: cmd_vel, to: cmd_vel_nav}
+    - {from: cmd_vel_smoothed, to: cmd_vel}
+- node:
+    pkg: nav2_lifecycle_manager
+    exec: lifecycle_manager
+    name: lifecycle_manager_navigation
+    param:
+    - {name: use_sim_time, value: true}
+    - {name: autostart, value: true}
+    - {name: node_names, value: [controller_server, planner_server, behavior_server, bt_navigator, velocity_smoother]}
+</code></pre>
+<p>The arguments of a launch file are visible in the files it includes: the argument of the Nav2 parameters is named <code>nav2_params</code> so that it does not replace the <code>params</code> argument of <code>localization_launch.yaml</code>.</p>
+<p>The velocity commands go from the controller and the behaviors to <code>cmd_vel_nav</code>, then through the smoother to <code>cmd_vel</code>, the topic of the Stage robot.
+On a pibot, the last topic is <code>/multi/cmd_nav</code> instead.</p>
+<p>Build, start the Stage simulation (the robot on its starting point, the origin of the map), then:</p>
+<pre><code class="language-sh">ros2 launch tutorial_pkg navigation_launch.yaml
+</code></pre>
+<p>Wait for the message <code>Managed nodes are active</code> of <code>lifecycle_manager_navigation</code>.</p>
+<h2 id="send-goals">Send goals</h2>
+<h3 id="with-rviz2">With rviz2</h3>
+<p>In <em>rviz2</em> (fixed frame <code>map</code>), display the map, the laser scans, the global costmap (<code>/global_costmap/costmap</code>), the local costmap (<code>/local_costmap/costmap</code>) and the path (<code>/plan</code>).
+Then use the <strong>2D Goal Pose</strong> tool: click on the goal position and drag in its direction.
+The robot plans a path and follows it.</p>
+<h3 id="from-the-terminal">From the terminal</h3>
+<pre><code class="language-sh">ros2 action list -t
+ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
+  &quot;{pose: {header: {frame_id: map}, pose: {position: {x: 3.8, y: 0.0}, orientation: {w: 1.0}}}}&quot; --feedback
+</code></pre>
+<p>The goal is a pose in the <code>map</code> frame. Its orientation is a quaternion: <code>{w: 1.0}</code> means facing the <code>x</code> axis of the map.</p>
+<h3 id="a-go_to-node-in-python">A <code>go_to</code> Node in Python</h3>
+<p>A node sends a goal with an <code>ActionClient</code>.
+As for a service, the calls are asynchronous: sending the goal returns a <em>future</em> for its acceptance, then the accepted goal gives a <em>future</em> for its result.
+Add a <code>go_to</code> script to your <code>tutorial_pkg</code>:</p>
+<pre><code class="language-python">#!/usr/bin/python3
+import math
+import rclpy
+from rclpy.node import Node
+from rclpy.action import ActionClient
+from action_msgs.msg import GoalStatus
+from nav2_msgs.action import NavigateToPose
+
+def main():
+    rclpy.init()
+    aNode= Node( 'go_to' )
+    x= aNode.declare_parameter( 'x', 1.0 ).value
+    y= aNode.declare_parameter( 'y', 0.0 ).value
+    theta= aNode.declare_parameter( 'theta', 0.0 ).value
+    # Action client: type of the action and its name
+    client= ActionClient( aNode, NavigateToPose, 'navigate_to_pose' )
+    while not client.wait_for_server( timeout_sec= 1.0 ):
+        aNode.get_logger().info( 'waiting for navigate_to_pose (is Nav2 active?)...' )
+    # The goal: a pose in the map frame
+    goal= NavigateToPose.Goal()
+    goal.pose.header.frame_id= 'map'
+    goal.pose.header.stamp= aNode.get_clock().now().to_msg()
+    goal.pose.pose.position.x= x
+    goal.pose.pose.position.y= y
+    goal.pose.pose.orientation.z= math.sin( theta / 2 )
+    goal.pose.pose.orientation.w= math.cos( theta / 2 )
+    # 1. send the goal (with a callback for the feedback), 2. wait for its acceptance
+    feedback= lambda msg: aNode.get_logger().info(
+        f'distance remaining: {msg.feedback.distance_remaining:.2f} m', throttle_duration_sec= 2.0 )
+    future= client.send_goal_async( goal, feedback_callback= feedback )
+    rclpy.spin_until_future_complete( aNode, future )
+    goalHandle= future.result()
+    if not goalHandle.accepted :
+        aNode.get_logger().error( 'goal rejected' )
+    else :
+        # 3. wait for the result
+        resultFuture= goalHandle.get_result_async()
+        rclpy.spin_until_future_complete( aNode, resultFuture )
+        if resultFuture.result().status == GoalStatus.STATUS_SUCCEEDED :
+            aNode.get_logger().info( f'goal ({x}, {y}) reached' )
+        else :
+            aNode.get_logger().error( f'goal failed (status {resultFuture.result().status})' )
+    aNode.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+</code></pre>
+<p>Install it, add <code>&lt;depend&gt;nav2_msgs&lt;/depend&gt;</code> to <code>package.xml</code>, build and test:</p>
+<pre><code class="language-sh">ros2 run tutorial_pkg go_to --ros-args -p x:=3.8 -p y:=0.0 -p use_sim_time:=true
+</code></pre>
+<p>As for services, never wait for a future inside a callback: in a node that reacts to messages, use <code>add_done_callback</code> on the futures.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Send a goal inside a wall, then a goal outside the map: what happens? Read the result.</li>
+<li>Compare the global and the local costmaps while the robot moves: which obstacles are in each of them?</li>
+<li>Change <code>robot_radius</code> and <code>inflation_radius</code>, and look at the costmaps and at the paths.</li>
+<li>Write a node that visits a list of poses (a parameter), one after the other, and logs the result of each goal.</li>
+<li>Cancel a goal: <code>client</code> gives a goal handle with a <code>cancel_goal_async()</code> method. Cancel the goal if it is not reached within a given time.</li>
+</ol>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://docs.nav2.org">Nav2 documentation</a>: concepts, configuration guide, tuning guide;</li>
+<li>the <code>navigate_through_poses</code> action, and the <em>Simple Commander API</em> (<code>nav2_simple_commander</code>), a Python layer over the actions of Nav2;</li>
+<li>Nav2 on the pibot: the same nodes, without <code>use_sim_time</code>, with the laser on <code>/scan</code> and the velocity on <code>/multi/cmd_nav</code>.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../types/" class="btn btn-neutral float-left" title="Custom Types and Markers"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../tuto-mastering/3d-simulation/" class="btn btn-neutral float-right" title="3D Simulation">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../types/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../tuto-mastering/3d-simulation/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

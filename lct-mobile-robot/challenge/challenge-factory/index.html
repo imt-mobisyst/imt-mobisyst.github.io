@@ -65,21 +65,27 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
-                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Level-up</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="" href="../../tuto-mastering/transform.md">Move To</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/transform/">Move To</a>
                   </li>
-                  <li class="toctree-l1"><a class="" href="../../tuto-mastering/slam.md">S.L.A.M</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/slam/">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/services/">Services</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/types/">Custom Types and Markers</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/nav2/">Nav2</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Mastering</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="" href="../../tuto-level-up/3d-simulation.md">3D Simulation</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/3d-simulation/">3D Simulation</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/multibot/">MultiRobot</a>
                   </li>
@@ -145,10 +151,10 @@ Each robot talks to the SF through ROS2 topics and services:</p>
 <li>When it reaches the delivery station, it <strong>delivers</strong> the piece to the SF.</li>
 </ol>
 <p>The SF computes <strong>statistics</strong> for every robot: delivered pieces, delivery times, deadlines missed, delays...</p>
-<p>The challenge reuses the skills of the previous challenges: safe moves in a cluttered environment, SLAM and localization, and adds navigation to a goal, interaction with a ROS2 service provider and planning of the deliveries.</p>
+<p>The challenge reuses the skills of the previous challenges: safe moves in a cluttered environment, mapping (SLAM) and localization, and adds navigation to a goal, interaction with a ROS2 service provider and planning of the deliveries.</p>
 <h2 id="design-choices">Design choices</h2>
 <ul>
-<li><strong>Map</strong>: Each robot builds its own map (SLAM). The SF only provides the positions of its stations, in its own <code>factory</code> frame.</li>
+<li><strong>Map</strong>: The map is known on the robot. Before the challenge, each group builds the map of the factory with SLAM, starting from its dock, and saves it. During the challenge, the robot loads this map (<code>map_server</code>) and localizes itself in it (AMCL): no SLAM runs. The SF only provides the positions of its stations, in its own <code>factory</code> frame.</li>
 <li><strong>Frames</strong>: At registration, the SF assigns a <strong>dock</strong> to the robot, with a known pose in the <code>factory</code> frame. The robot starts on its dock and publishes a static transform <code>factory</code> → <code>map</code>, so it can express its poses in the <code>factory</code> frame.</li>
 <li><strong>Pick-up / delivery</strong>: Pieces are virtual. The robot declares its pose (in the <code>factory</code> frame) with each request. The SF accepts it if the robot is close enough to the station (parameter <code>station_radius</code>, e.g. 0.3 m).</li>
 <li><strong>Robots</strong>: Each robot keeps its own <code>ROS_DOMAIN_ID</code> (as in the previous challenges): robots do not see each other's topics, and no namespace is needed. The SF joins the domains of all the robots (one ROS context per domain in the same process), so several robots can work in the same factory at the same time. Each robot registers with a name and gets an identifier. An order reserved by a robot is no longer available to the others. <strong>The first version targets a single robot.</strong></li>
@@ -164,7 +170,7 @@ Each robot talks to the SF through ROS2 topics and services:</p>
 </ul>
 <h3 id="the-factory-map-transform">The <code>factory</code> → <code>map</code> transform</h3>
 <p><img alt="Sequence of the factory → map transform" src="../../files/tf-factory-map.svg" /></p>
-<p><em>The robot starts on its dock, so slam_toolbox puts the origin of <code>map</code> on the dock (0, 1).
+<p><em>The map was built from the dock, so the origin of <code>map</code> is the dock. The robot starts on its dock, and AMCL starts with the initial pose (0, 0, 0) in <code>map</code> (0, 1).
 The robot registers and gets its dock pose in the <code>factory</code> frame (2, 3).
 It converts the angle θ into a quaternion (4) and publishes the static transform <code>factory</code> → <code>map</code> (5).
 It can then get its own pose in the factory with a TF lookup <code>factory</code> → <code>base_link</code> (6) and send it to the SF (7).
@@ -300,6 +306,7 @@ orders:
 <li>a launch file <code>simulation_launch.yaml</code> for the demonstration in the Stage factory;</li>
 <li>a launch file <code>tbot_launch.yaml</code> for the demonstration with a Turtlebot;</li>
 <li>a launch file <code>operator_launch.yaml</code> for visualization on a second PC.</li>
+<li>the maps of the factory (Stage and real arena), built from the dock and saved in the package (<code>.yaml</code> + <code>.pgm</code>).</li>
 </ul>
 </li>
 <li>The robot registers to the SF with the name <code>grp_pibotXX</code>.</li>
@@ -309,9 +316,9 @@ orders:
 <ol>
 <li>The group follows the consigns (the repository is presented as expected).</li>
 <li>The robot behavior is safe (no collision).</li>
-<li>The robot registers to the SF, starts on its dock and publishes the <code>factory</code> → <code>map</code> transform.</li>
+<li>The robot registers to the SF, starts on its dock, localizes itself in its map and publishes the <code>factory</code> → <code>map</code> transform.</li>
 <li>The robot delivers at least one piece: reserve, pick up and deliver, with regular progress reports.</li>
-<li>rviz2 displays the map built by the robot and the SF stations.</li>
+<li>rviz2 displays the map loaded on the robot, its localization and the SF stations.</li>
 </ol>
 <p><strong>Optional</strong>:</p>
 <ul>

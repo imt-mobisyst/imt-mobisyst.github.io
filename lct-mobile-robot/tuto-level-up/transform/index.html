@@ -65,21 +65,27 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
-                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Level-up</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="" href="../../tuto-mastering/transform.md">Move To</a>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Move To</a>
                   </li>
-                  <li class="toctree-l1"><a class="" href="../../tuto-mastering/slam.md">S.L.A.M</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../slam/">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../services/">Services</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../types/">Custom Types and Markers</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../nav2/">Nav2</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Mastering</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="" href="../3d-simulation.md">3D Simulation</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/3d-simulation/">3D Simulation</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/multibot/">MultiRobot</a>
                   </li>
@@ -120,6 +126,7 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Level-up</li>
       <li class="breadcrumb-item active">Move To</li>
     <li class="wy-breadcrumbs-aside">
     </li>
@@ -150,64 +157,92 @@ The robot is defined with different frame: <code>base_link</code> at the gravity
 <p>By starting any sensor as the laser, the publishing data is in its own frame.
 It would be impossible for <em>rviz2</em> to display the laser information into <code>map</code> frame (<em>fixed frame</em>).
 The <code>map</code> and <code>laser</code> frames are independent.</p>
-<!--Start the laser and rviz2:
+<!-- Start the laser and rviz2:
 
 
 <pre><code class="language-console"># First console
 ros2 run urg_node urg_node_driver --ros-args -p serial_port:=/dev/ttyACM0
 # Second console
 rviz2
-</code></pre>
+``` --&gt;
 
--->
+In rviz, connect to scan topic, normaly nothing appears.
+Try by modifying the global frame with the frame of the laser.
 
-<p>In rviz, connect to scan topic, normaly nothing appears.
-Try by modifying the global frame with the frame of the laser.</p>
-<h3 id="transform-tools">Transform tools</h3>
-<p>The package <code>tf2_tools</code> provides with a process that generates a graph of the connection between the frames.</p>
-<pre><code class="language-console">#third console
+
+### Transform tools
+
+The package `tf2_tools` provides with a process that generates a graph of the connection between the frames.
+
+```console
+#third console
 ros2 run tf2_tools view_frames
 evince frames.pdf
 </code></pre>
-<p>In <em>ROS</em> <code>tf</code> stand for transformation.
+
+
+In _ROS_ `tf` stand for transformation.
 It is a central tool permitting getting space-temporal information from a frame to another.
-It supposes that specific messages are published into dedicated topic <code>tf</code>.
-At this step, no transform are published...</p>
-<p>It is possible to generate a static transformation (it supposes that the laser is fixed in the environment at a specific position)</p>
+It supposes that specific messages are published into dedicated topic `tf`.
+At this step, no transform are published...
+
+It is possible to generate a static transformation (it supposes that the laser is fixed in the environment at a specific position)
+
+
 <pre><code class="language-console">ros2 run tf2_ros static_transform_publisher --x 0 --y 0 --z 0 --qx 0 --qy 0 --qz 0 --qw 1 --frame-id map --child-frame-id laser
 </code></pre>
-<p>You can validate with <code>view_frame</code> that the 2 frames ares connected and that laser scan are displayed in <em>rviz</em>.</p>
-<p><code>--x --y --z</code> fix the translation.
-It is the position of the <code>laser</code> center into <code>map</code>. <code>--qx --qy --qz --qw</code> give the rotation (or <code>--roll --pitch --yaw</code>).</p>
-<p>In fact, the publisher generates a <a href="https://docs.ros.org/en/jazzy/p/geometry_msgs/msg/TransformStamped.html">TransformStamped message</a> and the rotation is based on quaternion definition (cf. <a href="https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation">wikipedia</a> for details...)
-Display the frames in <em>rviz2</em> (add &gt; axes &gt; set reference frame) and play with different configurations (kill and restart the <code>static_transform_publisher</code>).</p>
-<h3 id="tbot-configuration">tbot configuration</h3>
-<p>For a simple robot, it can be dozens of frames and it grows with robot parts (legs, arms).
-<em>ROS</em> provide a tool (state publisher) to publish transform regarding how the frames are interconnected.
-The tbot launch file of the <code>tbot_start</code> package already started state publisher based on a description of the tbot (kobuki robot in IMT Nord Europe configuration, already on <em>pibot</em>).
-Connect the robot (via the <code>ROS_DOMAIN_ID</code>) and Generate the frame graph (<code>view_frame</code>).</p>
-<p>In basic configuration, the robot provides a first pose estimation in global <code>odom</code> frame (ie. transformation between <code>odom</code> and <code>base_link</code>).
-So set the fixed frame in rviz on <code>odom</code>, the laser scans appear.
-Connect to tf topic and all the frame axis appear too.</p>
-<ul>
-<li>Oficial documentation about tf2: <a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html">docs.ros.org</a>.</li>
-</ul>
-<p>Bonus: it is possible to visualize the robot in <em>rviz2</em>: add &gt; robot description (select the appropriate topic).</p>
-<h3 id="transform-a-pose-in-a-specific-frame">Transform a pose in a specific frame.</h3>
-<p>Naturally, <em>ROS</em> also provide C++ and Python library to manipulate transformation and permits developers to get pose coordinate from a frame to another.</p>
-<p>The idea is to a declare a tf2 listener, an object that will subscribe to transform topics and maintain transformation data.
-Then it is possible to recompute pose coordinates in any connected frames.</p>
-<p>More on : <a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Listener-Py.html">docs.ros.org</a>.</p>
-<p>The idea in our context is to develop a node <code>localGoal</code> that will remember a pose in a global frame and publish at a given frequence the pose in another local frame.</p>
-<p>For our new node, we have to declare the elements permitting the node to listen and keep the transformation available, a <code>listerner</code> and a <code>buffer</code>.</p>
+
+
+You can validate with `view_frame` that the 2 frames ares connected and that laser scan are displayed in _rviz_.
+
+`--x --y --z` fix the translation.
+It is the position of the `laser` center into `map`. `--qx --qy --qz --qw` give the rotation (or `--roll --pitch --yaw`).
+
+In fact, the publisher generates a [TransformStamped message](https://docs.ros.org/en/jazzy/p/geometry_msgs/msg/TransformStamped.html) and the rotation is based on quaternion definition (cf. [wikipedia](https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation) for details...)
+Display the frames in _rviz2_ (add > axes > set reference frame) and play with different configurations (kill and restart the `static_transform_publisher`).
+
+
+### tbot configuration
+
+For a simple robot, it can be dozens of frames and it grows with robot parts (legs, arms).
+_ROS_ provide a tool (state publisher) to publish transform regarding how the frames are interconnected.
+The tbot launch file of the `tbot_start` package already started state publisher based on a description of the tbot (kobuki robot in IMT Nord Europe configuration, already on _pibot_).
+Connect the robot (via the `ROS_DOMAIN_ID`) and Generate the frame graph (`view_frame`).
+
+In basic configuration, the robot provides a first pose estimation in global `odom` frame (ie. transformation between `odom` and `base_link`).
+So set the fixed frame in rviz on `odom`, the laser scans appear.
+Connect to tf topic and all the frame axis appear too.
+
+- Oficial documentation about tf2: [docs.ros.org](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Tf2-Main.html).
+
+Bonus: it is possible to visualize the robot in _rviz2_: add > robot description (select the appropriate topic).
+
+
+### Transform a pose in a specific frame.
+
+Naturally, _ROS_ also provide C++ and Python library to manipulate transformation and permits developers to get pose coordinate from a frame to another.
+
+The idea is to a declare a tf2 listener, an object that will subscribe to transform topics and maintain transformation data.
+Then it is possible to recompute pose coordinates in any connected frames.
+
+More on : [docs.ros.org](https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Tf2/Writing-A-Tf2-Listener-Py.html).
+
+The idea in our context is to develop a node `localGoal` that will remember a pose in a global frame and publish at a given frequence the pose in another local frame.
+
+For our new node, we have to declare the elements permitting the node to listen and keep the transformation available, a `listerner` and a `buffer`.
+
+
 <pre><code class="language-python"># Transform tool (suppose that ros2 is initialized):
 tf_buffer = tf2_ros.Buffer()
 tf_listener = tf2_ros.TransformListener( tf_buffer, aROSNode )
 ...
 </code></pre>
-<p>Do not forget to import <code>tf2_ros</code> into your script and to add the reference into the package dependencies (<code>package.xml</code>).</p>
+
+
+Do not forget to import `tf2_ros` into your script and to add the reference into the package dependencies (`package.xml`).
+
 <!--
-The node is also defined with it onw attrituts: for instance a target local frame, a goal pose (position orientation).
+The node is also defined with it own attrituts: for instance a target local frame, a goal pose (position orientation).
 
 
 <pre><code class="language-python">...
@@ -278,12 +313,16 @@ The objective now is to include this code into the reactive move node in order t
 <li>Control the robot to reach the goal (the control is in the local frame)</li>
 <li>Stop the robot if it is close enough to the position.</li>
 </ol>
-<h2 id="going-further-path-following">Going Further - Path following</h2>
+<h2 id="going-further-path-following">Going Further: Path following</h2>
 <p>Rather than a unique pose, it could be interesting to define a succession of pose to follow (a path).
 That for the reactive move has to manage a list of pose and switch from a pose to the next one each time it is expected.</p>
               
             </div>
           </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../tuto-first-level/reactive/" class="btn btn-neutral float-left" title="Reactive Move"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../slam/" class="btn btn-neutral float-right" title="S.L.A.M">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
 
   <hr/>
 
@@ -305,6 +344,10 @@ That for the reactive move has to manage a list of pose and switch from a pose t
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
+      <span><a href="../../tuto-first-level/reactive/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../slam/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

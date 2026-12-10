@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>What is SLAM in a Nutshell? - Lct. Mobile-Robot</title>
+    <title>S.L.A.M - Lct. Mobile-Robot</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -13,7 +13,7 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "What is SLAM in a Nutshell?";
+        var mkdocs_page_name = "S.L.A.M";
         var mkdocs_page_input_path = "tuto-level-up/slam.md";
         var mkdocs_page_url = null;
       </script>
@@ -65,21 +65,27 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
-                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Level-up</span></p>
-              <ul>
-                  <li class="toctree-l1"><a class="" href="../../tuto-mastering/transform.md">Move To</a>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../transform/">Move To</a>
                   </li>
-                  <li class="toctree-l1"><a class="" href="../../tuto-mastering/slam.md">S.L.A.M</a>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../services/">Services</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../types/">Custom Types and Markers</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../nav2/">Nav2</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Mastering</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="" href="../3d-simulation.md">3D Simulation</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/3d-simulation/">3D Simulation</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/multibot/">MultiRobot</a>
                   </li>
@@ -120,7 +126,8 @@
         <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
-      <li class="breadcrumb-item active">What is SLAM in a Nutshell?</li>
+          <li class="breadcrumb-item">Level-up</li>
+      <li class="breadcrumb-item active">S.L.A.M</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -147,12 +154,24 @@ One solution consists in doing <em>Simultaneous Localization and Mapping</em> (a
 <p>There are a lot of different SLAM algorithms and some implementations are open source and available on <a href="https://openslam-org.github.io/">OpenSLAM</a>.</p>
 <p>We will use here the <a href="https://github.com/SteveMacenski/slam_toolbox"><code>slam_toolbox</code></a> ROS2 implementation in Nav2(documentation is <a href="https://docs.nav2.org/tutorials/docs/navigation2_with_slam.html">here</a>).</p>
 <h3 id="launch-slam_toolbox">Launch <code>slam_toolbox</code></h3>
-<pre><code class="language-console">ros2 launch tbot_sim challenge-1.launch.py
+<p>Start the Stage simulation (cf. <em>Simulation</em> tutorial):</p>
+<pre><code class="language-console">ros2 launch stage_ros2 stage.launch.py world:=cave
 </code></pre>
-<pre><code class="language-console">ros2 launch slam_toolbox online_sync_launch.py use_sim_time:=True
+<p><code>slam_toolbox</code> needs to know the frames of the robot and the topic of the laser.
+Its defaults (<code>base_footprint</code>, <code>/scan</code>) do not match the Stage robot (<code>base_link</code>, <code>/base_scan</code>): write them in a parameter file, <code>~/ros_ws/config/slam.yaml</code> for instance (the other parameters keep their default values):</p>
+<pre><code class="language-yaml">slam_toolbox:
+  ros__parameters:
+    base_frame: base_link
+    scan_topic: /base_scan
+    max_laser_range: 5.0      # range of the simulated laser
 </code></pre>
-<pre><code class="language-console">rviz2 --ros-args -p use_sim_time:=True
+<pre><code class="language-console">ros2 launch slam_toolbox online_async_launch.py slam_params_file:=$HOME/ros_ws/config/slam.yaml use_sim_time:=true
 </code></pre>
+<pre><code class="language-console">rviz2 --ros-args -p use_sim_time:=true
+</code></pre>
+<p>(On the pibot, the laser is on <code>/scan</code>, and <code>use_sim_time</code> is <code>false</code>.)</p>
+<p>Since ROS 2 Jazzy, <code>slam_toolbox</code> is a <em>lifecycle</em> node: it does nothing until it is <em>configured</em> and <em>activated</em>.
+Its launch file does it for you (<code>autostart:=true</code> by default): check it with <code>ros2 lifecycle get /slam_toolbox</code> (<code>active</code>).</p>
 <blockquote>
 <p>Question: using all the tools you already know (<code>rviz2</code>, <code>rqt_graph</code>, tf, ...), what are the input and output data of <code>slam_toolbox</code>?</p>
 </blockquote>
@@ -168,9 +187,12 @@ ros2 launch teleop_twist_joy teleop-launch.py joy_config:=xbox
 <!-- ![GMapping demo rqt_graph](../files/SLAM/gmapping_stage_rqt_graph.png) -->
 
 <p><img alt="tf tree" src="../../files/SLAM/frames_slam.png" /></p>
-<p>It is possible to save the map by using slam_toolbox service call:</p>
-<pre><code class="language-console">ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap &quot;name: {data: '/home/bot/path/to/map'}&quot;
+<p>When the whole environment is mapped, save the map by calling a service of <code>slam_toolbox</code> (services are detailed in the <em>Services</em> tutorial):</p>
+<pre><code class="language-console">mkdir -p ~/maps
+ros2 service call /slam_toolbox/save_map slam_toolbox/srv/SaveMap &quot;{name: {data: '$HOME/maps/cave'}}&quot;
 </code></pre>
+<p>The map is saved in two files: <code>cave.pgm</code>, the image of the occupancy grid, and <code>cave.yaml</code>, its resolution, its origin and its thresholds.
+Its <code>map</code> frame is the one of the SLAM: its origin is the pose of the robot when <code>slam_toolbox</code> started.</p>
 <!--
 # Autonomous Navigation sending goal points
 
@@ -219,25 +241,61 @@ Then, map can be saved using:
 -->
 
 <h2 id="load-a-map-and-localize-in-it">Load a map and Localize in it</h2>
-<p>To load a map and localize in it, you should:</p>
-<ol>
-<li>execute:</li>
-</ol>
-<pre><code>ros2 launch nav2_bringup localization_launch.py map:=/home/bot/map.yaml autostart:=True
+<p>Once the environment is mapped, the robot does not need the SLAM anymore: it loads the map and only <strong>localizes</strong> itself in it.
+Two nodes of Nav2 do the job:</p>
+<ul>
+<li><code>map_server</code> loads the map files and publishes the map on <code>/map</code>;</li>
+<li><code>amcl</code> (<em>Adaptive Monte Carlo Localization</em>, a particle filter) compares the laser scans to the map and publishes the transform <code>map</code> → <code>odom</code>, so the pose of the robot in the map.</li>
+</ul>
+<p>Both are lifecycle nodes: a <code>lifecycle_manager</code> configures and activates them (<code>autostart</code>).
+Create a parameter file <code>~/ros_ws/config/localization.yaml</code>:</p>
+<pre><code class="language-yaml">amcl:
+  ros__parameters:
+    base_frame_id: base_link
+    robot_model_type: &quot;nav2_amcl::DifferentialMotionModel&quot;
+    laser_max_range: 5.0
+    # The robot starts where the SLAM started: on the origin of the map.
+    set_initial_pose: true
+    initial_pose: {x: 0.0, y: 0.0, z: 0.0, yaw: 0.0}
 </code></pre>
-<ol>
-<li>
-<p>publish an approximate initial pose into the topic <code>/initialpose</code> (using rviz2 for example)</p>
-</li>
-<li>
-<p>move the robot around (teleop or so) to improve the acuracy of the localization</p>
-</li>
-</ol>
-<p><strong>In simulation</strong>, we do the same steps, but the time is simulated:</p>
-<pre><code>ros2 launch nav2_bringup localization_launch.py map:=/home/bot/map.yaml autostart:=True use_sim_time:=True
-
-rviz2 --ros-args -p use_sim_time:=True
+<p>and a launch file <code>tutorial_pkg/launch/localization_launch.yaml</code> (<code>amcl</code> subscribes to <code>scan</code>: remap it to the laser topic of Stage, <code>base_scan</code>):</p>
+<pre><code class="language-yaml">launch:
+- arg: {name: map, default: '$(env HOME)/maps/cave.yaml'}
+- arg: {name: params, default: '$(env HOME)/ros_ws/config/localization.yaml'}
+- node:
+    pkg: nav2_map_server
+    exec: map_server
+    name: map_server
+    param:
+    - {name: yaml_filename, value: '$(var map)'}
+    - {name: use_sim_time, value: true}
+- node:
+    pkg: nav2_amcl
+    exec: amcl
+    name: amcl
+    param:
+    - {from: '$(var params)'}
+    - {name: use_sim_time, value: true}
+    remap:
+    - {from: scan, to: base_scan}
+- node:
+    pkg: nav2_lifecycle_manager
+    exec: lifecycle_manager
+    name: lifecycle_manager_localization
+    param:
+    - {name: use_sim_time, value: true}
+    - {name: autostart, value: true}
+    - {name: node_names, value: [map_server, amcl]}
 </code></pre>
+<p>Then:</p>
+<ol>
+<li>restart the Stage simulation (the robot is back at its starting point), without <code>slam_toolbox</code>;</li>
+<li><code>ros2 launch tutorial_pkg localization_launch.yaml</code>;</li>
+<li>in <em>rviz2</em> (fixed frame <code>map</code>), display the map (topic <code>/map</code>, durability <em>Transient Local</em>), the laser scans and the particles of AMCL (<code>/particle_cloud</code>);</li>
+<li>move the robot around (teleop) and check that the scans stay aligned with the map.</li>
+</ol>
+<p>If the robot does not start on the origin of the map, give AMCL its approximate pose with the <em>2D Pose Estimate</em> tool of <em>rviz2</em> (it publishes on <code>/initialpose</code>).</p>
+<p>The <em>Custom Types and Markers</em> and <em>Nav2</em> tutorials work with this known map.</p>
 <h2 id="bag-files-ros2-bag">Bag files (<code>ros2 bag</code>)</h2>
 <p>Working in simulation is nice but we can do better and work directly on real data using the <code>ros2 bag</code> command tool.
 The idea is to record some topics (all data that goes through) into a <a href="https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html">bag file</a> and play them later on.
@@ -280,6 +338,10 @@ https://michaelgrupp.github.io/evo/ -->
               
             </div>
           </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../transform/" class="btn btn-neutral float-left" title="Move To"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../services/" class="btn btn-neutral float-right" title="Services">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
 
   <hr/>
 
@@ -301,6 +363,10 @@ https://michaelgrupp.github.io/evo/ -->
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
+      <span><a href="../transform/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../services/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>

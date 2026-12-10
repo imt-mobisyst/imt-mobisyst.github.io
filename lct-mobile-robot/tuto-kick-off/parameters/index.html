@@ -65,21 +65,27 @@
               <ul>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
-                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Level-up</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="" href="../../tuto-mastering/transform.md">Move To</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/transform/">Move To</a>
                   </li>
-                  <li class="toctree-l1"><a class="" href="../../tuto-mastering/slam.md">S.L.A.M</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/slam/">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/services/">Services</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/types/">Custom Types and Markers</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/nav2/">Nav2</a>
                   </li>
               </ul>
               <p class="caption"><span class="caption-text">Mastering</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="" href="../../tuto-level-up/3d-simulation.md">3D Simulation</a>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/3d-simulation/">3D Simulation</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/multibot/">MultiRobot</a>
                   </li>
@@ -170,29 +176,6 @@ then the syntax is <code>-p parameter_name:=value</code>.</p>
     - { name: &quot;background_g&quot;, value: 60 }
     - { name: &quot;background_b&quot;, value: 0 }
 </code></pre>
-<!--
-Furthermore it is also possible to define arguments in the _YAML_ launch file.
-
-
-<pre><code class="language-yaml">launch:
-
-- arg:
-    name: &quot;world&quot;
-    default: &quot;$(find-pkg-share basic_node)/world/basic.world&quot;
-
-- node: 
-    pkg: stage_ros2
-    exec: stage_ros2
-    name: stage
-    param:
-    - { name: &quot;use_static_transformations&quot;, value: true }
-    -
-      name: &quot;world_file&quot;
-      value: &quot;$(var world)&quot;
-</code></pre>
-
--->
-
 <h2 id="python3-integration">Python3 Integration</h2>
 <p>The ROS2 client API (Python3 as well as C++) provides tools to declare <em>ROS2</em> parameters and read their values.</p>
 <ul>
@@ -245,10 +228,24 @@ Ideally, the parameter is read each time, before publishing the message, to guar
 <pre><code class="language-sh"># With Node: 'myTalker' and parameter 'message'
 ros2 param set myTalker message &quot;New important information to broadcast...&quot;
 </code></pre>
-<!--
-Optionally, it is possible to process _on-the-go_ parameter modification by defining callback function triggered on a parameter event. For more detail, see the official documentation:
-- https://docs.ros.org/en/jazzy/Concepts/Basic/About-Parameters.html
--->
+<h2 id="exercise-a-parametrized-move-node">Exercise: A Parametrized Move Node</h2>
+<p>Re-do the choreography exercice.
+Write a node <code>parametrized_choreography</code> in your <code>tutorial_pkg</code> that:</p>
+<ol>
+<li>publishes <code>geometry_msgs/msg/Twist</code> messages on the velocity topic (remap it at launch, as seen above);</li>
+<li>declares the parameters <code>distance</code> (m), <code>angle</code> (rad), <code>linear_speed</code> (m/s) and <code>angular_speed</code> (rad/s);</li>
+<li>executes the sequence forward, backward, turn left, turn right, then starts again.</li>
+</ol>
+<p>Hints:</p>
+<ul>
+<li>There is no feedback yet: compute the duration of each step (e.g. <code>distance / linear_speed</code>) and publish a constant velocity during that time.</li>
+<li>Use a timer rather than <code>time.sleep()</code>, and publish a zero velocity between steps.</li>
+<li>Test it on turtlesim first, then on the robot. Change the parameters with <code>ros2 param set</code> while it runs.</li>
+</ul>
+<p>Question: after a few loops, is the robot really back at its starting point? and why?</p>
+<h2 id="going-further">Going further</h2>
+<p>Optionally, it is possible to dynamically modify a ROS2 node parameter by defining callback function triggered on a parameter event. 
+For more detail, see the official documentation: <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Parameters.html"></a></p>
               
             </div>
           </div><footer>
