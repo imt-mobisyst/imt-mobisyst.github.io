@@ -150,15 +150,15 @@ Several simulators are available:</p>
 <h2 id="stage-simulator">Stage Simulator</h2>
 <p><a href="https://github.com/rtv/Stage">Stage</a> is a lightweight 2D mobile robot simulator providing simple models of robots and sensors; see its <a href="https://rtv.github.io/Stage/">documentation</a> and <a href="https://github.com/rtv/Stage/tree/master/worlds">example worlds</a> for more details.</p>
 <h3 id="installing-stage">Installing Stage</h3>
-<p>The following commands install Stage and its ROS 2 bridge, <a href="https://github.com/tuw-robotics/stage_ros2"><code>stage_ros2</code></a>, in the <code>~/ros_space</code> workspace.
+<p>The following commands install Stage and its ROS 2 bridge, <a href="https://github.com/tuw-robotics/stage_ros2"><code>stage_ros2</code></a>, in the <code>~/ros_ws</code> workspace.
 They target Ubuntu 24.04 and ROS 2 Jazzy.</p>
 <pre><code class="language-bash">source /opt/ros/jazzy/setup.bash
-mkdir -p ~/ros_space/src
-cd ~/ros_space/src
+mkdir -p ~/ros_ws/src
+cd ~/ros_ws/src
 git clone --branch ros2 https://github.com/tuw-robotics/Stage.git
 git clone --branch jazzy https://github.com/tuw-robotics/stage_ros2.git
 
-cd ~/ros_space
+cd ~/ros_ws
 rosdep update
 rosdep install --from-paths src/Stage src/stage_ros2 --ignore-src -r -y
 colcon build --symlink-install \
@@ -168,7 +168,7 @@ source install/setup.bash
 <p>The <code>rosdep</code> command installs the required system and ROS dependencies.
 In every new terminal, source both ROS 2 and the workspace before using Stage:</p>
 <pre><code class="language-bash">source /opt/ros/jazzy/setup.bash
-source ~/ros_space/install/setup.bash
+source ~/ros_ws/install/setup.bash
 </code></pre>
 <h3 id="getting-started-with-stage">Getting Started with Stage</h3>
 <p>Launch the preconfigured <code>cave</code> world, which contains a mobile robot equipped with a laser scanner:</p>

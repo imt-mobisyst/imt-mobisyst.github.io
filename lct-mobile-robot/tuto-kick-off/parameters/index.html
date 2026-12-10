@@ -131,35 +131,35 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="handle-ros-parameters">Handle ROS parameters</h1>
-<p>Node piece of programs accepts the argument to be parametrized, speed, name of the topic, frequencies or whatever.
-This tutorial visits how ROS2 handle parameters...
-But first, let see how to read <code>Python3</code> script arguments. </p>
+<p>Nodes accept arguments to be parametrized: speed, name of a topic, frequency or whatever.
+This tutorial shows how ROS2 handles parameters.
+But first, let's see how to read the arguments of a <code>Python3</code> script.</p>
 <h2 id="python3-arguments">Python3 arguments</h2>
 <p>It is very common to add arguments in the command line while starting a program or a script.
 Most of the Linux commands accept arguments. </p>
-<p>In python, the arguments can be read with the <code>sys</code> python package, on a <code>argv</code> list (argument values).</p>
-<p>lets initialize a <code>test-script.py</code></p>
+<p>In Python, the arguments can be read with the <code>sys</code> package, in the <code>argv</code> list (argument values).</p>
+<p>Let's write a <code>test-script.py</code> file:</p>
 <pre><code class="language-python">import sys
 
 print( sys.argv )
 </code></pre>
-<p>and try: </p>
+<p>and try:</p>
 <pre><code class="language-sh">python3 test-script.py -r salut nounou 42
 </code></pre>
-<p>You notice that the executed script itself is the first argument (at indice <span class="arithmatex">\(0\)</span>).</p>
+<p>Notice that the executed script itself is the first argument (at index <span class="arithmatex">\(0\)</span>).</p>
 <h2 id="use-ros2-parameters">Use ROS2 Parameters</h2>
 <p><em>ROS2</em> provides parameter management on top of command arguments.
-Typically, it is possible to list the parameters with <code>ros2 param list</code> command.
-Start a turtlesim in a terminal an search for trutlesim parameters in another.</p>
-<p>To activate parameters (and topic remapping) <code>ros2 run</code> command needs <code>--ros-args</code> attributes, <br />
+Typically, the parameters can be listed with the <code>ros2 param list</code> command.
+Start a turtlesim in a terminal and look for the turtlesim parameters in another one.</p>
+<p>To set parameters (and remap topics), the <code>ros2 run</code> command needs the <code>--ros-args</code> option,
 then the syntax is <code>-p parameter_name:=value</code>.</p>
-<p>For instance, to set a beautiful orange on the turtlesim background: </p>
+<p>For instance, to set a beautiful orange on the turtlesim background:</p>
 <pre><code class="language-sh">ros2 run turtlesim turtlesim_node --ros-args \
     -p background_r:=100 \
     -p background_g:=60 \
     -p background_b:=0
 </code></pre>
-<p>In <em>YAML</em> launch file parameters should be defined on a <code>param</code> list. </p>
+<p>In a <em>YAML</em> launch file, parameters are defined in a <code>param</code> list.</p>
 <pre><code class="language-yaml">launch:
 - node: 
     pkg: turtlesim
@@ -194,19 +194,19 @@ Furthermore it is also possible to define arguments in the _YAML_ launch file.
 -->
 
 <h2 id="python3-integration">Python3 Integration</h2>
-<p>The ROS2 client API (Python3 as C++) provides tools to declare and read <em>ROS2</em> parameters value.</p>
+<p>The ROS2 client API (Python3 as well as C++) provides tools to declare <em>ROS2</em> parameters and read their values.</p>
 <ul>
-<li><code>declare_parameter</code> method attached to a <code>Node</code> instance, declare a ROS variable.
-On a simple usage, it takes 2 parameters:<ul>
-<li>The variable name to use.</li>
-<li>A default value <strong>(ATTENTION, ROS parameter has type, so <span class="arithmatex">\(10\)</span> is different of <span class="arithmatex">\(10.0\)</span>)</strong></li>
+<li>The <code>declare_parameter</code> method of a <code>Node</code> instance declares a parameter.
+In a simple usage, it takes 2 arguments:<ul>
+<li>The parameter name.</li>
+<li>A default value <strong>(ATTENTION, ROS parameters are typed, so <span class="arithmatex">\(10\)</span> is different from <span class="arithmatex">\(10.0\)</span>)</strong></li>
 </ul>
 </li>
-<li><code>get_parameter( 'variable_name' )</code> returning a parameter instance, with <code>aParameter.value</code> the value.</li>
+<li><code>get_parameter( 'parameter_name' )</code> returns a parameter instance, whose value is <code>aParameter.value</code>.</li>
 </ul>
-<p>(To notice that a <code>aParameter.get_parameter_value()</code> exists and returns an object containing the parameter value on diferent possible types: 
+<p>(Notice that <code>aParameter.get_parameter_value()</code> also exists and returns an object containing the parameter value in different possible types: 
 <code>[bool_value, integer_value, double_value, string_value, byte_array_value, bool_array_value, integer_array_value, double_array_value, string_array_value]</code>)</p>
-<p>For instance, a node initialization with an integer parameters lookalike:</p>
+<p>For instance, the initialization of a node with an integer parameter looks like:</p>
 <pre><code class="language-python"># Initialize ROS node with ROS client
 rclpy.init()
 rosNode= Node( &quot;myOneParameterNode&quot; )
@@ -224,7 +224,7 @@ rclpy.spin(rosNode)
 rosNode.destroy_node()
 rclpy.shutdown()
 </code></pre>
-<p>Add this node to your <em>tutorial_pkg</em> and test it.</p>
+<p>Add this node to your <em>tutorial_pkg</em> (as a <code>oneParamNode</code> script) and test it.</p>
 <pre><code class="language-sh"># Shell-1
 ros2 run tutorial_pkg oneParamNode
 
@@ -240,8 +240,8 @@ ros2 run tutorial_pkg oneParamNode --ros-args -p my_parameter:=&quot;42&quot;
 # Shell-1
 ros2 run tutorial_pkg oneParamNode --ros-args -p my_parameter:=&quot;quarante-deux&quot;
 </code></pre>
-<p>Implements ROS parameters to set-up the message to be sent by your talker node (cf. <em>Node and Topic</em> tutorial).
-Ideally, the node parameter is read each times, before to publish the message to guaranty to sent the last message in case of parameter modification.</p>
+<p>Use a ROS parameter to set the message sent by your talker node (cf. <em>Nodes and Topics</em> tutorial).
+Ideally, the parameter is read each time, before publishing the message, to guarantee that the latest message is sent if the parameter is modified.</p>
 <pre><code class="language-sh"># With Node: 'myTalker' and parameter 'message'
 ros2 param set myTalker message &quot;New important information to broadcast...&quot;
 </code></pre>

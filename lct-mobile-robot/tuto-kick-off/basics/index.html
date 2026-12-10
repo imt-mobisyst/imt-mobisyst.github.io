@@ -138,13 +138,13 @@
 </ul>
 <hr />
 <h2 id="play-with-linux">Play with Linux</h2>
-<p>Ubuntu is a Linux distribution (Operating System + Window Management + Tools) derived from the Debian distribution, within the galaxy of Open Source solutions.</p>
+<p>Ubuntu is a Linux distribution (Operating System + Desktop Environment + Tools) derived from the Debian distribution, within the galaxy of Open Source solutions.</p>
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Open_source">Open Source</a> means that every user can access the source code of the programs (open source is not necessarily free of charge).</li>
-<li><a href="https://en.wikipedia.org/wiki/Linux">Linux</a> is mostly an OS kernel. It exposes computer capabilities (computing, memory access, and other devices) to developers. The <code>C/C++</code> programming languages were developed for the Linux kernel.</li>
+<li><a href="https://en.wikipedia.org/wiki/Linux">Linux</a> is mostly an OS kernel. It exposes computer capabilities (computing, memory access, and other devices) to developers. The Linux kernel is mostly written in the <code>C</code> programming language.</li>
 <li><a href="https://en.wikipedia.org/wiki/Linux_distribution">Distribution</a> refers to an OS kernel combined with software management (packages), a GUI (display server + desktop environment), and various software tools.</li>
 </ul>
-<p>Typically, <strong>ROS</strong> is designed to work on <em>Ubuntu</em>, which includes the following: a <em>Linux kernel</em>, <em>GNOME</em> desktop environment, the aptitude (<code>apt</code>) package manager.</p>
+<p><strong>ROS</strong> is primarily developed for <em>Ubuntu</em>, which includes: a <em>Linux kernel</em>, the <em>GNOME</em> desktop environment, and the <code>apt</code> package manager.</p>
 <p><em>Ubuntu</em> is a great example of an <strong>Open Source</strong> project:</p>
 <ul>
 <li>It is based on another <strong>Open Source</strong> project: <em>Debian OS</em>, leveraging the <em>Debian</em> community’s work while offering a more user-friendly solution.</li>
@@ -181,7 +181,7 @@
 <li><code>.</code>: Current directory - Example: <code>mkdir ./workspace</code>.</li>
 <li><code>..</code>: Parent directory - Example: <code>cd ../../media</code>.</li>
 <li><code>~</code>: User home directory - Example: <code>cd ~/Documents</code>.</li>
-<li><strong>CApitAl Letters maTer</strong> - Example: <code>cd ~/Documents</code> ≠ <code>cd ~/documents</code>.</li>
+<li><strong>CApitAl LetTers MatTer</strong> - Example: <code>cd ~/Documents</code> ≠ <code>cd ~/documents</code>.</li>
 </ul>
 <hr />
 <h3 id="mastering-commands">Mastering Commands</h3>
@@ -194,18 +194,50 @@
 <li><code>alias</code>: Create a custom command - Example: <code>alias listall="ls -a"</code>.</li>
 </ul>
 <hr />
-<h3 id="sessions-and-environment">Sessions and Environment</h3>
-<p>A session is an active connection to a system or program.</p>
+<h3 id="redirections-and-pipes">Redirections and Pipes</h3>
+<p>By default, a command reads from the keyboard (<em>standard input</em>) and writes to the terminal (<em>standard output</em> for results, <em>standard error</em> for error messages). The shell can redirect them:</p>
 <ul>
-<li><code>who</code>: List active sessions on a computer.</li>
-<li><code>ssh</code>: Open a session on a remote computer using the <code>ssh</code> (<a href="https://en.wikipedia.org/wiki/Secure_Shell">Secure Shell</a>) protocol.</li>
+<li><code>&gt;</code>: Write the output to a file, <strong>replacing</strong> its content - Example: <code>echo "hello" &gt; notes.txt</code>.</li>
+<li><code>&gt;&gt;</code>: <strong>Add</strong> the output at the end of a file - Example: <code>echo "world" &gt;&gt; notes.txt</code> (now <code>notes.txt</code> has two lines).</li>
+<li><code>&lt;</code>: Read the input from a file - Example: <code>sort &lt; names.txt</code>.</li>
+<li><code>2&gt;</code>: Redirect only the error messages - Example: <code>find / -name "*.conf" 2&gt; /dev/null</code> (errors are thrown away, results still displayed).</li>
+<li><code>|</code> (pipe): Connect the output of a command to the input of the next one - Example: <code>cat /etc/passwd | wc -l</code> counts the user accounts (one per line).</li>
 </ul>
-<p>An environment is the system configuration in which a program runs. (<a href="https://en.wikipedia.org/wiki/Deployment_environment">Wikipedia Sept. 2023</a>).</p>
+<p>Redirections and pipes combine: in <code>history | grep cd &gt; my_cd.txt</code>, nothing is displayed, the result goes to the file.</p>
+<hr />
+<h3 id="environment-variables">Environment Variables</h3>
+<p>A variable stores a value in the shell; <code>$NAME</code> reads it.</p>
 <ul>
-<li><code>env</code>: List environment variables.</li>
-<li><code>$</code>: Access a variable - Example: <code>echo $PATH</code>.</li>
-<li><code>export</code>: Create a new variable - Example: <code>export PATH=$PATH:~/bin</code>.</li>
-<li><code>~/.bashrc</code>: User run-command configuration file.</li>
+<li><code>COLOR=blue</code>: Define a <em>shell variable</em>, known only by the current shell.</li>
+<li><code>export EDITOR=nano</code>: Define an <em>environment variable</em>: it is also passed to every program (<em>child process</em>) started from this shell.</li>
+<li><code>echo $EDITOR</code>: Print a value. <code>env</code> lists all environment variables.</li>
+</ul>
+<pre><code class="language-sh">COLOR=blue
+export EDITOR=nano
+python3 -c 'import os; print(os.environ.get(&quot;COLOR&quot;), os.environ.get(&quot;EDITOR&quot;))'
+# None nano  -&gt; the Python program only sees the exported variable
+</code></pre>
+<p><strong><code>PATH</code></strong> is the list of directories, separated by <code>:</code>, where the shell looks for the programs you type. <code>which python3</code> tells where a command was found. To make your own scripts of <code>~/scripts</code> available everywhere, <strong>extend</strong> <code>PATH</code> with <code>$PATH</code>, do not replace it:</p>
+<pre><code class="language-sh">echo $PATH                     # /usr/local/bin:/usr/bin:/bin...
+export PATH=$PATH:~/scripts    # previous directories + ~/scripts
+</code></pre>
+<p><strong>Scope</strong>: a variable only exists in the shell where it was defined and in the programs started from it. When the terminal is closed, it is lost; other terminals never see it.</p>
+<ul>
+<li><code>~/.bashrc</code> is run by each <strong>new</strong> terminal: put your <code>export</code> lines there to make them permanent.</li>
+<li><code>source my_config.sh</code> runs the file <strong>in the current shell</strong>: its variables remain defined afterwards (useful after editing <code>~/.bashrc</code>). Running it with <code>bash my_config.sh</code> or <code>./my_config.sh</code> creates a child shell, and its variables vanish with it.</li>
+</ul>
+<hr />
+<h3 id="network-basics">Network Basics</h3>
+<p>A computer communicates through <em>network interfaces</em>, each one having an IP address:</p>
+<ul>
+<li><code>lo</code>: The <em>loopback</em> interface, address <code>127.0.0.1</code> (<code>localhost</code>): the computer talking to itself.</li>
+<li><code>eth0</code>, <code>enp3s0</code>...: Wired (Ethernet) interfaces; <code>wlan0</code>, <code>wlp0s20f3</code>...: Wi-Fi interfaces.</li>
+</ul>
+<p><code>ip a</code> (short for <code>ip address</code>) lists the interfaces with their state and addresses. In a line like <code>inet 192.168.1.20/24</code>, the computer has the address <code>192.168.1.20</code>, and <code>/24</code> is the size of the network part: the first 24 bits (3 numbers, <code>192.168.1</code>) identify the sub-network. Machines in the same sub-network (<code>192.168.1.x</code>) can talk directly; <code>192.168.5.x</code> is another sub-network.</p>
+<ul>
+<li><code>ping 192.168.1.1</code>: Check that a machine answers (<code>Ctrl-C</code> to stop).</li>
+<li><code>ssh alice@192.168.1.50</code>: Open a shell on a remote computer, as user <code>alice</code>. Commands typed then run <strong>on the remote computer</strong>, in a fresh shell configured by <strong>its</strong> <code>~/.bashrc</code> (local variables are not transmitted). <code>exit</code> ends the session. If the terminal is closed, the session ends and so do the programs it was running.</li>
+<li><code>scp report.pdf alice@192.168.1.50:/tmp/</code>: Copy a file to a remote computer (<code>scp alice@192.168.1.50:/tmp/report.pdf .</code> copies it back).</li>
 </ul>
 <hr />
 <h3 id="user-group-and-rules">User, Group, and Rules</h3>
@@ -225,7 +257,7 @@
 <ul>
 <li><code>chmod</code>: Change file permissions.<ul>
 <li>Example: <code>chmod +x aFile</code> (add execute permission to <em>aFile</em>).</li>
-<li>Example: <code>chmod 752 aFile</code> (set permissions in binary style).</li>
+<li>Example: <code>chmod 752 aFile</code> (set permissions in octal notation: <code>7</code> = <code>rwx</code> for the user, <code>5</code> = <code>r-x</code> for the group, <code>2</code> = <code>-w-</code> for others).</li>
 </ul>
 </li>
 <li><code>chown</code>: Change ownership.</li>
@@ -239,7 +271,7 @@
 <li>Example: <code>ps -e</code> (list all processes).</li>
 </ul>
 </li>
-<li><code>gedit</code>: launches a graphical text editor. You should use <code>gedit &amp;</code> to get back to the prompt and send the gedit process to the background.</li>
+<li><code>xed</code>: launches a graphical text editor. You should use <code>xed &amp;</code> to get back to the prompt and send the xed process to the background.</li>
 <li><code>top</code>: Interactive process monitoring (<code>Q</code> to quit).</li>
 <li><code>kill</code>: Sends signals to processes.<ul>
 <li>Example: <code>kill 19482</code> (send TERM signal to process 19482).</li>
@@ -255,11 +287,11 @@
 <li><code>Tab</code>: Auto-complete the command or list possible options.</li>
 <li><code>!xx</code>: Re-run the last command starting with <code>xx</code>.</li>
 <li><code>Ctrl-R</code>: Search for a command in history.</li>
-<li><code>Q</code>: Quit a running program.</li>
+<li><code>Q</code>: Quit some interactive programs (<code>more</code>, <code>man</code>, <code>top</code>).</li>
 <li><code>Ctrl-C</code>: Terminate a running program.</li>
 <li><code>~/.bashrc</code>: User-specific shell configuration file.</li>
 </ul>
-<p>For more, see (<a href="https://en.wikibooks.org/wiki/Linux_Guide/Linux_commands">Wikipedia</a>).</p>
+<p>For more, see the <a href="https://en.wikibooks.org/wiki/Linux_Guide/Linux_commands">Linux Guide on Wikibooks</a>.</p>
               
             </div>
           </div><footer>

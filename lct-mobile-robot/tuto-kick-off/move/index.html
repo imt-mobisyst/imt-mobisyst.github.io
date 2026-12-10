@@ -131,20 +131,20 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="move-a-robot">Move a robot</h1>
-<p>This tutorial aims to take control of a <strong>pibot</strong>  robot.
+<p>This tutorial aims to take control of a <strong>pibot</strong> robot.
 A <strong>pibot</strong> is a turtlebot2 robot (based on a kobuki platform)
-equipped with a laser range to navigate in a cluttered environment
-and a <em>Rapberry Pi3</em> to provide a <em>ROS2</em> interface to the robot.</p>
-<h2 id="connect-the-pibot">Connect the <strong>pibot</strong>:</h2>
-<p>The <em>Rapberry Pi3</em> on each <strong>pibot</strong> are pre-configured with <strong>Ubuntu Server 24.04</strong>, <strong>ROS2 Jazzy</strong>, and all the necessary drivers for the robot. </p>
+equipped with a laser range finder to navigate in a cluttered environment
+and a <em>Raspberry Pi 3</em> to provide a <em>ROS2</em> interface to the robot.</p>
+<h2 id="connect-the-pibot">Connect the <strong>pibot</strong></h2>
+<p>The <em>Raspberry Pi 3</em> of each <strong>pibot</strong> is pre-configured with <strong>Ubuntu Server 24.04</strong>, <strong>ROS2 Jazzy</strong>, and all the necessary drivers for the robot. </p>
 <ul>
 <li>By default, the <strong>pibot</strong> connects to the <strong>IoT WiFi network</strong>.  </li>
 <li>The robot's control nodes are automatically launched at <strong>pibot</strong> startup via the <code>mb6-tbot</code> service, which executes the <code>minimal_launch.yaml</code> launch file from a <code>tbot_node</code> package.</li>
 </ul>
 <p>(More details about the <em>IMT</em> driver packages for turtlebot2 <a href="https://github.com/imt-mobisyst/pkg-tbot">on github</a>)</p>
-<p>To avoid any conflict in mesages, each <strong>pibot</strong> has its own <code>ROS_DOMAIN_ID</code>. 
-<em>ROS</em> environment has to be configured proprely to interact with a robot.
-For instance for the pibot20:</p>
+<p>To avoid any conflict between messages, each <strong>pibot</strong> has its own <code>ROS_DOMAIN_ID</code>.
+The <em>ROS</em> environment has to be configured properly to interact with a robot.
+For instance, for the pibot20:</p>
 <pre><code class="language-sh">export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET
 export ROS_DOMAIN_ID=20
 ros2 node list
@@ -205,31 +205,32 @@ Reminder: You can also explore the existing node with `rqt_graph`.
 
 -->
 
-<p>Finally, you can try to take control in an available terminal with keyboard control:</p>
-<pre><code class="language-console">ros2 run teleop_twist_keyboard teleop_twist_keyboard cmd_vel:=/multi/cmd_teleop
+<p>Finally, you can try to take control of the robot with the keyboard, in an available terminal:</p>
+<pre><code class="language-console">ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/multi/cmd_teleop
 </code></pre>
+<p>(<code>--ros-args -r</code> remaps the <code>cmd_vel</code> topic of the node to <code>/multi/cmd_teleop</code>.)</p>
 <p>Close everything with <code>ctrl-c</code>.</p>
-<p>The teleop publishes a <a href="https://index.ros.org/r/common_interfaces/github-ros2-common_interfaces/">geometry_msgs</a> <code>twist</code> message.
-It is composed of two vectors <span class="arithmatex">\((x, y, z)\)</span>, one for linear speed <span class="arithmatex">\((m/s)\)</span>, and the second for angular speed <span class="arithmatex">\((rad/s)\)</span>.
-However a <a href="https://en.wikipedia.org/wiki/Nonholonomic_system">nonholonomic</a> ground robot as the <strong>tbot</strong> would move only on <code>x</code> and turn only on <code>z</code> (It is not as free as a drone).</p>
+<p>The teleop publishes a <code>Twist</code> message from <a href="https://index.ros.org/p/geometry_msgs">geometry_msgs</a>.
+It is composed of two vectors <span class="arithmatex">\((x, y, z)\)</span>, one for the linear speed <span class="arithmatex">\((m/s)\)</span> and the other for the angular speed <span class="arithmatex">\((rad/s)\)</span>.
+However, a <a href="https://en.wikipedia.org/wiki/Nonholonomic_system">nonholonomic</a> ground robot like the <strong>tbot</strong> only moves along <code>x</code> and only turns around <code>z</code> (it is not as free as a drone).</p>
 <ul>
 <li>Try to control the robot with <code>ros2 topic pub</code> command publishing in the navigation topic (<code>/multi/cmd_nav</code>).</li>
 </ul>
-<p>Tbot drivers integrate a <a href="https://en.wikipedia.org/wiki/Subsumption_architecture">subsumption</a> multiplexer.
-The node listens different topics with different priorities (by default: <code>/multi/cmd_nav</code> and <code>/multi/cmd_telop</code>) and filter the appropriate commands to send to the robot.
-The topics <code>cmd_nav</code> and <code>cmd_telop</code> stend for autonomous navigation and operator teleoperate.
-The human operator has a higher priority. 
-Publishing messages into <code>cmd_telop</code> makes the multiplexer to trash the <code>cmd_nav</code> commands.</p>
+<p>The tbot drivers integrate a <a href="https://en.wikipedia.org/wiki/Subsumption_architecture">subsumption</a> multiplexer.
+This node listens to different topics with different priorities (by default: <code>/multi/cmd_nav</code> and <code>/multi/cmd_teleop</code>) and filters the appropriate commands to send to the robot.
+The topics <code>cmd_nav</code> and <code>cmd_teleop</code> stand for autonomous navigation and operator teleoperation.
+The human operator has the higher priority:
+publishing messages on <code>cmd_teleop</code> makes the multiplexer discard the <code>cmd_nav</code> commands.</p>
 <h2 id="a-dedicated-node-to-control">A dedicated node to control</h2>
-<p>The goal is to create a process connecting a topic and publishing velocities as a twist message:</p>
-<p>This tutorial supposes that you already perform the previous <em>package</em> tutorial and that you have a first package <code>tutorial_pkg</code> to work on it.</p>
+<p>The goal is to create a node publishing velocities as <code>Twist</code> messages on a topic.</p>
+<p>This tutorial assumes that you have already done the previous <em>package</em> tutorial and that you have a first package <code>tutorial_pkg</code> to work in.</p>
 <ul>
 <li>First we have to create a file for our script.</li>
 </ul>
 <pre><code class="language-sh">touch tutorial_pkg/scripts/test_move
 </code></pre>
 <ul>
-<li>The script state that it requires <em>python3</em> interpreter and it depends on several ROS2 resources.</li>
+<li>The script states that it requires the <em>python3</em> interpreter, and it depends on several ROS2 resources.</li>
 </ul>
 <pre><code class="language-python">#!/usr/bin/python3
 import rclpy
@@ -239,14 +240,14 @@ from geometry_msgs.msg import Twist
 print(&quot;test_move :: START...&quot;)
 </code></pre>
 <ul>
-<li>You can try that everything is correct by turning the script file executable and execute it:</li>
+<li>You can check that everything is correct by making the script file executable and running it:</li>
 </ul>
 <p>In a shell:</p>
 <pre><code class="language-sh">chmod +x tutorial_pkg/scripts/test_move
 ./tutorial_pkg/scripts/test_move
 </code></pre>
 <ul>
-<li>Finally, we must declare our node as one of the package node into <code>CMakeList.txt</code> and build again your packages. You can also add <code>geometry_msgs</code> as dependency on the <code>package.xml</code> file.</li>
+<li>Finally, declare the script as a program of the package in <code>CMakeLists.txt</code> and build your packages again. Also add <code>geometry_msgs</code> as a dependency in the <code>package.xml</code> file.</li>
 </ul>
 <pre><code class="language-sh">colcon build
 source ./install/local_setup.bash
@@ -255,9 +256,9 @@ source ./install/local_setup.bash
 <pre><code class="language-sh">ros2 run tutorial_pkg test_move
 </code></pre>
 <h2 id="a-simple-move-order">A Simple Move order</h2>
-<p>The node we aim to generate is similar to <code>talker</code>,
-except that we publish a <code>twist</code> message on the appropriate topic. 
-The callback method of our class would be </p>
+<p>The node we aim to write is similar to <code>talker</code>,
+except that it publishes a <code>Twist</code> message on the appropriate topic.
+The callback method of our class would be:</p>
 <pre><code class="language-python">def timer_callback(self):
     velocity = Twist()
     # Feed Twist velocity values
@@ -265,16 +266,16 @@ The callback method of our class would be </p>
     # Publish 
     self._publisher.publish(velocity)
 </code></pre>
-<p>A look at the <code>geometry_msgs</code> at <a href="https://index.ros.org/p/geometry_msgs">index.ros.org</a>
-Inform that <em>Twist</em> is composed by <span class="arithmatex">\(2\)</span> <em>Vector3</em> attributs also in <code>geometry_msgs</code>.
+<p>A look at <code>geometry_msgs</code> on <a href="https://index.ros.org/p/geometry_msgs">index.ros.org</a>
+shows that <em>Twist</em> is composed of <span class="arithmatex">\(2\)</span> <em>Vector3</em> attributes (<code>linear</code> and <code>angular</code>), also defined in <code>geometry_msgs</code>.
 Velocities are in <span class="arithmatex">\(m.s^{-1}\)</span> and <span class="arithmatex">\(\mathit{rad}.s^{-1}\)</span>.</p>
-<p>Now, a <code>ros2 run tutorial_pkg test_move</code> should continuously move the robot, with a constant speed.
-Notice that you can also test your code on <code>turtlesim</code> by changing the name of the topic.</p>
+<p>Now, <code>ros2 run tutorial_pkg test_move</code> should continuously move the robot at a constant speed.
+Notice that you can also test your code on <code>turtlesim</code> by changing the name of the topic (<code>/turtle1/cmd_vel</code>).</p>
 <h2 id="move-script">Move Script</h2>
-<p>At the end we want our robot to follow a predefined choreography.
-Something like moving forward for <span class="arithmatex">\(X \mathit{cm}\)</span> backward, turn left then turn right, etc.
-The choreography should end on the exact position it begins
-to perform an infinite loop safely.</p>
+<p>In the end, we want our robot to follow a predefined choreography:
+something like moving forward for <span class="arithmatex">\(X \mathit{cm}\)</span>, moving backward, turning left then turning right, etc.
+The choreography should end at the exact position where it began,
+so that it can be repeated in an infinite loop safely.</p>
               
             </div>
           </div><footer>
