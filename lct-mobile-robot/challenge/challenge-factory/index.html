@@ -191,6 +191,7 @@ Here, the robot executes the delivery and the SF only monitors it: the delivery 
 <li><code>/factory/reserve</code> (<code>ReserveOrder</code>): Reserve an order for a robot (fails if already reserved, or if the robot capacity is reached).</li>
 <li><code>/factory/pick_up</code> (<code>PickUp</code>): Pick up a reserved piece; the robot must be at the pick-up station.</li>
 <li><code>/factory/deliver</code> (<code>Deliver</code>): Deliver a carried piece; the robot must be at the delivery station.</li>
+<li><code>/factory/set_station</code> (<code>SetStation</code>, not used by the robots): Add, move or remove a station (dock, pick-up or delivery), e.g. to place the stations on the real arena. Changing the type of a station, or removing it, is refused while an order in progress or a robot uses it.</li>
 </ul>
 <h3 id="topics">Topics</h3>
 <ul>
@@ -268,6 +269,13 @@ bool success
 string message
 </code></pre>
 <p><code>PickUp.srv</code> and <code>Deliver.srv</code> add a <code>geometry_msgs/Pose2D pose</code> field to the request: the SF checks it against the station position.</p>
+<pre><code># srv/SetStation.srv
+Station station               # pose in the factory frame
+bool remove                   # true: remove the station (only station.id is used)
+---
+bool success
+string message
+</code></pre>
 <h3 id="order-life-cycle">Order life cycle</h3>
 <pre><code>AVAILABLE --reserve--&gt; RESERVED --pick_up--&gt; PICKED_UP --deliver--&gt; DELIVERED
 </code></pre>
