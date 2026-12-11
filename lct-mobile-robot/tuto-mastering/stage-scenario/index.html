@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Scenarized (Stage) - Lct. Mobile-Robot</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Scenarized (Stage)";
+        var mkdocs_page_input_path = "tuto-mastering/stage-scenario.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Lct. Mobile-Robot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="" href="../../..">MobiSyst <</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Intro</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Kick-off</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/basics/">OS and Shell</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/first-contact/">Nodes and Topics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/package/">ROS Package</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/move/">Move the Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">First level</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Level-up</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/nav2/">ROS Nav2</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/parameters/">Parameters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/slam/">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/transform/">Move To (transforms)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/services/">Services</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mastering</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Scenarized (Stage)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../3d-simulation/">3D simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../camera-driver/">Camera Driver</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../vision/">Image processing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../multibot/">Multi-Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Challenge</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/kick-off/">Kick-off</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/challenge-factory/">The Factory Challenge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/d-day/">Demo-Day</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendix</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/faq/">F.A.Q</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../pdf/"></a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Lct. Mobile-Robot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Mastering</li>
+      <li class="breadcrumb-item active">Scenarized (Stage)</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="configure-your-own-stage-scenario">Configure Your Own Stage Scenario</h1>
+<p>Stage worlds describe both the environment and the simulated robots. In this tutorial, you will create a small arena containing walls, obstacles, and a differential-drive robot equipped with a laser scanner. You will then start it with your own ROS 2 launch file.</p>
+<p>By the end of this tutorial, you will be able to:</p>
+<ul>
+<li>organize simulation resources in a ROS 2 package;</li>
+<li>define models and place them in a Stage world;</li>
+<li>configure a robot and its laser scanner;</li>
+<li>load a custom world with <code>stage_ros2</code>;</li>
+<li>control the robot and inspect its simulated sensor data.</li>
+</ul>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>Complete the <a href="../../tuto-first-level/simulation/">Simulation in ROS</a> tutorial first. Stage, <code>stage_ros2</code>, and <code>teleop_twist_keyboard</code> must be installed, and your ROS 2 workspace must be built and sourced.</p>
+<p>The commands below assume that your workspace is <code>~/ros_space</code>. Adapt this path if necessary.</p>
+<h2 id="1-create-a-simulation-package">1. Create a Simulation Package</h2>
+<p>Create a package dedicated to your simulation resources:</p>
+<pre><code class="language-bash">cd ~/ros_space
+ros2 pkg create --build-type ament_cmake \
+    --license Apache-2.0 \
+    --dependencies stage_ros2 \
+    stage_scenario
+mkdir -p stage_scenario/world stage_scenario/launch
+</code></pre>
+<p>The package will contain:</p>
+<pre><code class="language-text">stage_scenario/
+├── CMakeLists.txt
+├── launch/
+│   └── training.launch.py
+├── package.xml
+└── world/
+    └── training.world
+</code></pre>
+<p>Keeping worlds and launch files in your own package avoids modifying the installed <code>stage_ros2</code> package.</p>
+<h2 id="2-define-the-robot-and-its-laser">2. Define the Robot and Its Laser</h2>
+<p>Create <code>stage_scenario/world/training.world</code> and start with the following model definitions:</p>
+<pre><code class="language-text"># Laser scanner model.
+define training_laser ranger
+(
+    sensor
+    (
+        pose [0 0 0 0]
+        size [0.06 0.06 0.04]
+        range [0.05 8.0]  # Minimum and maximum range, in metres.
+        fov 270           # Field of view, in degrees.
+        samples 271       # Number of beams.
+    )
+    model
+    (
+        size [0.06 0.06 0.04]
+        color &quot;blue&quot;
+    )
+)
+
+# Differential-drive robot with a laser attached to its front.
+define training_robot position
+(
+    size [0.40 0.30 0.20]
+    origin [0 0 0 0]
+    drive &quot;diff&quot;
+
+    localization &quot;odom&quot;
+    odom_error [0.01 0.01 0.0 0.02]
+
+    # x, y, z and yaw limits. Angular values are in degrees.
+    velocity_bounds [-1.0 1.0 0 0 0 0 -90.0 90.0]
+    acceleration_bounds [-1.0 1.0 0 0 0 0 -90.0 90.0]
+
+    obstacle_return 1
+    gui_nose 1
+
+    training_laser(pose [0.20 0 0.10 0])
+)
+</code></pre>
+<p>A <code>define</code> statement creates a reusable model; it does not place an object in the world yet. Here, <code>training_robot</code> is based on Stage's <code>position</code> model, which provides mobile-robot kinematics. The <code>drive "diff"</code> property selects differential-drive control.</p>
+<p>The laser is a child of the robot. Its <code>pose</code> is therefore expressed in the robot frame, not in the world frame. In this example, it is 20 cm in front of the robot centre and 10 cm above its base.</p>
+<h2 id="3-create-the-arena">3. Create the Arena</h2>
+<p>Append the simulation settings, a wall model, and the world contents to <code>training.world</code>:</p>
+<pre><code class="language-text"># Spatial resolution of the underlying ray-tracing model, in metres.
+resolution 0.02
+
+# Simulation time step, in milliseconds.
+interval_sim 100
+
+window
+(
+    size [700 700]       # Window size, in pixels.
+    center [0 0]
+    scale 70             # Pixels per metre.
+    rotate [0 0]
+    show_data 1
+)
+
+define wall model
+(
+    size [1.0 0.20 0.50]
+    color &quot;gray30&quot;
+    obstacle_return 1
+    laser_return 1
+    gui_nose 0
+)
+
+# Outer boundaries of an 8 m by 8 m arena.
+wall(name &quot;north_wall&quot; pose [0  4 0 0]  size [8.2 0.2 0.5])
+wall(name &quot;south_wall&quot; pose [0 -4 0 0]  size [8.2 0.2 0.5])
+wall(name &quot;east_wall&quot;  pose [4  0 0 0]  size [0.2 8.2 0.5])
+wall(name &quot;west_wall&quot;  pose [-4 0 0 0]  size [0.2 8.2 0.5])
+
+# Internal obstacles.
+wall(name &quot;partition&quot; pose [0.5 1.0 0 0] size [0.2 3.0 0.5])
+wall(name &quot;box&quot; pose [2.0 -1.5 0 45] size [0.6 0.6 0.5] color &quot;green&quot;)
+
+# Instantiate the robot at x=-2.5 m, y=-2 m, with yaw=0 degrees.
+training_robot
+(
+    name &quot;robot_0&quot;
+    pose [-2.5 -2.0 0 0]
+    color &quot;red&quot;
+)
+</code></pre>
+<p>Positions and sizes use the following conventions:</p>
+<ul>
+<li><code>pose [x y z yaw]</code> places a model; distances are in <strong>metres</strong> and yaw is in <strong>degrees</strong>.</li>
+<li><code>size [length width height]</code> gives the model dimensions in metres.</li>
+<li>Positive x points right and positive y points up in the default Stage view.</li>
+<li><code>obstacle_return 1</code> makes a model solid for other models.</li>
+<li><code>laser_return 1</code> makes a model visible to laser scanners.</li>
+</ul>
+<p>The laser's <code>samples</code>, <code>range</code>, and <code>fov</code> values directly determine the <code>ranges</code>, <code>range_min</code>/<code>range_max</code>, and angle fields of the ROS <code>LaserScan</code> messages.</p>
+<h2 id="4-add-a-launch-file">4. Add a Launch File</h2>
+<p>The <code>world</code> argument of <code>stage_ros2</code>'s standard launch file selects a world installed inside the <code>stage_ros2</code> package. To load a world from <code>stage_scenario</code>, create a small launch file that passes its absolute path through the <code>world_file</code> parameter.</p>
+<p>Create <code>stage_scenario/launch/training.launch.py</code>:</p>
+<pre><code class="language-python">from launch import LaunchDescription
+from launch.substitutions import PathJoinSubstitution
+from launch_ros.actions import Node
+from launch_ros.substitutions import FindPackageShare
+
+
+def generate_launch_description():
+    world_file = PathJoinSubstitution(
+        [FindPackageShare(&quot;stage_scenario&quot;), &quot;world&quot;, &quot;training.world&quot;]
+    )
+
+    return LaunchDescription([
+        Node(
+            package=&quot;stage_ros2&quot;,
+            executable=&quot;stage_ros2&quot;,
+            name=&quot;stage&quot;,
+            output=&quot;screen&quot;,
+            parameters=[{
+                &quot;world_file&quot;: world_file,
+                &quot;enforce_prefixes&quot;: False,
+                &quot;one_tf_tree&quot;: False,
+                &quot;use_static_transformations&quot;: True,
+            }],
+        ),
+    ])
+</code></pre>
+<p>For this single-robot configuration, <code>enforce_prefixes</code> and <code>one_tf_tree</code> are disabled so that the bridge exposes simple names such as <code>/cmd_vel</code>, <code>/odom</code>, <code>/base_scan</code>, <code>odom</code>, and <code>base_link</code>.</p>
+<h2 id="5-install-the-resources">5. Install the Resources</h2>
+<p>Add the following installation rule to <code>stage_scenario/CMakeLists.txt</code>, before <code>ament_package()</code>:</p>
+<pre><code class="language-cmake">install(
+    DIRECTORY launch world
+    DESTINATION share/${PROJECT_NAME}
+)
+</code></pre>
+<p>Without this rule, the files may work from the source directory but will not be available through <code>FindPackageShare</code> after installation.</p>
+<p>Build the package and source the workspace:</p>
+<pre><code class="language-bash">cd ~/ros_space
+colcon build --packages-select stage_scenario
+source install/setup.bash
+</code></pre>
+<p>After modifying an installed world or launch file, rebuild the package before relaunching it. Alternatively, use <code>colcon build --symlink-install</code> during development.</p>
+<h2 id="6-run-and-test-the-scenario">6. Run and Test the Scenario</h2>
+<p>Start the simulation:</p>
+<pre><code class="language-bash">ros2 launch stage_scenario training.launch.py
+</code></pre>
+<p>Stage should display the enclosed arena, two internal obstacles, and the red robot. Keep Stage running and inspect the ROS graph in another sourced terminal:</p>
+<pre><code class="language-bash">ros2 node list
+ros2 topic list
+ros2 topic echo /odom --once
+ros2 topic echo /base_scan --once
+</code></pre>
+<p>Check that <code>/odom</code> contains <code>nav_msgs/msg/Odometry</code> data and <code>/base_scan</code> contains <code>sensor_msgs/msg/LaserScan</code> data.</p>
+<p>Control the robot in a third terminal:</p>
+<pre><code class="language-bash">ros2 run teleop_twist_keyboard teleop_twist_keyboard
+</code></pre>
+<p>Keep the teleoperation terminal focused while using its keys. The robot should move in Stage, and its laser readings should change when it approaches a wall.</p>
+<p>You can also start RViz with simulated time:</p>
+<pre><code class="language-bash">rviz2 --ros-args -p use_sim_time:=true
+</code></pre>
+<p>Set <strong>Global Options → Fixed Frame</strong> to <code>odom</code>, then add <strong>TF</strong>, <strong>Odometry</strong> (<code>/odom</code>), and <strong>LaserScan</strong> (<code>/base_scan</code>) displays.</p>
+<h2 id="7-customize-the-scenario">7. Customize the Scenario</h2>
+<h3 id="move-the-robot-or-an-obstacle">Move the Robot or an Obstacle</h3>
+<p>Edit the corresponding <code>pose</code> in <code>training.world</code>. For example, to start at <code>(1, -2)</code> facing north:</p>
+<pre><code class="language-text">training_robot(name &quot;robot_0&quot; pose [1.0 -2.0 0 90] color &quot;red&quot;)
+</code></pre>
+<p>Make sure the robot does not initially overlap an obstacle.</p>
+<h3 id="tune-the-laser">Tune the Laser</h3>
+<p>Change the values in the <code>training_laser</code> definition:</p>
+<pre><code class="language-text">range [0.10 12.0]
+fov 180
+samples 361
+</code></pre>
+<p>This configuration produces 361 beams over 180 degrees, with a maximum range of 12 metres. More beams and a shorter simulation time step can increase the computational cost.</p>
+<h3 id="use-a-bitmap-map">Use a Bitmap Map</h3>
+<p>Instead of constructing the whole environment from geometric models, Stage can load a PNG bitmap. Save a grayscale image as <code>world/bitmaps/arena.png</code>, where <strong>black pixels represent occupied cells</strong> and <strong>white pixels represent free space</strong>. Then add this definition and instance to the world:</p>
+<pre><code class="language-text">define floorplan model
+(
+    color &quot;gray30&quot;
+    boundary 1
+    obstacle_return 1
+    laser_return 1
+    gui_nose 0
+)
+
+floorplan
+(
+    name &quot;arena&quot;
+    bitmap &quot;bitmaps/arena.png&quot;
+    size [12.0 9.0 0.5]
+    pose [0 0 0 0]
+)
+</code></pre>
+<p>The bitmap path is relative to the world file. The first two <code>size</code> values set the map's physical width and height; choose dimensions with the same aspect ratio as the image to avoid distortion. The <code>pose</code> places the map in the world. Remove any geometric walls that duplicate walls already drawn in the bitmap.</p>
+<h3 id="add-another-robot">Add Another Robot</h3>
+<p>Instantiate the same model again with a different name, position, and color:</p>
+<pre><code class="language-text">training_robot(name &quot;robot_1&quot; pose [2.0 2.0 0 180] color &quot;yellow&quot;)
+</code></pre>
+<p>With several robots, <code>stage_ros2</code> automatically prefixes their command and sensor topics. Inspect the actual names with:</p>
+<pre><code class="language-bash">ros2 topic list
+</code></pre>
+<p>You should find names such as <code>/robot_0/cmd_vel</code>, <code>/robot_1/cmd_vel</code>, <code>/robot_0/base_scan</code>, and <code>/robot_1/base_scan</code>. Each robot needs its own correctly remapped controller. See the <a href="../multibot/">Multi-Robot Architecture</a> tutorial for namespace and multi-domain considerations.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>“The world file ... does not exist”</strong>: check the package name and paths in the launch file, rebuild <code>stage_scenario</code>, and source <code>install/setup.bash</code>.</li>
+<li><strong>Your latest changes are not visible</strong>: rebuild the package so that the updated world is copied into the install space, then restart Stage.</li>
+<li><strong>No <code>/base_scan</code> topic is published</strong>: check that a <code>ranger</code> is attached directly to the <code>position</code> model and that the world loads without a parser error.</li>
+<li><strong>The robot does not move</strong>: verify that teleoperation publishes <code>/cmd_vel</code>, keep its terminal focused, and check that the robot is not stuck against an obstacle.</li>
+<li><strong>Stage reports a parser error</strong>: check parentheses, brackets, quotation marks, and the units; Stage angles are expressed in degrees.</li>
+</ul>
+<h2 id="going-further">Going Further</h2>
+<p>Create different worlds for different tests while reusing the same robot definition. For example, prepare an empty arena for testing control, a corridor for testing reactive obstacle avoidance, and a more complex bitmap map for SLAM. This separates changes to the environment from changes to your ROS nodes and makes experiments easier to reproduce.</p>
+<p>For the complete model syntax, refer to the <a href="https://rtv.github.io/Stage/">Stage documentation</a> and the <a href="https://github.com/tuw-robotics/stage_ros2/tree/jazzy/world">stage_ros2 examples</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../tuto-level-up/services/" class="btn btn-neutral float-left" title="Services"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../3d-simulation/" class="btn btn-neutral float-right" title="3D simulation">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../../tuto-level-up/services/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../3d-simulation/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

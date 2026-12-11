@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Random Search in a Small Environment - Lct. Mobile-Robot</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Random Search in a Small Environment";
+        var mkdocs_page_input_path = "challenge/challenge-1on2.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Lct. Mobile-Robot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="" href="../../..">MobiSyst <</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Intro</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Kick-off</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/basics/">OS and Shell</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/first-contact/">Nodes and Topics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/package/">ROS Package</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/move/">Move the Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">First level</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Level-up</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/nav2/">ROS Nav2</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/parameters/">Parameters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/slam/">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/transform/">Move To (transforms)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/services/">Services</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mastering</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/stage-scenario/">Scenarized (Stage)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/3d-simulation/">3D simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/camera-driver/">Camera Driver</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/vision/">Image processing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/multibot/">Multi-Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Challenge</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../kick-off/">Kick-off</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../challenge-factory/">The Factory Challenge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../d-day/">Demo-Day</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendix</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/faq/">F.A.Q</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../pdf/"></a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Lct. Mobile-Robot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Random Search in a Small Environment</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="random-search-in-a-small-environment">Random Search in a Small Environment</h1>
+<p>The goal of the challenge is to demonstrate the capability of a robot to move in a cluttered environment with a possibility to see what the robot see.</p>
+<h2 id="expected">Expected</h2>
+<p>The robot is positioned somewhere in a closed area (i.e. an area bounded with obstacles).</p>
+<p>The robot moves continuously in this area while avoiding obstacles (i.e. area limits and some obstacles randomly set in the area).</p>
+<p>The sensor data (scan, vision) and potentially other information (considered obstacles, frames,...) is visible on rviz.</p>
+<p>The robot trajectory would permit the robot to explore the overall area.
+In other words, the robot will go everywhere (i.e. the probability that the robot will reach a specific reachable position in the area is equal to 1 at infinite time).</p>
+<p>One first approach can be to develop a <em>ricochet robot</em> that changes its direction randomly each time an obstacle prevent the robot to move forward.</p>
+<h2 id="consigns">consigns</h2>
+<p>Each group commit the minimal required files in a specific <code>grp_pibotXX</code> ros2 package inside their git repository.</p>
+<p>Release: <strong>Thusday afternoon of week-3 (Monday 14-01-2025)</strong></p>
+<h3 id="the-required-files">The required files:</h3>
+<ul>
+<li>At the root repository, a <code>README.md</code> file in markdown syntax introducing the project.</li>
+<li>A directory <code>grp_pibotXX</code> matching the ROS2 package where the elements will be found (<code>XX</code> matches the number of the <em>pibot</em>).</li>
+<li>Inside the <code>grp_pibotXX</code> package, a launch file <code>simulation_v1_launch.yaml</code> starting the appropriate nodes for demonstrating in the simulation.</li>
+<li>Then, a launch file <code>tbot_v1_launch.yaml</code> starting the appropriate nodes for demonstrating with a tbot.</li>
+</ul>
+<!-- * Finally, a launch file `visualize.launch.py` starting the appropriate nodes including rviz2 to visualize (the idea is that we could use to computers on a same domain id. one to control the robot, one for visualization).
+-->
+
+<!-- In simulations, we will work with the configuration set in `challenge-1.launch.py`.-->
+
+<h2 id="criteria">Criteria</h2>
+<ol>
+<li>The group follows the consigns (i.e. the repository is presented as expected)</li>
+<li>The robot behavior is safe (no collision with any obstacles)</li>
+<li>rviz2 is started and well configured.</li>
+<li>The robot moves everywhere in it environment.</li>
+<li>A <code>String</code> message is sent in a <code>detection</code> topic each time a green ghost is found in front of the robot (at this time we do not care about false positive).</li>
+</ol>
+<!--
+Optional:
+
+1. An operator can take control of the robot at any time.
+2. The robot movement is fluid (no stop), fast and the robot moves smoothly even in small areas
+-->
+
+<h2 id="evaluation-protocol-for-evaluators">Evaluation protocol (for evaluators...)</h2>
+<p>Here the evaluation protocol applied.
+It is highly recommended to process it yourself before the submission...</p>
+<ol>
+<li>Clone the group’s repository</li>
+<li>Take a look to what is inside the repository and read the <code>README.md</code> file.</li>
+<li>Build it (<code>colcon build</code> and <code>source</code> from the workspace directory) accordingly to <code>README.md</code> instructions.</li>
+<li>Launch the simulation demonstration: <code>ros2 launch grp_pibotXX simulation_v1_launch.yaml</code> and appreciate the solution (at this point vision detection should not be activated)</li>
+<li>Stop everything.</li>
+<li>Start the <code>pibotXX</code> robot, and connect the camera.</li>
+<li>Launch the Turtlebot demonstration (<code>ros2 launch grp_pibotXX tbot_v1_launch.yaml</code>), and appreciate the solution.</li>
+<li>Take a look to the code, by starting from the launch files.</li>
+</ol>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

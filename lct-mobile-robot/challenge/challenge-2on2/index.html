@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Efficient Exploration - Lct. Mobile-Robot</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Efficient Exploration";
+        var mkdocs_page_input_path = "challenge/challenge-2on2.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Lct. Mobile-Robot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="" href="../../..">MobiSyst <</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Intro</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Kick-off</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/basics/">OS and Shell</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/first-contact/">Nodes and Topics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/package/">ROS Package</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/move/">Move the Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">First level</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Level-up</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/nav2/">ROS Nav2</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/parameters/">Parameters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/slam/">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/transform/">Move To (transforms)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/services/">Services</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mastering</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/stage-scenario/">Scenarized (Stage)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/3d-simulation/">3D simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/camera-driver/">Camera Driver</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/vision/">Image processing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/multibot/">Multi-Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Challenge</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../kick-off/">Kick-off</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../challenge-factory/">The Factory Challenge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../d-day/">Demo-Day</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendix</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/faq/">F.A.Q</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../pdf/"></a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Lct. Mobile-Robot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Efficient Exploration</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="efficient-exploration">Efficient Exploration</h1>
+<p>The goal of the challenge is to demonstrate the capability a robot has to navigate in a cluttered environment and locate specific objects.
+The localization requires to build a map of the environment.</p>
+<h2 id="expected">Expected</h2>
+<p>The robot is positioned somewhere in a closed area (i.e. an area bounded with obstacles).</p>
+<p>The robot moves continuously in this area by avoiding obstacles.</p>
+<p>The robot knowledge is extended with new incoming data.
+In other words, the robot build a map and localizes itself in it.</p>
+<p>The robot detects <em>green ghost</em> in the sensor flux.
+Messages are sent in topics
+one to state the detection and another one to mark the position in the map (cf. <a href="https://docs.ros.org/en/jazzy/p/visualization_msgs/msg/Marker.html">visualization_msgs/Marker</a>)</p>
+<p>Experiments can be performed with <span class="arithmatex">\(2\)</span> computers, one on the robot (Control PC) and a second for visualization and human control (Operator PC).</p>
+<h2 id="consigns">consigns</h2>
+<p>Each group commit the minimal required files in a specific <code>grp_pibotXX</code> ros2 package inside their git repository.</p>
+<p>Release: <strong>Wednesday of week-4, Wednesday 24 of January</strong></p>
+<h3 id="the-required-files">The required files:</h3>
+<ul>
+<li>At the root repository, a <code>README.md</code> file in markdown syntax introducing the project.</li>
+<li>A directory <code>grp_pibotXX</code> matching the ROS2 package where the elements will be found (<code>XX</code> matches the number of your <em>pibot</em> robot).</li>
+<li>Inside the <code>grp_pibotXX</code> package, a launch file <code>simulation_v2_launch</code> starting the appropriate nodes for demonstrating SLAM in the simulation.</li>
+<li>Then, a launch file <code>vision_launch</code> starting the appropriate nodes for demonstrating vision capability (the pibot doesn't move).</li>
+<li>Then, a launch file <code>tbot_v2_launch</code> starting the appropriate nodes for demonstrating with a Turtlebot (SLAM + localisation of the <em>green ghost</em>).</li>
+<li>Finally, a launch file <code>operator_launch</code> start a visualization (enriched map, without connection to image topic) + distant control solution.</li>
+</ul>
+<p>The simulation is configured with your preference with Gazebo or Stage.</p>
+<h2 id="criteria">Criteria</h2>
+<p><strong>Minimal</strong>:</p>
+<ol>
+<li>The group follows the consigns (i.e. the repository is presented as expected)</li>
+<li>The robot behavior is safe (no collision with any obstacles)</li>
+<li>Vision part detect correctly <em>green ghost</em> in the sensor flux.</li>
+<li>rviz2 is started and well configured in a second PC and display the built map.</li>
+<li>It is possible to visualize a marker for detected ghosts, at the positions of the ghosts in the map.</li>
+</ol>
+<p><strong>Optional</strong> (the order does not matter):</p>
+<ul>
+<li>The robot movement is oriented toward the unknown areas to speed up the exploration.</li>
+<li>The <em>green ghost</em> are identified with a number and the robot is capable of recognizing a ghost on a second passage (it should be easy to count the ghost in the map).</li>
+<li>The detection node detects all the ghosts, in any position but with robustness to false positives.</li>
+<li>Processes are clearly established (start and stop the robot, save the map, get the lists of ghosts, set the xp in pause, ...)</li>
+<li>Developed nodes are based on ROS2 Parameters (for speed, obstacle detections, ...) </li>
+<li>The Kobuki features are integrated to the scenario (robot button, contact to the ground, void detection, bips,...)</li>
+<li>The <em>green ghost</em> are identified with a number and the robot is capable of recognizing a ghost on a second passage (it should be easy to count the ghost in the map or by reading the topic).</li>
+<li>The robot behavior permits to caracterize clearly a <em>green ghost</em>.</li>
+<li>The list is not exhaustive, be inventive !</li>
+</ul>
+<p>The <code>challenge2 tbot.launch.py</code> launch file may take an initial map.</p>
+<!--
+## Evaluation protocol
+
+Here the evaluation protocol to apply.
+It is highly recommended to process it yourself before the submission...
+
+1. Clone/update the group’s repository on both machines (Control and Operator)
+2. Take a look to what is inside the repository and read the `README.md` file (normally it states that the project depends on `mb6-tbot`, make sure that `mb6-tbot` project is already installed aside).
+3. Build it: `colcon build` and `source` from the workspace directory.
+3. Set the appropriate ROS configuration (domain ID, etc.).
+4. Launch the simulation demonstration: `ros2 launch challenge1 simulation.launch.py` and appreciate the solution.
+5. Stop everything.
+6. Configure the computers for working with the Tbot.
+7. Launch the Tbot demonstration, and appreciate the solution.
+8. Take a look to the code, by starting from the launch files.
+-->
+
+<h2 id="video">Video</h2>
+<p>A 5 minutes technical video is expected per group.
+The video can be shared somewhere on the internet (YouTube for example), and a link to it must be added in the group <code>README.md</code> file.
+The video is not a file in the git repository.
+Git is not designed to version large binary files.</p>
+<p>We encourage the group to share the video publicly, but this is only optional.</p>
+<p>The video integrates a challenge presentation (with IMT Logo, CERI SN ;), the developers, the teachers, the philosophy of the solution and results.</p>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

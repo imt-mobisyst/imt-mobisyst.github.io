@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Custom Types and Markers - Lct. Mobile-Robot</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Custom Types and Markers";
+        var mkdocs_page_input_path = "tuto-level-up/types.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Lct. Mobile-Robot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="" href="../../..">MobiSyst <</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Intro</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Kick-off</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/basics/">OS and Shell</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/first-contact/">Nodes and Topics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/package/">ROS Package</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/move/">Move the Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">First level</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Level-up</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../nav2/">ROS Nav2</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../parameters/">Parameters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../slam/">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../transform/">Move To (transforms)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../services/">Services</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mastering</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/stage-scenario/">Scenarized (Stage)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/3d-simulation/">3D simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/camera-driver/">Camera Driver</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/vision/">Image processing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/multibot/">Multi-Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Challenge</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/kick-off/">Kick-off</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/challenge-factory/">The Factory Challenge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/d-day/">Demo-Day</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendix</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/faq/">F.A.Q</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../pdf/"></a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Lct. Mobile-Robot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Custom Types and Markers</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="custom-types-and-markers">Custom Types and Markers</h1>
+<p>So far, our nodes communicate through <em>topics</em> with standard message types (<code>std_msgs/msg/String</code>, <code>geometry_msgs/msg/Twist</code>, <code>sensor_msgs/msg/LaserScan</code>...).
+This tutorial shows how to define your own types, and how to display your data in <em>rviz2</em> with <em>markers</em>.</p>
+<p>The example is a piece of the factory challenge: the <strong>stations</strong> of the factory (docks, pick-up and delivery stations), with the same <code>Station</code> type as the Smart Factory.
+We will write two nodes in <code>tutorial_pkg</code>: <code>station_publisher</code> reads the stations from a parameter file and publishes them, and <code>station_markers</code> displays them in <em>rviz2</em>.</p>
+<h2 id="custom-types">Custom Types</h2>
+<h3 id="why-a-custom-type">Why a custom type?</h3>
+<p>A message type is a contract between nodes: every publisher and subscriber of a topic agree on the fields of the data.
+The standard packages (<a href="https://index.ros.org/r/common_interfaces/">common_interfaces</a>) already cover most needs: always look for an existing type first, as other ROS tools (<em>rviz2</em>, Nav2...) understand them.</p>
+<p>A custom type is useful when your data has no standard equivalent, typically when it gathers several pieces of information that make sense together.
+A station has a name, a type and a pose: without a custom type, you would publish several topics and hope that the pieces stay synchronized, or encode everything in a <code>String</code> that every node would have to parse.
+With it, the structure of the data is explicit, checked by ROS, and documented by <code>ros2 interface show</code>.</p>
+<h3 id="define-messages">Define messages</h3>
+<p>A message is defined in a <code>.msg</code> file, one field per line: a type and a name.
+Field types are primitive types (<code>bool</code>, <code>int32</code>, <code>uint8</code>, <code>float64</code>, <code>string</code>...), other messages (<code>geometry_msgs/Pose2D</code>...) and arrays (<code>Station[]</code>).
+A line <code>type NAME=value</code> defines a constant.
+See <a href="https://docs.ros.org/en/jazzy/Concepts/Basic/About-Interfaces.html">Interfaces</a> on docs.ros.org.</p>
+<p><code>tutorial_pkg/msg/Station.msg</code>:</p>
+<pre><code class="language-txt"># A place of the factory, expressed in the factory frame.
+uint8 DOCK=0
+uint8 PICKUP=1
+uint8 DELIVERY=2
+
+string id
+uint8 type
+geometry_msgs/Pose2D pose
+</code></pre>
+<p><code>tutorial_pkg/msg/StationList.msg</code>, a list of stations and the frame of their poses:</p>
+<pre><code class="language-txt">string frame_id
+Station[] stations
+</code></pre>
+<p>The name of the file is the name of the type: it must start with a capital letter (CamelCase).</p>
+<h3 id="build-the-types">Build the types</h3>
+<p>ROS generates the code of the types (Python and C++) at build time, with <code>rosidl</code>.
+In <code>tutorial_pkg/CMakeLists.txt</code>, before <code>ament_package()</code>:</p>
+<pre><code class="language-cmake">find_package(rosidl_default_generators REQUIRED)
+find_package(geometry_msgs REQUIRED)
+
+# Custom types
+rosidl_generate_interfaces( ${PROJECT_NAME}
+  &quot;msg/Station.msg&quot;
+  &quot;msg/StationList.msg&quot;
+  DEPENDENCIES geometry_msgs
+)
+</code></pre>
+<p><code>DEPENDENCIES</code> lists the packages of the types used inside ours (<code>geometry_msgs/Pose2D</code>).
+In <code>tutorial_pkg/package.xml</code>:</p>
+<pre><code class="language-xml">&lt;buildtool_depend&gt;rosidl_default_generators&lt;/buildtool_depend&gt;
+&lt;depend&gt;geometry_msgs&lt;/depend&gt;
+&lt;depend&gt;visualization_msgs&lt;/depend&gt;
+&lt;exec_depend&gt;rosidl_default_runtime&lt;/exec_depend&gt;
+&lt;member_of_group&gt;rosidl_interface_packages&lt;/member_of_group&gt;
+</code></pre>
+<p>Then build and check:</p>
+<pre><code class="language-sh">colcon build
+source ./install/local_setup.bash
+ros2 interface show tutorial_pkg/msg/StationList
+</code></pre>
+<p>In Python, the types are imported like any other message: <code>from tutorial_pkg.msg import Station, StationList</code>.</p>
+<p>Notice that in bigger projects, types are usually defined in a dedicated package (often named <code>xxx_interfaces</code>), so that other packages can use them without depending on the nodes.
+It is the case of the Smart Factory: its types are in <code>smart_factory_interfaces</code>.</p>
+<h2 id="publish-the-stations">Publish the stations</h2>
+<p>The stations are described in a parameter file, <code>tutorial_pkg/config/stations.yaml</code> (cf. the <em>Parameters</em> tutorial):</p>
+<pre><code class="language-yaml">station_publisher:
+  ros__parameters:
+    frame_id: &quot;map&quot;
+    stations: [&quot;dock_1&quot;, &quot;pickup_a&quot;, &quot;delivery_b&quot;]
+    dock_1:     {type: &quot;dock&quot;,     x: 0.0, y: 0.0}
+    pickup_a:   {type: &quot;pickup&quot;,   x: 2.0, y: 1.0}
+    delivery_b: {type: &quot;delivery&quot;, x: 1.0, y: -1.5, theta: 1.57}
+</code></pre>
+<p>The first key is the name of the node, then <code>ros__parameters</code>.
+A nested key gives a parameter with a dotted name: <code>pickup_a.x</code>.
+Write the coordinates as floats (<code>2.0</code>, not <code>2</code>): the parameters are declared with a float default value, and <em>ROS</em> refuses an integer for them.</p>
+<p>The <code>station_publisher</code> node reads the list of station names, then the parameters of each station, and publishes a <code>StationList</code> every second:</p>
+<pre><code class="language-python">#!/usr/bin/python3
+import rclpy
+from rclpy.node import Node
+from tutorial_pkg.msg import Station, StationList
+
+STATION_TYPES= { 'dock': Station.DOCK, 'pickup': Station.PICKUP, 'delivery': Station.DELIVERY }
+
+def main():
+    rclpy.init()
+    aNode= Node( &quot;station_publisher&quot; )
+    publisher= ROSStationPublisher()
+    publisher.initializeROSNode( aNode )
+    rclpy.spin( aNode )
+    aNode.destroy_node()
+    rclpy.shutdown()
+
+class ROSStationPublisher:
+
+    def initializeROSNode(self, rosNode):
+        # Read the stations from the parameters
+        self._msg= StationList()
+        self._msg.frame_id= rosNode.declare_parameter( 'frame_id', 'map' ).value
+        for name in rosNode.declare_parameter( 'stations', ['dock_1'] ).value :
+            station= Station()
+            station.id= name
+            station.type= STATION_TYPES[ rosNode.declare_parameter( name + '.type', 'dock' ).value ]
+            station.pose.x= rosNode.declare_parameter( name + '.x', 0.0 ).value
+            station.pose.y= rosNode.declare_parameter( name + '.y', 0.0 ).value
+            station.pose.theta= rosNode.declare_parameter( name + '.theta', 0.0 ).value
+            self._msg.stations.append( station )
+        # Publish the list every second
+        self._publisher= rosNode.create_publisher( StationList, 'stations', 10 )
+        self._timer= rosNode.create_timer( 1.0, self.timer_callback )
+
+    def timer_callback(self):
+        self._publisher.publish( self._msg )
+
+if __name__ == '__main__':
+    main()
+</code></pre>
+<p>Install the scripts and the <code>config</code> directory in <code>CMakeLists.txt</code>:</p>
+<pre><code class="language-cmake"># Python scripts
+install( PROGRAMS scripts/station_publisher DESTINATION lib/${PROJECT_NAME} )
+install( PROGRAMS scripts/station_markers DESTINATION lib/${PROJECT_NAME} )
+
+# Install resource files.
+install( DIRECTORY config DESTINATION share/${PROJECT_NAME}/ )
+</code></pre>
+<p>Build, then start the node with the parameter file and check the topic:</p>
+<pre><code class="language-sh">ros2 run tutorial_pkg station_publisher --ros-args --params-file ./install/tutorial_pkg/share/tutorial_pkg/config/stations.yaml
+ros2 topic echo /stations
+</code></pre>
+<h2 id="display-the-stations-in-rviz2-markers">Display the stations in rviz2: markers</h2>
+<p><em>rviz2</em> only displays the types it knows: it cannot display a <code>StationList</code>.
+To draw your own data, publish <strong>markers</strong> (<code>visualization_msgs/msg/Marker</code>, or several at once in a <code>MarkerArray</code>): simple shapes (arrow, cube, sphere, cylinder, line, text...) with a pose, a size, a color and a frame.
+See <a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/RViz/Marker-Display-types/Marker-Display-types.html">Marker: Display types</a>.</p>
+<p>Each marker is identified by a namespace (<code>ns</code>) and an <code>id</code>: publishing a marker with the same <code>ns</code> and <code>id</code> replaces the previous one.</p>
+<p>The <code>station_markers</code> node subscribes to <code>stations</code> and publishes, for each station, a disk colored by type and its name as a text:</p>
+<pre><code class="language-python">#!/usr/bin/python3
+import rclpy
+from rclpy.node import Node
+from visualization_msgs.msg import Marker, MarkerArray
+from tutorial_pkg.msg import Station, StationList
+
+# Color (red, green, blue, alpha) of each type of station
+COLORS= {
+    Station.DOCK:     (0.5, 0.5, 0.5, 0.6),   # gray
+    Station.PICKUP:   (0.1, 0.4, 1.0, 0.6),   # blue
+    Station.DELIVERY: (0.1, 0.8, 0.1, 0.6),   # green
+}
+
+def main():
+    rclpy.init()
+    aNode= Node( &quot;station_markers&quot; )
+    markers= ROSStationMarkers()
+    markers.initializeROSNode( aNode )
+    rclpy.spin( aNode )
+    aNode.destroy_node()
+    rclpy.shutdown()
+
+class ROSStationMarkers:
+
+    def initializeROSNode(self, rosNode):
+        self._radius= rosNode.declare_parameter( 'station_radius', 0.3 ).value
+        self._publisher= rosNode.create_publisher( MarkerArray, 'station_markers', 10 )
+        self._subscription= rosNode.create_subscription(
+            StationList, 'stations', self.stations_callback, 10
+        )
+
+    def stations_callback(self, stationList):
+        markers= MarkerArray()
+        for i, station in enumerate( stationList.stations ):
+            # A flat cylinder: a disk of radius station_radius
+            disk= Marker()
+            disk.header.frame_id= stationList.frame_id
+            disk.ns, disk.id= 'stations', i
+            disk.type, disk.action= Marker.CYLINDER, Marker.ADD
+            disk.pose.position.x= station.pose.x
+            disk.pose.position.y= station.pose.y
+            disk.pose.orientation.w= 1.0
+            disk.scale.x= disk.scale.y= 2 * self._radius
+            disk.scale.z= 0.02
+            disk.color.r, disk.color.g, disk.color.b, disk.color.a= COLORS[station.type]
+            markers.markers.append( disk )
+            # The id of the station, above the disk
+            text= Marker()
+            text.header.frame_id= stationList.frame_id
+            text.ns, text.id= 'names', i
+            text.type, text.action= Marker.TEXT_VIEW_FACING, Marker.ADD
+            text.pose.position.x= station.pose.x
+            text.pose.position.y= station.pose.y
+            text.pose.position.z= 0.3
+            text.pose.orientation.w= 1.0
+            text.scale.z= 0.2            # height of the letters
+            text.color.r= text.color.g= text.color.b= text.color.a= 1.0
+            text.text= station.id
+            markers.markers.append( text )
+        self._publisher.publish( markers )
+
+if __name__ == '__main__':
+    main()
+</code></pre>
+<p>Test:</p>
+<pre><code class="language-sh">ros2 run tutorial_pkg station_publisher --ros-args --params-file ./install/tutorial_pkg/share/tutorial_pkg/config/stations.yaml
+ros2 run tutorial_pkg station_markers
+rviz2
+</code></pre>
+<p>In <em>rviz2</em>, set <strong>Fixed Frame</strong> to <code>map</code>, then <strong>Add</strong> a <strong>MarkerArray</strong> display on the <code>/station_markers</code> topic.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>Write a launch file that starts both nodes with the parameter file.</li>
+<li>Show the orientation of the stations (<code>pose.theta</code>) with an <code>ARROW</code> marker.</li>
+<li>Load your saved map with <code>map_server</code> and localize the robot in it (<em>S.L.A.M</em> tutorial), then display the stations over the map and place them on the real positions of your arena.</li>
+</ol>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

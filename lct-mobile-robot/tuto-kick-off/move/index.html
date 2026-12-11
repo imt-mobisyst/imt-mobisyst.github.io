@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Move the Robot - Lct. Mobile-Robot</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Move the Robot";
+        var mkdocs_page_input_path = "tuto-kick-off/move.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Lct. Mobile-Robot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="" href="../../..">MobiSyst <</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Intro</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Kick-off</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../basics/">OS and Shell</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../first-contact/">Nodes and Topics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../package/">ROS Package</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Move the Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">First level</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Level-up</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/nav2/">ROS Nav2</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/parameters/">Parameters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/slam/">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/transform/">Move To (transforms)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/services/">Services</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mastering</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/stage-scenario/">Scenarized (Stage)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/3d-simulation/">3D simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/camera-driver/">Camera Driver</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/vision/">Image processing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/multibot/">Multi-Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Challenge</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/kick-off/">Kick-off</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/challenge-factory/">The Factory Challenge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/d-day/">Demo-Day</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendix</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/faq/">F.A.Q</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../pdf/"></a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Lct. Mobile-Robot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Kick-off</li>
+      <li class="breadcrumb-item active">Move the Robot</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="move-a-robot">Move a robot</h1>
+<p>This tutorial aims to take control of a <strong>pibot</strong> robot.
+A <strong>pibot</strong> is a turtlebot2 robot (based on a kobuki platform)
+equipped with a laser range finder to navigate in a cluttered environment
+and a <em>Raspberry Pi 3</em> to provide a <em>ROS2</em> interface to the robot.</p>
+<h2 id="connect-the-pibot">Connect the <strong>pibot</strong></h2>
+<p>The <em>Raspberry Pi 3</em> of each <strong>pibot</strong> is pre-configured with <strong>Ubuntu Server 24.04</strong>, <strong>ROS2 Jazzy</strong>, and all the necessary drivers for the robot. </p>
+<ul>
+<li>By default, the <strong>pibot</strong> connects to the <strong>IoT WiFi network</strong>.  </li>
+<li>The robot's control nodes are automatically launched at <strong>pibot</strong> startup via the <code>mb6-tbot</code> service, which executes the <code>minimal_launch.yaml</code> launch file from a <code>tbot_node</code> package.</li>
+</ul>
+<p>(More details about the <em>IMT</em> driver packages for turtlebot2 <a href="https://github.com/imt-mobisyst/pkg-tbot">on github</a>)</p>
+<p>To avoid any conflict between messages, each <strong>pibot</strong> has its own <code>ROS_DOMAIN_ID</code>.
+The <em>ROS</em> environment has to be configured properly to interact with a robot.
+For instance, for the pibot20:</p>
+<pre><code class="language-sh">export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET
+export ROS_DOMAIN_ID=20
+ros2 node list
+ros2 topic list
+</code></pre>
+<p>Reminder: You can also explore the existing node with <code>rqt_graph</code>.</p>
+<p>Finally, you can try to take control of the robot with the keyboard, in an available terminal:</p>
+<pre><code class="language-console">ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -r cmd_vel:=/multi/cmd_teleop
+</code></pre>
+<p>(<code>--ros-args -r</code> remaps the <code>cmd_vel</code> topic of the node to <code>/multi/cmd_teleop</code>.)</p>
+<p>Close everything with <code>ctrl-c</code>.</p>
+<p>The teleop publishes a <code>Twist</code> message from <a href="https://index.ros.org/p/geometry_msgs">geometry_msgs</a>.
+It is composed of two vectors <span class="arithmatex">\((x, y, z)\)</span>, one for the linear speed <span class="arithmatex">\((m/s)\)</span> and the other for the angular speed <span class="arithmatex">\((rad/s)\)</span>.
+However, a <a href="https://en.wikipedia.org/wiki/Nonholonomic_system">nonholonomic</a> ground robot like the <strong>tbot</strong> only moves along <code>x</code> and only turns around <code>z</code> (it is not as free as a drone).</p>
+<ul>
+<li>Try to control the robot with <code>ros2 topic pub</code> command publishing in the navigation topic (<code>/multi/cmd_nav</code>).</li>
+</ul>
+<p>The tbot drivers integrate a <a href="https://en.wikipedia.org/wiki/Subsumption_architecture">subsumption</a> multiplexer.
+This node listens to different topics with different priorities (by default: <code>/multi/cmd_nav</code> and <code>/multi/cmd_teleop</code>) and filters the appropriate commands to send to the robot.
+The topics <code>cmd_nav</code> and <code>cmd_teleop</code> stand for autonomous navigation and operator teleoperation.
+The human operator has the higher priority:
+publishing messages on <code>cmd_teleop</code> makes the multiplexer discard the <code>cmd_nav</code> commands.</p>
+<h2 id="a-dedicated-control-node">A Dedicated Control Node</h2>
+<p>The goal is to create a node publishing velocities as <code>Twist</code> messages on a topic.</p>
+<p>This tutorial assumes that you have already done the previous <em>package</em> tutorial and that you have a first package <code>tutorial_pkg</code> to work in.</p>
+<ul>
+<li>First we have to create a file for our script.</li>
+</ul>
+<pre><code class="language-sh">touch tutorial_pkg/scripts/test_move
+</code></pre>
+<ul>
+<li>The script states that it requires the <em>python3</em> interpreter, and it depends on several ROS2 resources.</li>
+</ul>
+<pre><code class="language-python">#!/usr/bin/python3
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist
+
+print(&quot;test_move :: START...&quot;)
+</code></pre>
+<ul>
+<li>You can check that everything is correct by making the script file executable and running it:</li>
+</ul>
+<p>In a shell:</p>
+<pre><code class="language-sh">chmod +x tutorial_pkg/scripts/test_move
+./tutorial_pkg/scripts/test_move
+</code></pre>
+<ul>
+<li>Finally, declare the script as a program of the package in <code>CMakeLists.txt</code> and build your packages again. Also add <code>geometry_msgs</code> as a dependency in the <code>package.xml</code> file.</li>
+</ul>
+<pre><code class="language-sh">colcon build
+source ./install/local_setup.bash
+</code></pre>
+<p>Then, our node should be accessible from <code>ros2</code> commands.</p>
+<pre><code class="language-sh">ros2 run tutorial_pkg test_move
+</code></pre>
+<h2 id="exercise-a-simple-move-node">Exercise: A Simple Move Node</h2>
+<p>The node we aim to write is similar to <code>talker</code>,
+except that it publishes a <code>Twist</code> message on the appropriate topic.
+The callback method of our class would be:</p>
+<pre><code class="language-python">def timer_callback(self):
+    velocity = Twist()
+    # Feed Twist velocity values
+    ...
+    # Publish 
+    self._publisher.publish(velocity)
+</code></pre>
+<p>A look at <code>geometry_msgs</code> on <a href="https://index.ros.org/p/geometry_msgs">index.ros.org</a>
+shows that <em>Twist</em> is composed of <span class="arithmatex">\(2\)</span> <em>Vector3</em> attributes (<code>linear</code> and <code>angular</code>), also defined in <code>geometry_msgs</code>.
+Velocities are in <span class="arithmatex">\(m.s^{-1}\)</span> and <span class="arithmatex">\(\mathit{rad}.s^{-1}\)</span>.</p>
+<p>Now, <code>ros2 run tutorial_pkg test_move</code> should continuously move the robot at a constant speed.
+Notice that you can also test your code on <code>turtlesim</code> by changing the name of the topic (<code>/turtle1/cmd_vel</code>).</p>
+<h2 id="exercise-a-choreography-node">Exercise: A Choreography Node</h2>
+<p>Write a <code>choreography</code> node so that the robot follows a predefined choreography: moving forward for <span class="arithmatex">\(30 \mathit{cm}\)</span>, moving backward, turning left, then turning right, etc.
+The choreography must end at the exact position where it began, so that it can be repeated in an infinite loop safely.</p>
+<pre><code class="language-sh">ros2 run tutorial_pkg choreography
+</code></pre>
+<p>Question: after a few loops, is the robot really back at its starting point? and why?</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../package/" class="btn btn-neutral float-left" title="ROS Package"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../tuto-first-level/range-sensor/" class="btn btn-neutral float-right" title="Range Sensor">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../package/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../tuto-first-level/range-sensor/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

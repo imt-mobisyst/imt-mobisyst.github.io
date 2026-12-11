@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>The Factory Challenge - Lct. Mobile-Robot</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "The Factory Challenge";
+        var mkdocs_page_input_path = "challenge/challenge-factory.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Lct. Mobile-Robot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="" href="../../..">MobiSyst <</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Intro</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Kick-off</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/basics/">OS and Shell</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/first-contact/">Nodes and Topics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/package/">ROS Package</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/move/">Move the Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">First level</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Level-up</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/nav2/">ROS Nav2</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/parameters/">Parameters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/slam/">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/transform/">Move To (transforms)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/services/">Services</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mastering</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/stage-scenario/">Scenarized (Stage)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/3d-simulation/">3D simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/camera-driver/">Camera Driver</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/vision/">Image processing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-mastering/multibot/">Multi-Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Challenge</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../kick-off/">Kick-off</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">The Factory Challenge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../d-day/">Demo-Day</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendix</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/faq/">F.A.Q</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../pdf/"></a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Lct. Mobile-Robot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Challenge</li>
+      <li class="breadcrumb-item active">The Factory Challenge</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="the-factory-challenge">The Factory Challenge</h1>
+<h2 id="overview">Overview</h2>
+<p>The goal of the challenge is to develop a mobile robot that delivers pieces in a <strong>Smart Factory</strong> (SF).</p>
+<p>The Smart Factory is a ROS2 node, provided by the teachers, that knows the factory layout and the orders (pieces to deliver).
+Each robot talks to the SF through ROS2 topics and services:</p>
+<ol>
+<li>The robot starts on its dock and <strong>registers</strong> to the SF.</li>
+<li>It asks the SF for the <strong>factory map</strong>: the positions of the docks, of the pick-up stations and of the delivery stations.</li>
+<li>It asks the SF for the list of <strong>orders</strong>: for each piece, where to pick it up and where to deliver it.</li>
+<li>It chooses one (or several) orders and <strong>reserves</strong> them: the SF records which robot delivers which piece.</li>
+<li>When it reaches the pick-up station, it asks the SF to <strong>pick up</strong> the piece.</li>
+<li>During the delivery, it regularly <strong>reports its progress</strong> to the SF.</li>
+<li>When it reaches the delivery station, it <strong>delivers</strong> the piece to the SF.</li>
+</ol>
+<p>The SF computes <strong>statistics</strong> for every robot: delivered pieces, delivery times, deadlines missed, delays...</p>
+<p>The challenge reuses the skills of the previous challenges: safe moves in a cluttered environment, mapping (SLAM) and localization, and adds navigation to a goal, interaction with a ROS2 service provider and planning of the deliveries.</p>
+<h2 id="design-choices">Design choices</h2>
+<ul>
+<li><strong>Map</strong>: The map is known on the robot. Before the challenge, each group builds the map of the factory with SLAM, starting from its dock, and saves it. During the challenge, the robot loads this map (<code>map_server</code>) and localizes itself in it (AMCL): no SLAM runs. The SF only provides the positions of its stations, in its own <code>factory</code> frame.</li>
+<li><strong>Frames</strong>: At registration, the SF assigns a <strong>dock</strong> to the robot, with a known pose in the <code>factory</code> frame. The robot starts on its dock and publishes a static transform <code>factory</code> → <code>map</code>, so it can express its poses in the <code>factory</code> frame.</li>
+<li><strong>Pick-up / delivery</strong>: Pieces are virtual. The robot declares its pose (in the <code>factory</code> frame) with each request. The SF accepts it if the robot is close enough to the station (parameter <code>station_radius</code>, e.g. 0.3 m).</li>
+<li><strong>Robots</strong>: Each robot keeps its own <code>ROS_DOMAIN_ID</code> (as in the previous challenges): robots do not see each other's topics, and no namespace is needed. The SF joins the domains of all the robots (one ROS context per domain in the same process), so several robots can work in the same factory at the same time. Each robot registers with a name and gets an identifier. An order reserved by a robot is no longer available to the others. <strong>The first version targets a single robot.</strong></li>
+<li><strong>Orders</strong>: A scenario file (YAML) defines an initial set of orders and new orders appearing over time. Each order has a deadline (and optionally a priority).</li>
+<li><strong>Capacity</strong>: Each robot can carry up to <code>capacity</code> pieces at the same time (SF parameter, default 1).</li>
+<li><strong>Late or silent robot</strong>: The SF never cancels an order, whether it is only reserved or already picked up: a reserved order stays with its robot and will simply be delivered late. A missed deadline or a missing progress report is recorded and appears in the statistics (deadlines missed, delays, silences).</li>
+<li><strong>Interfaces</strong>: Custom ROS2 interfaces (<code>smart_factory_interfaces</code> package).</li>
+<li><strong>Statistics</strong>: Published periodically on a ROS topic, and displayed in rviz2 by the SF (markers: stations, orders, robots, statistics).</li>
+<li><strong>Pieces</strong>: Pieces have no type: an order is only a pick-up station, a delivery station and a deadline.</li>
+<li><strong>Client side</strong>: Nothing is provided to the students on the robot side: they write their own service clients and publishers.</li>
+<li><strong>Simulation</strong>: A Stage world of the factory, consistent with the scenario file (same stations and docks).</li>
+<li><strong>Deployment</strong>: During demos, a single SF runs on a teacher PC and joins the <code>ROS_DOMAIN_ID</code> of each robot (parameter <code>domain_ids</code>). Groups run their own SF locally, on their own domain, to develop.</li>
+</ul>
+<h3 id="the-factory-map-transform">The <code>factory</code> → <code>map</code> transform</h3>
+<p><img alt="Sequence of the factory → map transform" src="../../files/tf-factory-map.svg" /></p>
+<p><em>The map was built from the dock, so the origin of <code>map</code> is the dock. The robot starts on its dock, and AMCL starts with the initial pose (0, 0, 0) in <code>map</code> (0, 1).
+The robot registers and gets its dock pose in the <code>factory</code> frame (2, 3).
+It converts the angle θ into a quaternion (4) and publishes the static transform <code>factory</code> → <code>map</code> (5).
+It can then get its own pose in the factory with a TF lookup <code>factory</code> → <code>base_link</code> (6) and send it to the SF (7).
+Green: automatic. Blue: to be coded by the students.</em></p>
+<h2 id="smart-factory-ros2-interface">Smart Factory ROS2 interface</h2>
+<p>All names are given relative to the SF namespace <code>/factory</code>.
+The SF provides the same services and topics on each <code>ROS_DOMAIN_ID</code> it joins: from the robot point of view, the SF is simply on its own domain.
+All poses are <code>geometry_msgs/Pose2D</code> expressed in the <code>factory</code> frame.
+Times use the ROS clock (so the SF works with <code>use_sim_time</code> in simulation).</p>
+<h3 id="why-services-and-not-an-action">Why services and not an action?</h3>
+<p>In ROS2, the action <strong>server</strong> executes the goal and the client follows it.
+Here, the robot executes the delivery and the SF only monitors it: the delivery steps are services called by the robot, and the progress is a topic published by the robot.</p>
+<h3 id="services-provided-by-the-sf">Services (provided by the SF)</h3>
+<ul>
+<li><code>/factory/register</code> (<code>RegisterRobot</code>): Register a robot by name; returns its <code>robot_id</code> and its dock.</li>
+<li><code>/factory/get_map</code> (<code>GetFactoryMap</code>): Get the factory layout: docks, pick-up and delivery stations.</li>
+<li><code>/factory/get_orders</code> (<code>GetOrders</code>): Get the orders that are still available (not reserved).</li>
+<li><code>/factory/reserve</code> (<code>ReserveOrder</code>): Reserve an order for a robot (fails if already reserved, or if the robot capacity is reached).</li>
+<li><code>/factory/pick_up</code> (<code>PickUp</code>): Pick up a reserved piece; the robot must be at the pick-up station.</li>
+<li><code>/factory/deliver</code> (<code>Deliver</code>): Deliver a carried piece; the robot must be at the delivery station.</li>
+<li><code>/factory/set_station</code> (<code>SetStation</code>, not used by the robots): Add, move or remove a station (dock, pick-up or delivery), e.g. to place the stations on the real arena. Changing the type of a station, or removing it, is refused while an order in progress or a robot uses it.</li>
+</ul>
+<h3 id="topics">Topics</h3>
+<ul>
+<li><code>/factory/progress</code> (<code>DeliveryProgress</code>, published by robots): Regular report (e.g. 1 Hz) of the robot pose and of the pieces it carries.</li>
+<li><code>/factory/orders</code> (<code>OrderList</code>, published by SF): Available orders, published at each change (transient local QoS, so a late subscriber gets the last list).</li>
+<li><code>/factory/stats</code> (<code>FactoryStats</code>, published by SF): Statistics, published periodically (e.g. 1 Hz).</li>
+<li><code>/factory/markers</code> (<code>visualization_msgs/MarkerArray</code>, published by SF): rviz2 display in the <code>factory</code> frame: stations (docks, pick-up, delivery), available and reserved orders, last reported robot poses and statistics as text.</li>
+</ul>
+<h3 id="interfaces-smart_factory_interfaces">Interfaces (<code>smart_factory_interfaces</code>)</h3>
+<pre><code># msg/Station.msg
+uint8 DOCK=0
+uint8 PICKUP=1
+uint8 DELIVERY=2
+string id
+uint8 type
+geometry_msgs/Pose2D pose
+
+# msg/Order.msg
+string id
+string pickup_station
+string delivery_station
+builtin_interfaces/Time created
+builtin_interfaces/Time deadline
+uint8 priority
+
+# msg/OrderList.msg
+Order[] orders
+
+# msg/DeliveryProgress.msg
+string robot_id
+builtin_interfaces/Time stamp
+geometry_msgs/Pose2D pose
+string[] carried_orders
+
+# msg/RobotStats.msg
+string robot_id
+string robot_name
+uint32 reserved
+uint32 picked_up
+uint32 delivered
+float64 mean_delivery_time    # seconds, from reservation to delivery
+float64 mean_margin           # seconds, mean of (deadline - delivery time): &gt; 0 early, &lt; 0 late
+uint32 late_deliveries        # delivered after the deadline
+float64 mean_delay            # seconds, mean delay of the late deliveries only
+uint32 silences               # progress reports missing for more than report_timeout
+
+# msg/FactoryStats.msg
+builtin_interfaces/Time stamp
+uint32 pending_orders
+uint32 delivered_orders
+RobotStats[] robots
+
+# srv/RegisterRobot.srv
+string robot_name
+---
+bool success
+string message
+string robot_id
+Station dock
+
+# srv/GetFactoryMap.srv
+---
+string frame_id               # &quot;factory&quot;
+Station[] stations
+
+# srv/GetOrders.srv
+---
+Order[] orders
+
+# srv/ReserveOrder.srv   (PickUp.srv and Deliver.srv have the same shape, with the robot pose)
+string robot_id
+string order_id
+---
+bool success
+string message
+</code></pre>
+<p><code>PickUp.srv</code> and <code>Deliver.srv</code> add a <code>geometry_msgs/Pose2D pose</code> field to the request: the SF checks it against the station position.</p>
+<pre><code># srv/SetStation.srv
+Station station               # pose in the factory frame
+bool remove                   # true: remove the station (only station.id is used)
+---
+bool success
+string message
+</code></pre>
+<h3 id="order-life-cycle">Order life cycle</h3>
+<pre><code>AVAILABLE --reserve--&gt; RESERVED --pick_up--&gt; PICKED_UP --deliver--&gt; DELIVERED
+</code></pre>
+<ul>
+<li><code>late</code> is set when the deadline is passed before delivery (counted once).</li>
+<li>The SF never cancels an order: a reservation does not expire, a reserved or picked-up order that misses its deadline is just delivered late.</li>
+</ul>
+<h3 id="sf-parameters">SF parameters</h3>
+<ul>
+<li><code>scenario</code> (required): Path to the scenario YAML file (stations, docks, orders).</li>
+<li><code>capacity</code> (default: 1): Maximum number of pieces reserved or carried by a robot.</li>
+<li><code>station_radius</code> (default: 0.3): Maximum distance (m) between the declared pose and the station.</li>
+<li><code>report_timeout</code> (default: 10.0): Delay (s) without progress report before counting a silence.</li>
+<li><code>stats_period</code> (default: 1.0): Period (s) of the statistics publication.</li>
+<li><code>domain_ids</code> (default: the SF's own <code>ROS_DOMAIN_ID</code>): List of the robots' domains joined by the SF.</li>
+</ul>
+<h3 id="scenario-file-draft">Scenario file (draft)</h3>
+<pre><code class="language-yaml">frame_id: factory
+stations:
+  - {id: dock_1, type: dock, x: 0.5, y: 0.5, theta: 0.0}
+  - {id: dock_2, type: dock, x: 0.5, y: 1.5, theta: 0.0}
+  - {id: P1, type: pickup, x: 4.0, y: 1.0, theta: 0.0}
+  - {id: D1, type: delivery, x: 1.0, y: 6.0, theta: 1.57}
+orders:
+  initial:                        # available at start
+    - {pickup: P1, delivery: D1, deadline: 120}
+  stream:                         # new orders appearing over time
+    period: 60                    # seconds between two new orders
+    seed: 42                      # random generator seed, for reproducible runs
+    deadline: [90, 180]           # random deadline range (seconds after creation)
+</code></pre>
+<h2 id="expected-from-the-groups-draft">Expected from the groups (draft)</h2>
+<ul>
+<li>At the root of the repository, a <code>README.md</code> file introducing the project.</li>
+<li>A <code>grp_pibotXX</code> ROS2 package containing:<ul>
+<li>a launch file <code>simulation_launch.yaml</code> for the demonstration in the Stage factory;</li>
+<li>a launch file <code>tbot_launch.yaml</code> for the demonstration with a Turtlebot;</li>
+<li>a launch file <code>operator_launch.yaml</code> for visualization on a second PC.</li>
+<li>the maps of the factory (Stage and real arena), built from the dock and saved in the package (<code>.yaml</code> + <code>.pgm</code>).</li>
+</ul>
+</li>
+<li>The robot registers to the SF with the name <code>grp_pibotXX</code>.</li>
+</ul>
+<h3 id="criteria-draft">Criteria (draft)</h3>
+<p><strong>Minimal</strong>:</p>
+<ol>
+<li>The group follows the consigns (the repository is presented as expected).</li>
+<li>The robot behavior is safe (no collision).</li>
+<li>The robot registers to the SF, starts on its dock, localizes itself in its map and publishes the <code>factory</code> → <code>map</code> transform.</li>
+<li>The robot delivers at least one piece: reserve, pick up and deliver, with regular progress reports.</li>
+<li>rviz2 displays the map loaded on the robot, its localization and the SF stations.</li>
+</ol>
+<p><strong>Optional</strong>:</p>
+<ul>
+<li>Continuous deliveries: the robot chains the orders without human intervention.</li>
+<li>Delivery planning: choice of the orders (distance, deadline, priority) and, with <code>capacity</code> &gt; 1, of a multi-piece tour.</li>
+<li>Robustness: recovery after a failed navigation, re-localization, no silence.</li>
+<li>Several robots in the same factory without collision.</li>
+<li>Be inventive!</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../kick-off/" class="btn btn-neutral float-left" title="Kick-off"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../d-day/" class="btn btn-neutral float-right" title="Demo-Day">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../kick-off/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../d-day/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

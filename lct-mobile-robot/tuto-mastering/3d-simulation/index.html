@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>3D simulation - Lct. Mobile-Robot</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../style.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "3D simulation";
+        var mkdocs_page_input_path = "tuto-mastering/3d-simulation.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> Lct. Mobile-Robot
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="" href="../../..">MobiSyst <</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Intro</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Kick-off</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/basics/">OS and Shell</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/first-contact/">Nodes and Topics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/package/">ROS Package</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-kick-off/move/">Move the Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">First level</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/range-sensor/">Range Sensor</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/simulation/">Simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-first-level/reactive/">Reactive Move</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Level-up</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/nav2/">ROS Nav2</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/parameters/">Parameters</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/slam/">S.L.A.M</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/transform/">Move To (transforms)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tuto-level-up/services/">Services</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Mastering</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../stage-scenario/">Scenarized (Stage)</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">3D simulation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../camera-driver/">Camera Driver</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../vision/">Image processing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../multibot/">Multi-Robot</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Challenge</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/kick-off/">Kick-off</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/challenge-factory/">The Factory Challenge</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../challenge/d-day/">Demo-Day</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Appendix</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/installation/">Installation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../appendix/faq/">F.A.Q</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../pdf/"></a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">Lct. Mobile-Robot</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Mastering</li>
+      <li class="breadcrumb-item active">3D simulation</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="3d-simulation-in-ros">3d Simulation in ROS</h1>
+<p>You already worked with Stage (2d simulator) and this tutorial will focus on Gazebo (3d).</p>
+<h2 id="gazebo-simulator">Gazebo Simulator</h2>
+<p><a href="http://gazebosim.org/">Gazebo</a> is a 3D simulator.
+It makes it possible to rapidly test algorithms, design robots, perform regression testing, and train AI systems using realistic scenarios.
+Gazebo is integrated with ROS and supports various robots out of the box.</p>
+<p>Gazebo is heavily used by the DARPA challenges (cf. <a href="https://en.wikipedia.org/wiki/Gazebo_simulator">Wikipedia</a>).
+You can see videos online (<a href="https://www.youtube.com/watch?v=v6-heLIg85o">example</a>) and even load the maps and robot model that are available.</p>
+<h2 id="gazebo-installation">Gazebo Installation</h2>
+<p>Verify that <em>Gazebo</em> is installed using:</p>
+<pre><code class="language-gz">dpkg -l | grep gz
+ros2 pkg prefix ros_gz
+</code></pre>
+<p>It should point severals <code>jazzy-gz</code> and <code>ros-gz</code> packages, then where <code>ros-gz</code> is installed.
+In fact, the meta package to install is <code>ros-gz</code>.</p>
+<pre><code class="language-sh">sudo apt install ros-jazzy-ros-gz
+</code></pre>
+<p>To notice that, at anytime, and mainly when <code>colcon build</code> points missing dependancy, it is possible to install them using:</p>
+<pre><code class="language-sh">sudo apt install &lt;pakage_name&gt;
+source /opt/ros/jazzy/setup.bash # or ./your_workspace/install/setup.bash 
+</code></pre>
+<h2 id="launch-your-first-gazebo-simulation">Launch your first Gazebo Simulation</h2>
+<p>We propose some configuration into a <code>pkg-tsim</code> project, including a <code>tbot_sim</code> <em>ROS2</em> package.</p>
+<pre><code class="language-sh">cd ~/ros_ws
+git clone https://github.com/imt-mobisyst/pkg-tsim
+colcon build
+source ./install/setup.bash
+</code></pre>
+<p>Then, you can launch a preconfigured simulation:</p>
+<pre><code class="language-console">ros2 launch tbot_sim challenge-1.launch.py
+</code></pre>
+<p>Look at the content of this launch file <a href="https://github.com/imt-mobisyst/pkg-tsim/blob/master/tbot_sim/launch/challenge-1.launch.py">here</a>.
+We can see that Gazebo/ROS supports loading a world file describing the simulation environment and spawn elements such as robots.
+This simulation spawns a robot configured like a <code>tbot</code> i.e. it is equipped with a laser range finder and a camera (kinect).
+The interaction with the simulation will operate through ROS topics as it would be with a real robot with real equipment.</p>
+<h2 id="quiz-on-challenge-1">Quiz on challenge 1</h2>
+<p>While the challenge 1 simulation is running:</p>
+<blockquote>
+<p>Question: which topics are available i.e published by Gazebo?</p>
+</blockquote>
+<p>Hint: an infinite loop safely` is a versatile and powerful tool to display data published in topics.
+Launch it:</p>
+<pre><code class="language-console">rviz2
+</code></pre>
+<blockquote>
+<p>Question: How to configure <code>rviz2</code> to visualize the laser scans?</p>
+</blockquote>
+<p>Be careful, ensure that <code>Global Option</code> / <code>Fixed frame</code> is correctly set to <code>base_link</code>.</p>
+<blockquote>
+<p>Question: why is this important? (hint: check your <code>tf</code> using <code>ros2 run tf2_tools view_frames</code>)</p>
+</blockquote>
+<p>You can also display the <code>tf</code> in <code>rviz2</code> directly.</p>
+<blockquote>
+<p>Question: How to visualize camera images using <code>rqt</code>?</p>
+</blockquote>
+<p><img alt="rviz2" src="../../files/SLAM/rviz_laserscan.png" /></p>
+<h2 id="controlling-the-simulated-robot">Controlling the Simulated Robot</h2>
+<p>Launch a simple node to control the simulated robot using keyboard:</p>
+<pre><code class="language-console">ros2 run teleop_twist_keyboard teleop_twist_keyboard
+</code></pre>
+<h2 id="tuto_sim">tuto_sim</h2>
+<p>Create a launch file that starts the appropriate configuration: the <code>challenge-1</code>, a configured <code>rviz2</code> displaying laser scans and the <code>teleop</code>.
+We will prefer YAML format for launch file.</p>
+<p>All the information you need are in the tutorials :
+- <a href="https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Launch/Launch-Main.html">Launch file documentation</a>
+- <a href="https://docs.ros.org/en/jazzy/How-To-Guides/Launch-file-different-formats.html">Launch examples</a></p>
+<p>Create <code>$ROS_WORKSPACE/pkg-tsim/tbot_sim/launch/tutosim_launch.yaml</code>
+Add this code into this file to:</p>
+<pre><code class="language-yaml">launch:
+
+- include:
+    file: &quot;$(find-pkg-share tbot_sim)/launch/challenge-1.launch.py&quot;
+
+- node:
+    pkg: &quot;rviz2&quot;
+    exec: &quot;rviz2&quot;
+    name: &quot;rviz2&quot;
+
+- executable:
+    cmd: gnome-terminal --tab -- ros2 run teleop_twist_keyboard teleop_twist_keyboard
+</code></pre>
+<p>Exercise: modify this launch file so that <code>rviz</code> loads a saved configuration file when it starts. This configuration file should add the laser data, ...</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../stage-scenario/" class="btn btn-neutral float-left" title="Scenarized (Stage)"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../camera-driver/" class="btn btn-neutral float-right" title="Camera Driver">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../stage-scenario/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../camera-driver/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../javascripts/mathjax.js"></script>
+      <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
